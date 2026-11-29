@@ -376,6 +376,7 @@ figcaption .status{margin-left:auto;color:var(--accent);font-size:10.94px;}
 .about__quote em{font-style:normal;color:var(--accent);}
 .about__body{font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.65;color:var(--ink-soft);
   max-width:32em;margin:35px 0 0;}
+.about__body + .about__body{margin-top:14px;}
 
 /* full-cv disclosure */
 .about__expand{font-weight:500;display:inline-flex;align-items:center;gap:7px;margin-top:29.75px;background:none;border:none;
