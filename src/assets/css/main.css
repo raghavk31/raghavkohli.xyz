@@ -106,7 +106,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;}
 .work__name{font-size:clamp(26.25px,3.6vw,42px);font-weight:500;letter-spacing:-0.025em;line-height:1;color:var(--ink);}
 .work__why{max-width:34em;display:grid;gap:12.25px;}
 .work__why p{font-size:clamp(14.88px,1.5vw,17.5px);font-weight:400;line-height:1.45;color:var(--ink-soft);letter-spacing:-0.005em;}
-.work__why p + p{color:var(--ink);}
+.work__why p:first-child{color:var(--ink);}
 
 /* ---------- the ecology diagram (src/_data/ecologyViz.js) ----------
    One loop: ecology a word in a ring, the resources on wires into it, a wire down through education
