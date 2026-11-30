@@ -20,9 +20,11 @@ module.exports = {
     { id: "economy",   label: "economy",   note: "to innovate with production, consumption and re-production, and to use our skills to serve and earn too",
       along: ["produce", "consume", "re-produce"] },
   ],
-  // [draft] his paragraph, cut down but not reworded. He trims it.
+  // his own words, 2026-11-30: the question first, then three paragraphs.
   statement: [
-    "how can humanity be involved in the work of restoration of the resources we consume, in the most efficient ways, such that no one has to be poor, or hungry, or in dearth of water, or die due to flooding, or breathe in poisonous air?",
-    "it’s a shame we created an entity that is capable enough to think, yet we have been so unable to manage our resources efficiently so everyone could have the opportunity of living a decent life.",
+    "How can abundance and scarcity coexist within the same environment?",
+    "We have developed extraordinary ways of producing resources, yet we struggle to manage, distribute and replenish them in ways that enable everyone to live well.",
+    "I am curious about how we can rethink these systems. How materials transform, how one resource feeds into another, how individual actions shape collective outcomes, and what we can learn from the way nature works.",
+    "Much of my work is an attempt to understand these relationships and build things that help us live a little better, without costing the planet more.",
   ],
 };
