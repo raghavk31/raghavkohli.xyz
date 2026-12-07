@@ -1572,28 +1572,3 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity .45s 
 :root[data-theme="dark"] .graph__dot--seed{fill:var(--paper);}
 @media (prefers-reduced-motion:reduce){ .graph, .graph__edge, .graph__dot, .graph__word{transition:none;} .graph.is-drawn .graph__edge{animation:none;} }
 
-/* ---------- (margin notes) ----------
-   His small notes from src/_data/notes.js, in the side margins of the work section only (2026-12-07:
-   no section of their own). The same black paper as the card post-its, but quieter: small, a hair of
-   tilt (--r, fixed per note), one soft shadow. main.js sets each note's side and top (beside its
-   project's card) and unhides the aside; the note's width is whatever the margin holds, up to 182px.
-   --side: from the viewport's edge to the grid's edge. Below 1360px the margins are too narrow and the
-   notes are not shown at all. */
-.work{position:relative;--side:calc((100vw - min(100vw, var(--maxw))) / 2 + var(--gutter));}
-.margins{position:absolute;inset:0;pointer-events:none;}
-.mnote{position:absolute;top:var(--top,0);width:min(182px, calc(var(--side) - 42px));pointer-events:auto;
-  padding:10.5px 10.5px 8.75px;background:var(--note);color:var(--note-ink);font-family:var(--hand);
-  font-size:10.5px;line-height:1.42;letter-spacing:-.01em;transform:rotate(var(--r,0deg));
-  box-shadow:0 1px 1.75px var(--note-shadow);transition:top .6s cubic-bezier(.16,1,.3,1),opacity .4s;}
-.mnote.l{right:calc(100% - var(--gutter) + 21px);}
-.mnote.r{left:calc(100% - var(--gutter) + 21px);}
-.mnote.is-far{opacity:.45;}
-.mnote.alt{background:var(--note-2);}
-.mnote p{margin:0;}
-.mnote__meta{display:flex;flex-wrap:wrap;gap:3.5px 8.75px;margin-top:7px;font-size:9.19px;opacity:.62;}
-.mnote__meta a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(250,250,248,.35);}
-.mnote__meta a:hover,.mnote__meta a:focus-visible{border-bottom-color:currentColor;}
-.mnote__meta a:focus-visible{outline:1px solid var(--note-ink);outline-offset:2px;}
-.mnote__status{font-style:italic;}
-@media (max-width:1359px){ .margins{display:none !important;} }
-@media (prefers-reduced-motion:reduce){ .mnote{transition:none;} }
