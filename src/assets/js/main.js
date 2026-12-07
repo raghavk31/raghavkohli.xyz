@@ -1795,6 +1795,77 @@
   }
   initWall();
 
+  /* ---------- (margin notes) ----------
+     index.njk puts his notes in an aside inside .work. Each project note goes in the side margin
+     nearest its card (a set's notes beside the set card), its top level with the card's; general notes
+     take turns on whichever side has more room, spread from the grid's top. Then each side is stacked
+     down so no two notes overlap. Re-laid on resize, on a filter change and whenever the grid's height
+     changes (covers loading, a set opening). Below 1360px CSS hides them: the margins are too narrow. */
+  function initMargins() {
+    var aside = document.querySelector(".work > .margins");
+    var work = aside && aside.parentElement;
+    var grid = work && work.querySelector(".work__grid");
+    if (!aside || !grid) return;
+    var notes = [].slice.call(aside.querySelectorAll(".mnote"));
+    var wide = window.matchMedia("(min-width:1360px)");
+    function cardFor(n) {
+      var t = n.getAttribute("data-for"), s = n.getAttribute("data-set");
+      if (s) return grid.querySelector('.card--set[data-set="' + s + '"]');
+      if (!t) return null;
+      var links = grid.querySelectorAll(".card__click");
+      for (var i = 0; i < links.length; i++) if (links[i].getAttribute("aria-label") === t) return links[i].closest(".card");
+      return null;
+    }
+    function activeTopic() {
+      var b = document.querySelector(".eco [aria-pressed='true'][data-topic]");
+      return b ? b.getAttribute("data-topic") : null;
+    }
+    function lay() {
+      if (!wide.matches) { aside.hidden = true; return; }
+      aside.hidden = false;
+      var wb = work.getBoundingClientRect(), gb = grid.getBoundingClientRect();
+      var mid = wb.left + wb.width / 2, top0 = gb.top - wb.top, topic = activeTopic();
+      var sides = { l: [], r: [] }, loose = [];
+      notes.forEach(function (n) {
+        var c = cardFor(n);
+        if (!c) { loose.push(n); return; }
+        var r = c.getBoundingClientRect();
+        var side = (r.left + r.width / 2) < mid ? "l" : "r";
+        var far = !!topic && (" " + (c.getAttribute("data-topics") || "") + " ").indexOf(" " + topic + " ") === -1;
+        n.classList.toggle("is-far", far);
+        sides[side].push({ n: n, want: r.top - wb.top });
+      });
+      // general notes: spread down the grid, each to the side with fewer notes so far
+      var step = loose.length ? (gb.height * 0.9) / loose.length : 0;
+      loose.forEach(function (n, i) {
+        n.classList.remove("is-far");
+        var side = sides.l.length <= sides.r.length ? "l" : "r";
+        sides[side].push({ n: n, want: top0 + step * (i + 0.5) });
+      });
+      ["l", "r"].forEach(function (side) {
+        var list = sides[side].sort(function (a, b) { return a.want - b.want; });
+        var floor = top0;
+        list.forEach(function (o) {
+          o.n.classList.toggle("l", side === "l");
+          o.n.classList.toggle("r", side === "r");
+          var y = Math.max(o.want, floor);
+          o.n.style.setProperty("--top", Math.round(y) + "px");
+          floor = y + o.n.offsetHeight + 17.5;
+        });
+      });
+    }
+    var queued = false;
+    function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; lay(); }); }
+    lay();
+    window.addEventListener("resize", soon);
+    window.addEventListener("load", soon);
+    if (wide.addEventListener) wide.addEventListener("change", soon);
+    // the grid's reflow animates (FLIP), so lay again once it has settled
+    document.addEventListener("ecotopic", function () { soon(); setTimeout(soon, 700); });
+    if (window.ResizeObserver) new ResizeObserver(soon).observe(grid);
+  }
+  initMargins();
+
   initCarousel(document.querySelector("article.detail"));
   initStack(document.querySelector("article.detail"));
   initSwap(document.querySelector("article.detail"));
