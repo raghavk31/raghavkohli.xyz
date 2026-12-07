@@ -92,86 +92,21 @@
   var grid = document.querySelector("[data-grid]");
   var eco = document.querySelector("[data-eco]");
   if (grid && eco) {
-    // a set's plans live in its tray (sets.js), out of the rows: the set card stands for them here
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card")).filter(function (c) { return !c.closest(".set__tray"); });
-    // the authored structure: each group break followed by its cards, in resting order
-    var resting = [];
-    Array.prototype.forEach.call(Array.prototype.slice.call(grid.children), function (el) {
-      if (el.classList.contains("work__break")) resting.push({ brk: el, cards: [] });
-      else if (el.classList.contains("work__row")) {
-        if (!resting.length) resting.push({ brk: null, cards: [] });
-        Array.prototype.push.apply(resting[resting.length - 1].cards, Array.prototype.slice.call(el.children));
-      }
-    });
-
-    var active = null;
+    // every item of the work: the featured cards and the index rows (design review step 3). A filter no
+    // longer repacks the rows: the order is fixed (featured, then the index by group), so a filter lights
+    // the items that match and lets the rest recede where they are.
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-item]"));
+    var active = null, activeGroup = null;
 
     function topicsOf(card) {
       return (card.getAttribute("data-topics") || "").split(/\s+/);
     }
 
-    function applyFilter(topic) {
-      // boxes arranged by hand (pins.js, .is-free) stay where he put them: the matches stay, the rest recede
-      if (grid.classList.contains("is-free")) {
-        grid.classList.toggle("filtering", !!topic);
-        cards.forEach(function (c) { c.classList.toggle("match", !!topic && topicsOf(c).indexOf(topic) !== -1); });
-        return;
-      }
-      // FLIP: measure, mutate, invert, play — so the reflow animates smoothly
-      var first = cards.map(function (c) { return c.getBoundingClientRect(); });
-
-      // relevance re-weights the grid: the tag's position in a card's ordered topics decides its
-      // width — first topic → two per row, a later topic → three, absent → four and receded.
-      // Without a topic every card returns to its resting weight (data-weight).
-      var SPAN = { 1: 6, 2: 4, 3: 3 };
-      function pack(list, into) {
-        // the same greedy packing as index.njk: rows of up to twelve units, cards grow by --span
-        var row = null, fill = 0;
-        list.forEach(function (c) {
-          var span = +c.style.getPropertyValue("--span") || 4;
-          if (!row || fill + span > 12) { row = document.createElement("div"); row.className = "work__row"; into.appendChild(row); fill = 0; }
-          row.appendChild(c); fill += span;
-        });
-      }
-      grid.querySelectorAll(".work__row, .work__rest").forEach(function (r) { r.remove(); });
-      if (topic) {
-        grid.classList.add("filtering");
-        var primary = [], secondary = [], rest = [];
-        cards.forEach(function (c) {
-          var k = topicsOf(c).indexOf(topic);
-          var w = k === 0 ? 1 : (k > 0 ? 2 : 3);
-          c.classList.toggle("match", k !== -1);
-          c.style.setProperty("--span", SPAN[w]);
-          (k === 0 ? primary : (k > 0 ? secondary : rest)).push(c);
-        });
-        // matches first (primary, then secondary), the rest after; the breaks stay in place, hidden
-        pack(primary.concat(secondary), grid);
-        var restWrap = document.createElement("div"); restWrap.className = "work__rest"; pack(rest, restWrap); grid.appendChild(restWrap);
-      } else {
-        grid.classList.remove("filtering");
-        cards.forEach(function (c) {
-          c.classList.remove("match");
-          c.style.setProperty("--span", SPAN[c.getAttribute("data-weight") || 2]);
-        });
-        // restore the authored structure: each break, then its cards repacked
-        resting.forEach(function (seg) { if (seg.brk) grid.appendChild(seg.brk); pack(seg.cards, grid); });
-      }
-
-      cards.forEach(function (c, i) {
-        var last = c.getBoundingClientRect();
-        var dx = first[i].left - last.left;
-        var dy = first[i].top - last.top;
-        if (!dx && !dy) return;
-        c.classList.remove("flip");
-        c.style.transform = "translate(" + dx + "px," + dy + "px)";
-      });
-      // force reflow so the inverted start position is committed
-      void grid.offsetWidth;
-      requestAnimationFrame(function () {
-        cards.forEach(function (c) {
-          c.classList.add("flip");
-          c.style.transform = "";
-        });
+    function applyFilter(topic, group) {
+      var on = !!(topic || group);
+      grid.classList.toggle("filtering", on);
+      cards.forEach(function (c) {
+        c.classList.toggle("match", topic ? topicsOf(c).indexOf(topic) !== -1 : (group ? c.getAttribute("data-group") === group : false));
       });
     }
 
@@ -182,6 +117,7 @@
     var showing = document.querySelector("[data-eco-showing]");
     var callouts = Array.prototype.slice.call(eco.querySelectorAll("[data-for]"));
     var bar = document.querySelector(".work__filterbar");
+    var groupBtns = Array.prototype.slice.call(document.querySelectorAll("[data-group-filter]"));
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // a node's callout box: stuck onto the node in whichever drawing is showing. A resource's sits
@@ -220,6 +156,8 @@
 
     function setActive(topic) {
       active = topic || null;
+      activeGroup = null;
+      groupBtns.forEach(function (g) { g.setAttribute("aria-pressed", "false"); });
       eco.classList.toggle("has-active", !!active);
       nodes.forEach(function (b) {
         var on = !!active && b.getAttribute("data-topic") === active;
@@ -273,12 +211,12 @@
         svg.querySelectorAll(".eco__node").forEach(function (n) { n.classList.toggle("lit", !!p && ts.indexOf(n.getAttribute("data-topic")) !== -1); });
       });
     }
-    function cardFor(w) { return grid.querySelector('a.card__click[href="' + w.getAttribute("href") + '"]'); }
+    function cardFor(w) { var h = w.getAttribute("href"); return grid.querySelector('a.card__click[href="' + h + '"], a.index__link[href="' + h + '"], .index__plans a[href="' + h + '"]'); }
     words.forEach(function (w) {
       function over() {
         light(null, w);
         if (active) return;
-        var c = cardFor(w), card = c && c.closest(".card");
+        var c = cardFor(w), card = c && c.closest("[data-item]");
         grid.classList.toggle("peek", !!card);
         cards.forEach(function (k) { k.classList.toggle("hint", k === card); });
       }
@@ -293,6 +231,23 @@
     });
 
     if (resetBtn) resetBtn.addEventListener("click", function () { setActive(null); });
+
+    // the counts at the top: each group's count filters the work to that group, in both the featured
+    // row and the index; again (or the reset) brings everything back
+    function setGroup(g) {
+      setActive(null);
+      activeGroup = g || null;
+      groupBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-group-filter") === activeGroup ? "true" : "false"); });
+      if (resetBtn) resetBtn.hidden = !activeGroup;
+      if (showing) { showing.hidden = !activeGroup; showing.textContent = activeGroup ? "· " + activeGroup : ""; }
+      applyFilter(null, activeGroup);
+      if (activeGroup && bar && bar.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        bar.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }
+    groupBtns.forEach(function (b) {
+      b.addEventListener("click", function () { var g = b.getAttribute("data-group-filter"); setGroup(activeGroup === g ? null : g); });
+    });
 
     // the ecology tile is the way back to everything
     eco.querySelectorAll("[data-eco-home]").forEach(function (h) {
@@ -756,7 +711,7 @@
       }); });
     }
 
-    document.querySelectorAll(".card__click[data-project]").forEach(function (card) {
+    document.querySelectorAll(".card__click[data-project], .index__link[data-project], .index__plans a[data-project]").forEach(function (card) {
       var url = card.getAttribute("data-project");
       // warm the cache on intent so the open feels instant
       card.addEventListener("mouseenter", function () { fetchPage(url).catch(function () {}); }, { passive: true });

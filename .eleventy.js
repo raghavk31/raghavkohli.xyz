@@ -162,6 +162,12 @@ module.exports = function (eleventyConfig) {
   // Data for a <script type="application/json">: JSON with "<" escaped, so no text can close the tag
   eleventyConfig.addFilter("jsonScript", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
 
+  // The first year in a project's period ("2024–2025" → "2024"), for the homepage index; "" when none
+  eleventyConfig.addFilter("yearOf", (period) => { const m = String(period || "").match(/(?:^|\D)((?:19|20)\d\d)(?!\d)/); return m ? m[1] : ""; });
+
+  // The slug of a project url ("/work/solar-city/" → "solar-city")
+  eleventyConfig.addFilter("slugOf", (url) => String(url || "").replace(/^\/work\//, "").replace(/\/$/, ""));
+
   // Fixed decimals that keep their trailing zero ("1.60"), unlike `round`
   eleventyConfig.addFilter("fixed", (n, d) => Number(n).toFixed(d));
 
