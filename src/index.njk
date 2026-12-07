@@ -204,42 +204,37 @@ title: "Raghav Kohli · making sense of things"
     {%- endif %}
     {%- endfor %}{% endfor %}
   </div>
-</section>
-
-{#- (margin notes): his small notes from src/_data/notes.js, laid out in the file's order (columns fill
-    top to bottom). Card notes live on their cards, so they are left out here. A note can name a
-    project (linked), an aspect of it, a status and a date. In normal flow under the grid, so it never
-    covers a card, a link or a control, and it sits below the free layout too. Each tilt comes from the
-    note's position, so nothing moves between visits. -#}
-{%- set deskNotes = [] -%}
-{%- for n in notes %}{% if not n.card and n.show !== false %}{% set deskNotes = (deskNotes.push(n), deskNotes) %}{% endif %}{% endfor -%}
-{%- if deskNotes.length %}
-<section class="desk" id="notes" aria-labelledby="desk-h">
-  <div class="desk__head">
-    <h2 class="eyebrow" id="desk-h">(margin notes)</h2>
-    <span class="desk__sub">things i noticed, questions i'm still turning over</span>
-  </div>
-  <ul class="desk__notes">
+  {#- (margin notes): his small notes from src/_data/notes.js, in the page's side margins only, never a
+      section of their own (his call, 2026-12-07). main.js lays each one in the margin beside its
+      project's card, on the card's side, and general notes in the gaps; they stack down without
+      overlapping. Where the margins are too narrow to hold a note (below 1360px) they are not shown.
+      Card notes live on their cards, so they are left out here. Each tilt comes from the note's
+      position in the file, so nothing moves between visits. -#}
+  {%- set deskNotes = [] -%}
+  {%- for n in notes %}{% if not n.card and n.show !== false %}{% set deskNotes = (deskNotes.push(n), deskNotes) %}{% endif %}{% endfor -%}
+  {%- if deskNotes.length %}
+  <aside class="margins" aria-label="margin notes" hidden>
     {%- for n in deskNotes %}
     {%- set dp = (P | find("title", n.project)) if n.project else null -%}
     {%- set ds = sets[n.project] if n.project else null -%}
-    <li class="desk__note{% if loop.index % 3 == 0 %} alt{% endif %}" style="--r:{{ [-1.2, 0.6, -0.4, 1, -0.8, 0.3][loop.index0 % 6] }}deg">
+    <div class="mnote{% if loop.index % 3 == 0 %} alt{% endif %}" style="--r:{{ [-1.2, 0.6, -0.4, 1, -0.8, 0.3][loop.index0 % 6] }}deg"
+         {%- if dp %} data-for="{{ dp.data.title }}"{% elif ds %} data-set="{{ ds.id }}"{% endif %}>
       <p>{{ n.t }}</p>
       {%- if n.project or n.tags or n.status or n.date %}
-      <span class="desk__meta">
+      <span class="mnote__meta">
         {%- if dp %}<a href="{{ dp.url }}">({{ n.project | lower }}{% if n.about %} · {{ n.about }}{% endif %})</a>
         {%- elif ds %}<a href="#set-{{ ds.id }}">({{ n.project | lower }}{% if n.about %} · {{ n.about }}{% endif %})</a>
         {%- elif n.project %}<span>({{ n.project | lower }})</span>{% endif %}
         {%- for tg in (n.tags or []) %}<span>({{ tg }})</span>{% endfor %}
-        {%- if n.status %}<span class="desk__status">{{ n.status }}</span>{% endif %}
-        {%- if n.date %}<span class="desk__date">{{ n.date }}</span>{% endif %}
+        {%- if n.status %}<span class="mnote__status">{{ n.status }}</span>{% endif %}
+        {%- if n.date %}<span>{{ n.date }}</span>{% endif %}
       </span>
       {%- endif %}
-    </li>
+    </div>
     {%- endfor %}
-  </ul>
+  </aside>
+  {%- endif %}
 </section>
-{%- endif %}
 
 <section class="about" id="about">
   <div class="reveal" data-reveal>
