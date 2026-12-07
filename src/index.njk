@@ -154,6 +154,7 @@ title: "Raghav Kohli · making sense of things"
     {#- The masthead: his name, then what the work is for in his own words (src/_data/ecology.js),
         with the page's contents as a ledger on the right (design review 2026-09-25, D2). -#}
     <h1 class="work__name">Raghav Kohli</h1>
+    <p class="work__role">Urban designer and researcher, working on resource systems and the electricity grid. Open to roles and consulting.</p>
     <div class="work__lead">
       <div class="work__why">
         {%- for para in ecology.statement %}
@@ -256,6 +257,7 @@ title: "Raghav Kohli · making sense of things"
       out of that understanding.
     </p>
 
+    <div class="about__cvrow">
     <button type="button" class="about__expand" aria-expanded="false" aria-controls="about-cv">
       <span>full cv</span>
       <svg class="about__chev" width="15" height="15" viewBox="0 0 24 24" fill="none"
@@ -263,6 +265,8 @@ title: "Raghav Kohli · making sense of things"
         <path d="M6 9l6 6 6-6" />
       </svg>
     </button>
+    <a class="about__cvlink" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+    </div>
 
     <div class="about__cv" id="about-cv">
       <div class="about__cv-inner">
@@ -390,8 +394,11 @@ title: "Raghav Kohli · making sense of things"
   <div class="reveal" data-reveal>
     <h2 class="eyebrow">(contact)</h2>
     <div class="contact__row">
-      <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <nav class="contact__links">
+      <div class="contact__main">
+        <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="contact__cv" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+      </div>
+      <nav class="contact__links" aria-label="elsewhere">
         {% if site.scholar %}<a href="{{ site.scholar }}">(scholar)</a>{% endif %}
         {% if site.github %}<a href="{{ site.github }}">(github)</a>{% endif %}
         {% if site.linkedin %}<a href="{{ site.linkedin }}">(linkedin)</a>{% endif %}

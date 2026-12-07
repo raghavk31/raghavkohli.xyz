@@ -1706,3 +1706,21 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .plate__hint{display:none;font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);margin-top:7px;}
 @media(max-width:700px){ .plate__hint{display:block;} }
 .plate__svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* ---------- hero line and contact (design review step 5, 2026-12-07) ---------- */
+.work__role{margin:10.5px 0 0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink);max-width:40em;}
+.contact__main{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 21px;min-width:0;}
+.contact__email{text-decoration:none;}
+.contact__email:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;}
+.contact__email:focus-visible,.contact__cv:focus-visible,.contact__links a:focus-visible,.about__cvlink:focus-visible,.about__expand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.contact__cv{font-family:var(--hand);font-size:var(--fs-sm);color:var(--accent);}
+.contact__cv:hover,.about__cvlink:hover{text-decoration:underline;text-underline-offset:3px;}
+.contact__links{font-size:var(--fs-sm);}
+.contact__links a{color:var(--ink);}
+.contact__links a:hover{text-decoration:underline;text-underline-offset:3px;}
+.about__cvrow{display:flex;align-items:center;gap:21px;margin-top:29.75px;}
+.about__cvrow .about__expand{margin-top:0;font-size:var(--fs-sm);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;}
+.about__cvlink{font-family:var(--mono);font-size:var(--fs-sm);color:var(--accent);}
+@media(max-width:700px){
+  .contact__links a,.contact__cv,.about__cvlink,.about__expand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
+}
