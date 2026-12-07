@@ -1,45 +1,40 @@
 {
-  "compiled": "2026-10-21",
-  "model": "anthropic/claude-sonnet-4-5",
+  "compiled": "2026-12-07",
+  "model": "claude-opus-5-5 (by hand in Claude Code)",
   "concepts": [
     {
-      "id": "spirituality",
-      "name": "spirituality",
-      "gist": "Exploring meditation, Geeta, hermetic principles, and the nature of consciousness and soul",
+      "id": "presence",
+      "name": "presence",
+      "gist": "Being in the here and now: attention, memory and the last-day test as ways to live the moment",
       "thoughts": [
-        "mv6ghwbb1wcqhe",
+        "mwyne4c8489ftn",
+        "mwxyjwe6vw18eo",
+        "mvummellx4kdmh",
+        "mvum8h0u81fmw3",
+        "mvqzq7tqv2lsch",
+        "mvmru93yqzd75j",
         "mv20ryvt25edgx",
-        "mupvyu3lcjc4bd",
-        "mul1fdajl7kwnx",
-        "mui87hibuun4ef",
-        "mugkg37m0d232c",
-        "mudrpouvpw5x9o",
-        "mubp7zoajsv3zi"
-      ],
-      "drawn": true
-    },
-    {
-      "id": "gratitude",
-      "name": "gratitude",
-      "gist": "Recognizing the collective effort behind everything experienced and feeling thankful for abundance",
-      "thoughts": [
-        "mvb8s6uqnbt72o",
-        "mv5ag1tln0f54k",
-        "mupw0acl90x190",
         "munx8lb60zoz5q",
-        "mul1fdajl7kwnx"
+        "mujk6pahg6mehq",
+        "mui87hibuun4ef",
+        "mudrpouvpw5x9o"
       ],
       "drawn": true
     },
     {
-      "id": "mind-killers",
-      "name": "mind killers",
-      "gist": "Struggling with anger, ego, lust, jealousy and other emotions that sabotage self-control",
+      "id": "identity",
+      "name": "identity",
+      "gist": "Defining and upgrading one's sense of self, purpose, and values across different life domains",
       "thoughts": [
-        "mv7wkm7c2r2gjo",
-        "mv6ghwbb1wcqhe",
-        "mv20rmcxtwag6t",
+        "mwxyjwe6vw18eo",
+        "mvrsnpi1a92602",
+        "mvmrqh66uhzgaq",
+        "mvig18vvfbxjh6",
+        "mv5m175c8izqp3",
+        "mv42xfox6qplq3",
         "muxtha0mblkwtr",
+        "muwhqqj7mqd6hx",
+        "mujk6pahg6mehq",
         "mui7c4nzgaszb8"
       ],
       "drawn": true
@@ -49,11 +44,128 @@
       "name": "purpose",
       "gist": "Searching for what gets one out of bed, balancing enjoyment with meaningful contribution",
       "thoughts": [
+        "mwyne4c8489ftn",
+        "mwxyjwe6vw18eo",
+        "mvmrqh66uhzgaq",
         "mv5m175c8izqp3",
-        "mv20ryvt25edgx",
-        "muwhqqj7mqd6hx",
+        "mv5ag1tln0f54k",
+        "munzlky33nv1pc",
         "munx8lb60zoz5q",
         "mujk6pahg6mehq"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "startup-journey",
+      "name": "startup journey",
+      "gist": "Building and shutting down Perspectives, learning from failure, wishful thinking vs manifesting",
+      "thoughts": [
+        "mvum8h0u81fmw3",
+        "mvb8s6uqnbt72o",
+        "mv5agnc91gev0k",
+        "mv5agcefyrxhr4",
+        "mv42xfox6qplq3",
+        "mul1fdajl7kwnx",
+        "mui1vn8ga5tz72",
+        "mugkg37m0d232c"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "being-human",
+      "name": "being human",
+      "gist": "What a human is and does as machines think, code and make: errors, memories and work worth keeping",
+      "thoughts": [
+        "mvum8h0u81fmw3",
+        "mvms8zdtb5gxpw",
+        "mv9h8l2r8f8kn3",
+        "musjjsstkr2o5q",
+        "munzlky33nv1pc",
+        "muggxk52zjm0oz"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "failure",
+      "name": "failure",
+      "gist": "Falling out of consistency and resetting; failing fast and often until failing loses its sting",
+      "thoughts": [
+        "mxcw58hxzjzux3",
+        "mx9vsux6i5q17j",
+        "mx1tb2ag9usfdc",
+        "mvlus49fhu35od",
+        "mv20rmcxtwag6t",
+        "musjjsstkr2o5q"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "gratitude",
+      "name": "gratitude",
+      "gist": "Recognizing the collective effort behind everything experienced and feeling thankful for abundance",
+      "thoughts": [
+        "mx9vsux6i5q17j",
+        "mwyne4c8489ftn",
+        "mvb8s6uqnbt72o",
+        "mv5ag1tln0f54k",
+        "mupw0acl90x190",
+        "mul1fdajl7kwnx"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "mind-killers",
+      "name": "mind killers",
+      "gist": "Struggling with anger, ego, lust, jealousy and other emotions that sabotage self-control",
+      "thoughts": [
+        "mvmrqh66uhzgaq",
+        "mv7wkm7c2r2gjo",
+        "mv6ghwbb1wcqhe",
+        "mv5m175c8izqp3",
+        "muxtha0mblkwtr",
+        "mui7c4nzgaszb8"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "reality",
+      "name": "reality",
+      "gist": "Questioning the nature of reality through physics, computation, and consciousness",
+      "thoughts": [
+        "mvumm8iu20sw5e",
+        "mvncnru6q49xqq",
+        "mv9h8l2r8f8kn3",
+        "mupvyu3lcjc4bd",
+        "muggxk52zjm0oz",
+        "mubp7zoajsv3zi"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "spirituality",
+      "name": "spirituality",
+      "gist": "Exploring meditation, Geeta, hermetic principles, and the nature of consciousness and soul",
+      "thoughts": [
+        "mx9vsux6i5q17j",
+        "mvrsnpi1a92602",
+        "mvmshpy4m4tsud",
+        "mv20ryvt25edgx",
+        "mupvyu3lcjc4bd",
+        "mubp7zoajsv3zi"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "surrender",
+      "name": "surrender",
+      "gist": "Letting go of results, comparison and control; acting without attachment to what comes of it",
+      "thoughts": [
+        "mvuoob6z4tkgrw",
+        "mvmrqh66uhzgaq",
+        "mv5m175c8izqp3",
+        "mujk6pahg6mehq",
+        "mui7c4nzgaszb8",
+        "mudrpouvpw5x9o"
       ],
       "drawn": true
     },
@@ -65,6 +177,7 @@
         "mv5ag1tln0f54k",
         "munzlky33nv1pc",
         "mul1fdajl7kwnx",
+        "mujk6pahg6mehq",
         "muggxk52zjm0oz"
       ],
       "drawn": true
@@ -74,46 +187,11 @@
       "name": "discipline",
       "gist": "Building habits, streaks, and self-control to train the mind and resist sense gratification",
       "thoughts": [
-        "mv6ghwbb1wcqhe",
-        "mupvyu3lcjc4bd",
-        "munx8lb60zoz5q",
-        "mui7c4nzgaszb8"
-      ],
-      "drawn": true
-    },
-    {
-      "id": "identity",
-      "name": "identity",
-      "gist": "Defining and upgrading one's sense of self, purpose, and values across different life domains",
-      "thoughts": [
-        "mv5m175c8izqp3",
-        "mv42xfox6qplq3",
-        "muxtha0mblkwtr",
-        "mui7c4nzgaszb8"
-      ],
-      "drawn": true
-    },
-    {
-      "id": "modes-of-nature",
-      "name": "modes of nature",
-      "gist": "Understanding actions through three modes: goodness, passion, and ignorance from Geeta",
-      "thoughts": [
-        "mv5m175c8izqp3",
-        "mui87hibuun4ef",
-        "mugkg37m0d232c",
-        "mudrpouvpw5x9o"
-      ],
-      "drawn": true
-    },
-    {
-      "id": "startup-journey",
-      "name": "startup journey",
-      "gist": "Building and shutting down Perspectives, learning from failure, wishful thinking vs manifesting",
-      "thoughts": [
-        "mvb8s6uqnbt72o",
-        "mv5agnc91gev0k",
-        "mv5agcefyrxhr4",
-        "mui1vn8ga5tz72"
+        "mxcw58hxzjzux3",
+        "mx9vsux6i5q17j",
+        "mx7fd5lxclyvaw",
+        "mvig29ar2630zz",
+        "mv6ghwbb1wcqhe"
       ],
       "drawn": true
     },
@@ -122,20 +200,10 @@
       "name": "communication",
       "gist": "Understanding the complexity of human connection through thought, action, processing, and reaction",
       "thoughts": [
+        "mvum8h0u81fmw3",
         "mvb8s6uqnbt72o",
         "mv6hc4x3wg21yk",
         "mui1vn8ga5tz72"
-      ],
-      "drawn": true
-    },
-    {
-      "id": "desire",
-      "name": "desire",
-      "gist": "Wrestling with desire as both driver of ambition and source of suffering per Geeta teachings",
-      "thoughts": [
-        "mujk6pahg6mehq",
-        "mui1vn8ga5tz72",
-        "mugkg37m0d232c"
       ],
       "drawn": true
     },
@@ -144,6 +212,7 @@
       "name": "future of work",
       "gist": "Envisioning human work focused on ecology, economy, education, and resource management with AI",
       "thoughts": [
+        "musjjsstkr2o5q",
         "munzlky33nv1pc",
         "munzld55g6x3cm",
         "muggxk52zjm0oz"
@@ -151,13 +220,13 @@
       "drawn": true
     },
     {
-      "id": "reality",
-      "name": "reality",
-      "gist": "Questioning the nature of reality through physics, computation, and consciousness",
+      "id": "death",
+      "name": "death",
+      "gist": "Contemplating mortality, making peace with suffering, and dealing with fear of missing out",
       "thoughts": [
-        "mv9h8l2r8f8kn3",
-        "muggxk52zjm0oz",
-        "mubp7zoajsv3zi"
+        "mwyne4c8489ftn",
+        "mv20ryvt25edgx",
+        "munx8lb60zoz5q"
       ],
       "drawn": true
     },
@@ -166,8 +235,52 @@
       "name": "geeta",
       "gist": "Repeatedly studying and applying teachings from the Bhagavad Geeta to daily life",
       "thoughts": [
+        "mui1vn8ga5tz72",
         "mugkg37m0d232c",
         "mudrpouvpw5x9o"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "illusion",
+      "name": "illusion",
+      "gist": "Seeing material existence as maya, a mental conception of the infinite mind",
+      "thoughts": [
+        "mvrt0gkmqossz0",
+        "mvncnru6q49xqq",
+        "mubp7zoajsv3zi"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "mental-transmutation",
+      "name": "mental transmutation",
+      "gist": "Applying hermetic principles to change mental states, vibrations, and polarity through will",
+      "thoughts": [
+        "mvrt0gkmqossz0",
+        "mv20rmcxtwag6t",
+        "mupvyu3lcjc4bd"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "modes-of-nature",
+      "name": "modes of nature",
+      "gist": "Understanding actions through three modes: goodness, passion, and ignorance from Geeta",
+      "thoughts": [
+        "munx8lb60zoz5q",
+        "mugkg37m0d232c",
+        "mudrpouvpw5x9o"
+      ],
+      "drawn": true
+    },
+    {
+      "id": "desire",
+      "name": "desire",
+      "gist": "Wrestling with desire as both driver of ambition and source of suffering per Geeta teachings",
+      "thoughts": [
+        "mv6ghwbb1wcqhe",
+        "mugkg37m0d232c"
       ],
       "drawn": true
     },
@@ -181,15 +294,6 @@
       "drawn": false
     },
     {
-      "id": "death",
-      "name": "death",
-      "gist": "Contemplating mortality, making peace with suffering, and dealing with fear of missing out",
-      "thoughts": [
-        "mv20ryvt25edgx"
-      ],
-      "drawn": false
-    },
-    {
       "id": "feedback",
       "name": "feedback",
       "gist": "Receiving and valuing critical feedback as a gift for personal growth and self-improvement",
@@ -197,27 +301,237 @@
         "mvb8s6uqnbt72o"
       ],
       "drawn": false
-    },
-    {
-      "id": "illusion",
-      "name": "illusion",
-      "gist": "Seeing material existence as maya, a mental conception of the infinite mind",
-      "thoughts": [
-        "mubp7zoajsv3zi"
-      ],
-      "drawn": false
-    },
-    {
-      "id": "mental-transmutation",
-      "name": "mental transmutation",
-      "gist": "Applying hermetic principles to change mental states, vibrations, and polarity through will",
-      "thoughts": [
-        "mupvyu3lcjc4bd"
-      ],
-      "drawn": false
     }
   ],
   "thoughts": [
+    {
+      "id": "mxcw58hxzjzux3",
+      "title": "reset button",
+      "created": 1796625013317,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "failure",
+        "discipline"
+      ]
+    },
+    {
+      "id": "mx9vsux6i5q17j",
+      "title": "failing again",
+      "created": 1796443037322,
+      "seed": false,
+      "lead": "every few weeks, there comes a time when i completely go out of consistency. over the past few days that's what's been up. I have been focusing on college applications and had my test before that and some other excuse before that. And today after soo many days, I was able to wake up early in the morning just because…",
+      "concepts": [
+        "failure",
+        "discipline",
+        "gratitude",
+        "spirituality"
+      ]
+    },
+    {
+      "id": "mx7fd5lxclyvaw",
+      "title": "challenging the self",
+      "created": 1796294498469,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "discipline"
+      ]
+    },
+    {
+      "id": "mx1tb2ag9usfdc",
+      "title": "fail better",
+      "created": 1795955118424,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "failure"
+      ]
+    },
+    {
+      "id": "mwyne4c8489ftn",
+      "title": "one day to live",
+      "created": 1795763784824,
+      "seed": false,
+      "lead": "i have been watching 'successful' people talk for a long long time. As a kid, i would keep listening to steve jobs on youtube all the time. One of the things he said was about how he looks in the mirror every morning and asks himself whether he's still do what he's about to do that day if it were his last day to live,…",
+      "concepts": [
+        "death",
+        "presence",
+        "gratitude",
+        "purpose"
+      ]
+    },
+    {
+      "id": "mwxyjwe6vw18eo",
+      "title": "why not?",
+      "created": 1795722064062,
+      "seed": false,
+      "lead": "I started preparing for gmat this june, and then along the way changed it to gre- which i ended up taking last week. I wonder why did i choose to sit for a test now? While i was preparing for it, i was often wondering why am i studying the quant and the verbal? why am i spending hours into something that i'm not even…",
+      "concepts": [
+        "purpose",
+        "presence",
+        "identity"
+      ]
+    },
+    {
+      "id": "mvuoob6z4tkgrw",
+      "title": "practicing detachment",
+      "created": 1793347292843,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "surrender"
+      ]
+    },
+    {
+      "id": "mvummellx4kdmh",
+      "title": "attention is all we need",
+      "created": 1793343844713,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "presence"
+      ]
+    },
+    {
+      "id": "mvumm8iu20sw5e",
+      "title": "celestial holography",
+      "created": 1793343836838,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "reality"
+      ]
+    },
+    {
+      "id": "mvum8h0u81fmw3",
+      "title": "memories make us human?",
+      "created": 1793343194670,
+      "seed": false,
+      "lead": "As part of a year long experiment, we helped groups of 'strangers' to come together and share lived experiences, or memories. In most of these, i had the opportunity to be an active or passive seeker, absorbing experiences of people across cultures, ideologies and 'perspectives'. it's crazy how memory and its…",
+      "concepts": [
+        "presence",
+        "being-human",
+        "communication",
+        "startup-journey"
+      ]
+    },
+    {
+      "id": "mvrt0gkmqossz0",
+      "title": "the universe is mental",
+      "created": 1793173179622,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "mental-transmutation",
+        "illusion"
+      ]
+    },
+    {
+      "id": "mvrsnpi1a92602",
+      "title": "i am bubble, make me ocean",
+      "created": 1793172584665,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "spirituality",
+        "identity"
+      ]
+    },
+    {
+      "id": "mvqzq7tqv2lsch",
+      "title": "flow state",
+      "created": 1793123992862,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "presence"
+      ]
+    },
+    {
+      "id": "mvncnru6q49xqq",
+      "title": "all a simulation?",
+      "created": 1792903849134,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "reality",
+        "illusion"
+      ]
+    },
+    {
+      "id": "mvmshpy4m4tsud",
+      "title": "meditations",
+      "created": 1792869974428,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "spirituality"
+      ]
+    },
+    {
+      "id": "mvms8zdtb5gxpw",
+      "title": "billion humans, few emotions",
+      "created": 1792869566753,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "being-human"
+      ]
+    },
+    {
+      "id": "mvmru93yqzd75j",
+      "title": "time and me",
+      "created": 1792868879518,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "presence"
+      ]
+    },
+    {
+      "id": "mvmrqh66uhzgaq",
+      "title": "surrender",
+      "created": 1792868703342,
+      "seed": false,
+      "lead": "i have been having crippling anxiety lately around how i am not useful enough. i chose an unconventional path and given my ambition, i chose to leave my job and identify areas i really want to contribute in. in this journey of exploring, it is taking me beyond my imagination into parts of study that i have only been…",
+      "concepts": [
+        "surrender",
+        "purpose",
+        "mind-killers",
+        "identity"
+      ]
+    },
+    {
+      "id": "mvlus49fhu35od",
+      "title": "spectacular failure is better than mediocre success",
+      "created": 1792813352595,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "failure"
+      ]
+    },
+    {
+      "id": "mvig29ar2630zz",
+      "title": "discomfort",
+      "created": 1792607232915,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "discipline"
+      ]
+    },
+    {
+      "id": "mvig18vvfbxjh6",
+      "title": "the urge to become (or stay) relevant",
+      "created": 1792607185723,
+      "seed": true,
+      "lead": "",
+      "concepts": [
+        "identity"
+      ]
+    },
     {
       "id": "mvb8s6uqnbt72o",
       "title": "feedback is a gift",
@@ -238,6 +552,7 @@
       "seed": true,
       "lead": "",
       "concepts": [
+        "being-human",
         "reality"
       ]
     },
@@ -269,8 +584,8 @@
       "lead": "my mind feels like the tide of a super turbulent ocean. the more i try to go against the tide, the more it keeps thrashing me back against the rocks. how do i train it, control it, calm it down and use it to serve? it feels extremely hard to break habit loops, form habit loops and stack positive reinforcement loops…",
       "concepts": [
         "discipline",
-        "mind-killers",
-        "spirituality"
+        "desire",
+        "mind-killers"
       ]
     },
     {
@@ -281,8 +596,9 @@
       "lead": "i am the most refined version of me. what does that mean? the most refined version of me is unattached. it's completely involved in the moment, without a flicker of thought about the future or the past, unless that's the core exercise. This version of me respects time, it respects every material entity, living or…",
       "concepts": [
         "identity",
+        "mind-killers",
         "purpose",
-        "modes-of-nature"
+        "surrender"
       ]
     },
     {
@@ -313,7 +629,8 @@
       "lead": "my sister-in-law comes from Japan, and on a recent trip together i observed her saying 'itadakimasu' right before having any meal. literally, It means \"I humbly receive\". every single thing i use, i consume, eat, drink, listen, see, read, touch- is made by the effort of millions and millions of people. Right from…",
       "concepts": [
         "gratitude",
-        "abundance"
+        "abundance",
+        "purpose"
       ]
     },
     {
@@ -321,10 +638,11 @@
       "title": "being anti-disciplinary",
       "created": 1791738646449,
       "seed": false,
-      "lead": "more often than not, the identity associated with me has been about the work i do. when i was a student in school, i was a 'pcm' student (physics chemistry maths), when i went to college, i became an 'urban designer', when i went to job, i became a 'climate consultant', and it was always a mess for me. I used to love…",
+      "lead": "more often than not, the identity associated with me has been about the work i do. when i was a student in school, i was a 'pcm' student (physics chemistry maths), when i went to college, i became an 'urban designer', when i went to job, i became a 'climate consultant', and even though i deliberately went on untrodden…",
       "concepts": [
         "anti-disciplinary",
-        "identity"
+        "identity",
+        "startup-journey"
       ]
     },
     {
@@ -336,7 +654,7 @@
       "concepts": [
         "death",
         "spirituality",
-        "purpose"
+        "presence"
       ]
     },
     {
@@ -346,7 +664,8 @@
       "seed": true,
       "lead": "",
       "concepts": [
-        "mind-killers"
+        "failure",
+        "mental-transmutation"
       ]
     },
     {
@@ -375,16 +694,20 @@
       "seed": true,
       "lead": "",
       "concepts": [
-        "purpose"
+        "identity"
       ]
     },
     {
       "id": "musjjsstkr2o5q",
       "title": "to err is human",
       "created": 1791040969613,
-      "seed": true,
-      "lead": "",
-      "concepts": []
+      "seed": false,
+      "lead": "I vividly remember my first week at my undergrad college, a design school. On the first day, we saw our 4 professors arranging stools, tools and other objects in weird compositions. This was the start of relearning 'ways of seeing'. Ofcourse john berger's way of explaining that was interesting, but this was the start…",
+      "concepts": [
+        "being-human",
+        "future-of-work",
+        "failure"
+      ]
     },
     {
       "id": "mupw0acl90x190",
@@ -404,8 +727,8 @@
       "lead": "some of the hermetic axioms i need to apply in my life daily: to change my mood or mental state- i need to change my vibration. / effort of will- when deliberately directed by fixing my attention upon a more desirable state is how i change my reality. will directs attention, and attention changes the vibration. the…",
       "concepts": [
         "mental-transmutation",
-        "spirituality",
-        "discipline"
+        "reality",
+        "spirituality"
       ]
     },
     {
@@ -416,7 +739,9 @@
       "lead": "this is something i've thought and read about quite a bit lately. with the incoming of AI in general lives, it's become an even important question to think about, and maybe design towards. i believe the future of human work will be more around the sustenance of ecology, economy and education. this seems obvious but…",
       "concepts": [
         "future-of-work",
-        "abundance"
+        "abundance",
+        "purpose",
+        "being-human"
       ]
     },
     {
@@ -437,8 +762,9 @@
       "lead": "life in a job vs life in no standard job is very much different. since i left my job in dec 2024, life has been on quite a ride and i have loved it, but it comes with its own challenges. what is it that gets me out of my bed every day. i need to understand and figure out the 'purpose', but then if death is the only…",
       "concepts": [
         "purpose",
-        "discipline",
-        "gratitude"
+        "modes-of-nature",
+        "death",
+        "presence"
       ]
     },
     {
@@ -450,18 +776,21 @@
       "concepts": [
         "abundance",
         "gratitude",
-        "spirituality"
+        "startup-journey"
       ]
     },
     {
       "id": "mujk6pahg6mehq",
       "title": "what do 'i' want?",
       "created": 1790497842569,
-      "seed": true,
-      "lead": "",
+      "seed": false,
+      "lead": "Well this is such a simple yet so convoluted thought. To begin exploring this, I want to first try to express who 'i' really am. Am i a collection of atoms floating in the expanse of nothingness, or a monkey who thinks he can conquer the mind using intelligence and work out his monkey plans, or a particle of energy…",
       "concepts": [
-        "desire",
-        "purpose"
+        "purpose",
+        "abundance",
+        "surrender",
+        "presence",
+        "identity"
       ]
     },
     {
@@ -471,8 +800,7 @@
       "seed": true,
       "lead": "",
       "concepts": [
-        "modes-of-nature",
-        "spirituality"
+        "presence"
       ]
     },
     {
@@ -483,7 +811,7 @@
       "lead": "since childhood, i've had a moderate temperament, very balanced. it was only in certain instances which keep rewinding in my head, when i lost it. in some of these instances, something in the external environment triggered me so much that i lost control of my mind, shouted out stuff that i cant take back. wrong or…",
       "concepts": [
         "mind-killers",
-        "discipline",
+        "surrender",
         "identity"
       ]
     },
@@ -496,7 +824,7 @@
       "concepts": [
         "startup-journey",
         "communication",
-        "desire"
+        "geeta"
       ]
     },
     {
@@ -508,8 +836,8 @@
       "concepts": [
         "desire",
         "geeta",
-        "spirituality",
-        "modes-of-nature"
+        "modes-of-nature",
+        "startup-journey"
       ]
     },
     {
@@ -521,16 +849,9 @@
       "concepts": [
         "reality",
         "future-of-work",
-        "abundance"
+        "abundance",
+        "being-human"
       ]
-    },
-    {
-      "id": "muex58unwwwhsi",
-      "title": "communicating grids",
-      "created": 1790217278735,
-      "seed": true,
-      "lead": "",
-      "concepts": []
     },
     {
       "id": "mudrpouvpw5x9o",
@@ -541,7 +862,8 @@
       "concepts": [
         "modes-of-nature",
         "geeta",
-        "spirituality"
+        "surrender",
+        "presence"
       ]
     },
     {
