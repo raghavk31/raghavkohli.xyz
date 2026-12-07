@@ -1,9 +1,8 @@
 ---
 title: Surat Climate Action Plan
-subtitle: A city audited ward by ward, then given a pathway to net zero by 2047.
-question: what does a city have to see about itself before it can promise net zero?
+subtitle: "Surat's net-zero plan: a fast-growing industrial city, its emissions, its exposure to floods and heat, and a pathway to net zero by 2047."
+question: What does net zero by 2047 mean for a city whose growth runs on industry?
 desc: c40 · iclei · net-zero crcap
-snippet: Surat chose the harder target
 topics: [water, energy, buildings, mobility, waste, air]
 size: md
 offset: ""
@@ -25,21 +24,21 @@ covers:
   - { t: /assets/projects/surat-crcap/c2.jpg, f: /assets/projects/surat-crcap/c2-f.jpg, w: 754, h: 942 }
   - { t: /assets/projects/surat-crcap/c3.jpg, f: /assets/projects/surat-crcap/c3-f.jpg, w: 754, h: 942 }
   - { t: /assets/projects/surat-crcap/c4.jpg, f: /assets/projects/surat-crcap/c4-f.jpg, w: 754, h: 942 }
-lead: "Surat's Net-Zero Climate Resilient City Action Plan is the most ambitious of the three Gujarat plans: the same ward-level audit, the same greenhouse-gas inventory, but a pathway that reaches net zero in 2047, twenty-three years ahead of the national target. Published by the Surat Municipal Corporation with C40 Cities and ICLEI South Asia. I co-authored the sector strategies and designed the book."
+lead: "Surat's Net-Zero Climate Resilient City Action Plan follows the method of the Ahmedabad and Vadodara plans, but sets a pathway to net zero by 2047, twenty-three years ahead of the national target of 2070. Surat's economy runs on textiles and diamonds; manufacturing is the largest source of its emissions, and those emissions grew by more than a quarter in five years. The city also sits on a river that floods, with the coast behind it. The plan was published by the Surat Municipal Corporation with C40 Cities and ICLEI South Asia. I co-authored the sector strategies and designed the book."
 # routing deferred, see TODOS.md "Reading order"; placeholder label until decided
 next: Ahmedabad Climate Action Plan · the same instrument, first city
-open: { src: /assets/projects/surat-crcap/01.jpg, w: 750, h: 1357, tall: true, fig: fig.01, cap: "The net-zero pathway. Annual emissions 2023 to 2047, business-as-usual on the left, each mitigation action peeled away by sector until the remaining line meets the target trajectory: 74.3% below BAU in 2047." }
+open: { src: /assets/projects/surat-crcap/01.jpg, w: 750, h: 1357, tall: true, fig: fig.01, cap: "The net-zero pathway. Annual emissions 2023 to 2047, business as usual on the left, with each mitigation action taken away by sector until the remaining line meets the target trajectory: 74.3% below BAU in 2047." }
 chapters:
   - n: "00"
     name: the city
     title: One municipality, 2023–24
     plates:
-      - { src: /assets/projects/surat-crcap/02.jpg, w: 1800, h: 1272, fig: fig.02, cap: "Demography. The city by zone and ward, and the population the plan is written for." }
-      - { src: /assets/projects/surat-crcap/03.jpg, w: 1800, h: 1272, fig: fig.03, cap: "Land use. The development plan the city already has, and the region the climate plan sits inside." }
-      - { src: /assets/projects/surat-crcap/04.jpg, w: 1800, h: 1272, fig: fig.04, cap: "Where it breaks. The stormwater gaps, drawn: silted creeks, drains blocked by waste, the wards that flood, and the projects budgeted to fix them." }
+      - { src: /assets/projects/surat-crcap/02.jpg, w: 1800, h: 1272, fig: fig.02, cap: "Demography. The city by zone and ward, and its population." }
+      - { src: /assets/projects/surat-crcap/03.jpg, w: 1800, h: 1272, fig: fig.03, cap: "Land use. The development plan already in force, and the region the climate plan sits within." }
+      - { src: /assets/projects/surat-crcap/04.jpg, w: 1800, h: 1272, fig: fig.04, cap: "Identifying infrastructural gaps. Stormwater: silted creeks, drains blocked by waste, the wards that flood, and the projects budgeted to address them." }
   - n: "01"
     name: the atlas
-    title: The city, drawn one layer at a time
+    title: Spatial assessment of systems and hazards
     swap:
       items:
         - { band: the systems, src: /assets/projects/surat-crcap/05-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/05.jpg, w: 1800, h: 1272, fig: fig.05, name: wastewater, cap: "Wastewater network and infrastructure. Sewage treatment plants, pumping stations and the sewer network." }
@@ -56,20 +55,20 @@ chapters:
         - { src: /assets/projects/surat-crcap/16-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/16.jpg, w: 1800, h: 1272, fig: fig.16, name: flood & disease, cap: "Flood-prone areas with a high incidence of water- and vector-borne disease complaints." }
         - { src: /assets/projects/surat-crcap/17-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/17.jpg, w: 1800, h: 1272, fig: fig.17, name: flood exposure, cap: "Population vulnerable to urban flooding." }
         - { src: /assets/projects/surat-crcap/18-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/18.jpg, w: 1800, h: 1272, fig: fig.18, name: schools & flood, cap: "Municipal schools and anganwadis vulnerable to urban flooding." }
-        - { band: where the two meet, src: /assets/projects/surat-crcap/19-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/19.jpg, w: 1800, h: 1272, fig: fig.19, name: heat × water, cap: "Wards impacted by issues related to urban heat and water supply. The first cross: hazard against infrastructure." }
+        - { band: where the two meet, src: /assets/projects/surat-crcap/19-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/19.jpg, w: 1800, h: 1272, fig: fig.19, name: heat × water, cap: "Wards impacted by issues related to urban heat and water supply. The first overlay of a hazard on an infrastructure gap." }
         - { src: /assets/projects/surat-crcap/20-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/20.jpg, w: 1800, h: 1272, fig: fig.20, name: flood × water, cap: "Wards exposed to urban flooding and water-quality issues." }
         - { src: /assets/projects/surat-crcap/21-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/21.jpg, w: 1800, h: 1272, fig: fig.21, name: flood × wastewater, cap: "Wards exposed to urban flooding and wastewater management issues." }
         - { src: /assets/projects/surat-crcap/22-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/22.jpg, w: 1800, h: 1272, fig: fig.22, name: flood × solid waste, cap: "Wards exposed to urban flooding and solid waste management issues." }
         - { src: /assets/projects/surat-crcap/23-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/23.jpg, w: 1800, h: 1272, fig: fig.23, name: transit × heat, cap: "Public transport stations and traffic junctions impacted by urban heat." }
         - { src: /assets/projects/surat-crcap/24-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/24.jpg, w: 1800, h: 1272, fig: fig.24, name: roads × flood, cap: "Wards with compromised road infrastructure, vulnerable to urban flooding." }
         - { src: /assets/projects/surat-crcap/25-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/25.jpg, w: 1800, h: 1272, fig: fig.25, name: emergency × flood, cap: "Emergency services vulnerable to urban flooding or waterlogging." }
-        - { band: the composite, src: /assets/projects/surat-crcap/26-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/26.jpg, w: 1800, h: 1272, fig: fig.26, name: every hazard at once, cap: "Wards impacted by climate hazards and fragile urban systems. Every hazard laid over every fragile system: the wards the plan has to answer for first." }
+        - { band: the composite, src: /assets/projects/surat-crcap/26-s.jpg, sw: 707, sh: 1000, full: /assets/projects/surat-crcap/26.jpg, w: 1800, h: 1272, fig: fig.26, name: every hazard at once, cap: "Wards impacted by climate hazards and fragile urban systems. Every hazard overlaid on every weak system, to identify the wards to prioritise." }
   - n: "02"
     name: the inventory
-    title: A number the city can be held to
+    title: Emissions from an industrial city
     side: left
     plates:
-      - { src: /assets/projects/surat-crcap/27.jpg, w: 1800, h: 1272, fig: fig.27, cap: "The inventory. Energy use and emissions by sector and by source, 2023–24: 10.43 million tCO₂e, manufacturing first, transport second." }
+      - { src: /assets/projects/surat-crcap/27.jpg, w: 1800, h: 1272, fig: fig.27, cap: "The inventory. Energy use and emissions by sector and by source, 2023–24: 10.43 million tCO₂e, with manufacturing first and transport second." }
     tiles:
       fig: fig.28–33
       cap: "Sector by sector. Energy use and emissions, 2019–20 to 2023–24: residential, commercial, industry, transport, waste, municipal operations."
@@ -89,20 +88,20 @@ chapters:
         - { n: "40%", l: "from manufacturing and construction" }
   - n: "03"
     name: the pathway
-    title: Three lines to 2047
+    title: A pathway to 2047
     plates:
-      - { src: /assets/projects/surat-crcap/34.jpg, w: 1800, h: 1272, fig: fig.34, cap: "The pathway, whole. Mitigation potential of every action in the net-zero pathway, 2023–2047, and the table beside it: 46.3% below BAU in 2030, 54.8% in 2035, 74.3% in 2047." }
-      - { src: /assets/projects/surat-crcap/35.jpg, w: 1800, h: 1272, fig: fig.35, cap: "The progressive action scenario. Every scheme already on the books, pushed as far as it goes." }
-      - { src: /assets/projects/surat-crcap/36.jpg, w: 1800, h: 1272, fig: fig.36, cap: "What remains. The residual emissions in 2047 and the barriers between the pathway and zero." }
+      - { src: /assets/projects/surat-crcap/34.jpg, w: 1800, h: 1272, fig: fig.34, cap: "The full pathway. Mitigation potential of every action in the net-zero pathway, 2023–2047, and the table beside it: 46.3% below BAU in 2030, 54.8% in 2035, 74.3% in 2047." }
+      - { src: /assets/projects/surat-crcap/35.jpg, w: 1800, h: 1272, fig: fig.35, cap: "The progressive action scenario. Every existing scheme taken as far as it goes." }
+      - { src: /assets/projects/surat-crcap/36.jpg, w: 1800, h: 1272, fig: fig.36, cap: "What remains. The residual emissions in 2047, and the barriers between the pathway and zero." }
   - n: "04"
     name: strategies
-    title: Nine sectors, one goal each
+    title: Sector strategies, with health added
     side: left
     plates:
-      - { src: /assets/projects/surat-crcap/37.jpg, w: 1800, h: 1272, fig: fig.37, cap: "The strategy sheet. Nine sectors across the page: built environment and energy, transport, water, wastewater, stormwater, solid waste, greening, health, air." }
+      - { src: /assets/projects/surat-crcap/37.jpg, w: 1800, h: 1272, fig: fig.37, cap: "The strategy sheet. Nine sectors on one page: built environment and energy, transport, water, wastewater, stormwater, solid waste, greening, health, air." }
     tiles:
       fig: fig.38–45
-      cap: "The sector goals, drawn, and the targets by decade behind them."
+      cap: "The sector goals, illustrated, with the targets by decade behind them."
       items:
         - { src: /assets/projects/surat-crcap/38.jpg, w: 1800, h: 1272, tile: /assets/projects/surat-crcap/38-t.jpg, tw: 640, th: 463, cap: "Executive summary. The sector goals, drawn: built environment, transport, water." }
         - { src: /assets/projects/surat-crcap/39.jpg, w: 1800, h: 1272, tile: /assets/projects/surat-crcap/39-t.jpg, tw: 640, th: 475, cap: "Executive summary. Wastewater, stormwater, solid waste." }
@@ -114,7 +113,7 @@ chapters:
         - { src: /assets/projects/surat-crcap/45.jpg, w: 1800, h: 1272, tile: /assets/projects/surat-crcap/45-t.jpg, tw: 640, th: 452, cap: "Sector targets. Air quality." }
   - n: "05"
     name: actions
-    title: Sheets a department can pick up
+    title: Action sheets
     plates:
       - { src: /assets/projects/surat-crcap/46.jpg, w: 1800, h: 1272, fig: fig.46, cap: "An action sheet. Built environment: adaptation strategies with their targets, implementing entities, financing modes, indicative costs and resilience impact." }
     tiles:
@@ -132,7 +131,7 @@ chapters:
         - { src: /assets/projects/surat-crcap/55.jpg, w: 1800, h: 1272, tile: /assets/projects/surat-crcap/55-t.jpg, tw: 385, th: 640, cap: "Air quality. Sector sheet." }
 outcome:
   built: "Net-Zero Climate Resilient City Action Plan, Surat. June 2025. Published by the Surat Municipal Corporation with C40 Cities and ICLEI South Asia. The third Gujarat plan after Ahmedabad and Vadodara, and the first to commit to net zero by 2047."
-  next: "Put the three cities on one instrument, the same sectors, the same baseline year, the same chart, so that a reader can see which city is furthest from its line and why."
+  next: "The three Gujarat plans use the same method but different base years and boundaries. Putting them on the same sectors, base year and chart would show which city is furthest from its pathway, and perhaps why."
 cites:
   - { a: "Lwasa, S., Seto, K.C., et al.", y: 2022, t: "Urban Systems and Other Settlements", in: "IPCC AR6 Working Group III, ch. 8, Cambridge University Press", href: "https://doi.org/10.1017/9781009157926.010" }
   - { a: "Dodman, D., Hayward, B., Pelling, M., et al.", y: 2022, t: "Cities, Settlements and Key Infrastructure", in: "IPCC AR6 Working Group II, ch. 6, Cambridge University Press", href: "https://doi.org/10.1017/9781009325844.008" }
@@ -143,59 +142,56 @@ cites:
 
 ## 00 the city
 
-Surat is India's textile and diamond city and one of its fastest-growing: eight million
-people in the municipal limits, a river that floods, a coast at its back. This plan
-starts, as the Ahmedabad and Vadodara plans did, from one municipality in one year:
-Surat, 2023–24, by zone and by ward, in the units the corporation uses.
+Surat is India's textile and diamond city and one of its fastest-growing: around eight million
+people within municipal limits, the Tapi running through it, and the coast close behind. Like the
+Ahmedabad and Vadodara plans, this one starts from one year, 2023–24, by zone and by ward, in the
+units the corporation uses. Unlike them, it was prepared with C40 Cities rather than under
+CapaCities, and it aims for net zero by 2047.
 
 ## 01 the atlas
 
-Before the plan proposes anything, it draws. Twenty-two maps at ward level, in three
-passes. First the infrastructure as it stands: wastewater, drainage, waste,
-transport, green cover, parks, fire cover, health. Then the hazards: air, the
-slums and schools inside the heat, the flood-prone areas and the disease complaints
-that follow them. Then the cross: heat laid over water supply, flood over wastewater,
-flood over waste, flood over the roads and the emergency services that depend on them,
-and, last, one composite of every hazard against every fragile system.
+Twenty-two ward-level maps in three passes. First the systems as they stand: wastewater, drainage,
+waste, public transport within a 400 m walk, green cover, parks, fire stations, and the distance from
+slum settlements to government health care. Then the hazards: air pollution, slums and also
+municipal schools and anganwadis exposed to heat, flood-prone areas, and disease complaints in the
+wards that flood. Then the overlays: heat on water supply, flooding on water quality, wastewater and
+waste, flooding on roads and emergency services, and one composite of every hazard against every
+weak system.
 
-They are one drawing, not twenty-two. The zone and ward boundaries, the Tapi, the
-railway and the ring of highways sit in the same place on every sheet, so the atlas
-belongs on one stage rather than in a grid: step through it and what moves is the
-question, not the city.
+Schools and anganwadis appear here for the first time in the three plans, because Surat's
+assessment included children's facilities among the things exposed to heat and flooding.
 
 ## 02 the inventory
 
-The maps say where; the inventory says how much. Prepared to the Global Protocol for
-Community-Scale emissions at the BASIC level, with a five-year series behind it, the sum
-is a number the city can be held to: 10.43 million tonnes of CO₂e in 2023–24, 1.32
-tonnes per person, with manufacturing at 40%, transport 26%, homes 20%. Energy use is the
-inverse: transport first, at 46%.
+The inventory follows the Global Protocol for Community-Scale emissions at the BASIC level, with a
+five-year series behind it. In 2023–24 Surat emitted 10.43 million tonnes of CO₂e, 1.32 tonnes per
+person: manufacturing 40 per cent, transport 26, homes 20. Energy use is ordered differently, with
+transport first at 46 per cent.
 
-Five years of the same accounting give the trend: 26.9% up, 6.7% a year. That is the
-business-as-usual line the rest of the plan argues against.
+Over five years emissions rose 26.9 per cent, about 6.7 per cent a year, much faster than in
+Ahmedabad or Vadodara. That growth is what makes the 2047 target hard.
 
 ## 03 the pathway
 
-Surat chose the harder target. Where the national commitment is net zero by 2070, the
-city's pathway is drawn to 2047, India's centenary year. Three lines: business
-as usual, rising to 36.8 million tonnes; the progressive scenario, every existing scheme
-pushed as far as it goes; and the net-zero pathway, which extends each action until the
-remaining line meets the target: 46.3% below BAU in 2030, 54.8% in 2035, 74.3% in 2047.
+The national commitment is net zero by 2070; Surat's pathway is drawn to 2047, India's centenary
+year. Business as usual rises to 36.8 million tonnes. The progressive scenario takes every existing
+scheme as far as it goes. The net-zero pathway extends each action until the remaining line meets
+the target: 46.3 per cent below business as usual in 2030, 54.8 per cent in 2035 and 74.3 per cent
+in 2047.
 
-Buildings do most of the work again: 75% of fans and 90% of lighting efficient, half the
-energy demand from renewables, 80% of new buildings green by 2047. Transport shifts 30% of
-private trips to walking, cycling and public transport, and electrifies the bus fleet.
+The assumptions behind it are specific: 75 per cent of fans and 90 per cent of lighting efficient,
+half of energy demand met by renewables, and 80 per cent of new buildings green by 2047. Transport
+shifts 30 per cent of private trips to walking, cycling and public transport and electrifies the bus
+fleet. The plan also sets out the residual emissions in 2047 and what stands between the pathway and
+zero.
 
 ## 04 strategies
 
-Nine sectors this time (health joins the eight), each with one goal, a handful of
-strategies, and targets by decade. My part of the book begins here: the strategies were
-drawn before they were tabulated, so that a department head could see the piece of city
-each one changes, and the whole set fits on one sheet.
+Nine sectors this time, with health added to the eight of the earlier plans, each with one goal, a
+few strategies and targets by decade. I co-authored the sector strategies; they were drawn before
+they were tabulated, and the whole set fits on one sheet.
 
 ## 05 actions
 
-The action sheets are the part of the plan that gets picked up. Each sector opens with
-its 2023–24 baseline and the gaps the audit found; each action follows with its target,
-the entity that implements it, the financing mode, the indicative cost and timeline, and
-a resilience score. A sheet is what a department takes to a budget meeting.
+Each sector opens with its 2023–24 baseline and the gaps the assessment found. Each action lists its
+target, implementing entity, financing mode, indicative cost and timeline, and a resilience score.

@@ -3,9 +3,9 @@
 // (a story's (next) link follows this order, wrapping at the end). A title in src/_data/sets.js is a
 // set: one card for its plans, which (next) and the diagram walk in the set's order.
 module.exports = [
-  ["(code & systems)",         ["Climate Code", "Permutation City"]],
+  ["(code & systems)",         ["Feedback City", "Climate Code", "Permutation City", "Solar City"]],
   ["(plans & policy)",          ["City Climate Action Plans", "Malaysia GCAP", "State of Cities", "Urban Greening Policy"]],
-  ["(participatory)",           ["Koliwadas", "Living Heritage", "Rebel Bodies Rebel Cities", "Urban Performances"]],
+  ["(participatory)",           ["Perspectives", "Koliwadas", "Living Heritage", "Rebel Bodies Rebel Cities", "Urban Performances"]],
   ["(computational & spatial)", ["Generative Techniques", "Water Urbanism", "One is to One", "Eco-Machine"]],
   ["(early work)",              ["Utopias to Heterotopias", "Exploring Majuli", "Pune Metro"]],
 ];

@@ -1,7 +1,7 @@
 ---
 title: Urban Greening Policy
-subtitle: Ahmedabad's Urban Green Policy 2030, a 90-page policy for AMC, designed so that a ward committee, a gardener and a commissioner can all read it.
-question: how do you make a city policy that people will actually pick up?
+subtitle: "Ahmedabad's Urban Green Policy 2030: a 90-page policy for the municipal corporation, designed to be read by ward committees and gardeners as well as officials."
+question: How can we make urban greening a part of the way a city develops?
 desc: amc · iclei · policy book
 topics: [air, water]
 size: md
@@ -25,18 +25,18 @@ covers:
   - { t: /assets/projects/urban-greening/c2.jpg, f: /assets/projects/urban-greening/c2-f.jpg, w: 900, h: 1125 }
   - { t: /assets/projects/urban-greening/c3.jpg, f: /assets/projects/urban-greening/c3-f.jpg, w: 960, h: 1200 }
   - { t: /assets/projects/urban-greening/c4.jpg, f: /assets/projects/urban-greening/c4-f.jpg, w: 900, h: 1125 }
-lead: "Ahmedabad has about 60 square kilometres of tree cover, 12.5 per cent of the city, and 8.4 square metres of green per person against the WHO's nine. The climate action plan committed the corporation to closing that gap; the Urban Green Policy 2030 is the instrument. It covers what a greening policy usually covers, avenues, parks, private greens, heritage trees, pruning, penalties, a fund, and one thing most do not: who gets the green, ward by ward. Studio Commons designed the book for ICLEI South Asia and the Amdavad Municipal Corporation: the maps, the infographics, and an illustrated city that runs under every chapter so the policy reads as a place rather than a rulebook."
+lead: "Ahmedabad has about 60 square kilometres of tree cover, 12.5 per cent of the city. Its climate action plan committed the corporation to reaching the WHO benchmark of nine square metres of green per person, and the Urban Green Policy 2030 sets out how. Planting more trees is only part of it. Where the green is, who can reach it, who maintains it and how it gets implemented ward by ward matter just as much, and the policy's maps start from that. Studio Commons designed the book for ICLEI South Asia and the Amdavad Municipal Corporation: the maps, the infographics, and an illustrated city that runs through every chapter."
 next: State of Cities · fifteen cities, one instrument
-open: { src: /assets/projects/urban-greening/01.jpg, w: 1800, h: 1273, fig: fig.01, cap: "Urban Green Policy 2030. The objectives, the international and national commitments it aligns with, the challenges it names, and the illustrated city that carries the reader through the book." }
+open: { src: /assets/projects/urban-greening/01.jpg, w: 1800, h: 1273, fig: fig.01, cap: "Urban Green Policy 2030. The objectives, the international and national commitments it aligns with, the challenges it names, and the illustrated city that runs through the book." }
 chapters:
   - n: "00"
     name: the commitment
     title: From 6.8 to 9 square metres a person
     plates:
-      - { src: /assets/projects/urban-greening/02.jpg, w: 1800, h: 1273, fig: fig.02, cap: "Ahmedabad's vision to become a net-zero city by 2070. And why greening is part of it: heat, flooding, air, and 90.5 million tCO₂e to bring down." }
+      - { src: /assets/projects/urban-greening/02.jpg, w: 1800, h: 1273, fig: fig.02, cap: "Ahmedabad's vision to become a net-zero city by 2070, and why greening is part of it: heat, flooding, air quality, and 90.5 million tCO₂e to bring down." }
   - n: "01"
     name: baseline
-    title: Where the trees are, and where they went
+    title: Tree cover, heat and access, ward by ward
     side: left
     plates:
       - { src: /assets/projects/urban-greening/03.jpg, w: 1800, h: 1273, fig: fig.03, cap: "Tree cover change, 2012–2024, ward by ward. The wards that gained most (Bhaipura Hatkeshwar, Indrapuri, Kubernagar) and lost most (Vatva, Lambha, Amraiwadi), and the tree density of each." }
@@ -44,7 +44,7 @@ chapters:
       fig: fig.04–06
       cap: "Land surface temperature against tree cover, 2024; tree cover dynamics 2012–2024 with the oxygen parks; access to public parks at 400 m, 800 m and 3 km."
       items:
-        - { src: /assets/projects/urban-greening/04.jpg, w: 1800, h: 1273, cap: "Tree cover in 2012, and land surface temperature against tree cover in 2024. The hottest ground is the barest." }
+        - { src: /assets/projects/urban-greening/04.jpg, w: 1800, h: 1273, cap: "Tree cover in 2012, and land surface temperature against tree cover in 2024. The hottest ground tends to have the least tree cover." }
         - { src: /assets/projects/urban-greening/05.jpg, w: 1800, h: 1273, cap: "Tree cover dynamics 2012–2024. High increase to high decrease, ward by ward, with the oxygen parks marked." }
         - { src: /assets/projects/urban-greening/06.jpg, w: 1273, h: 1800, cap: "Accessibility to public parks and gardens. 83.5 per cent of the city within reach; Gota, Nikol, Vatva, Narol, Lambha and Sarkhej not." }
     tiles:
@@ -57,9 +57,9 @@ chapters:
         - { src: /assets/projects/urban-greening/08.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/08-t.jpg, tw: 640, th: 453, cap: "Tree cover density dynamics. East and north-west zones." }
   - n: "02"
     name: three greens
-    title: Avenues, public, private
+    title: Three kinds of urban green
     plates:
-      - { src: /assets/projects/urban-greening/09.jpg, w: 1800, h: 1273, fig: fig.09, cap: "Types of urban greens. The policy addresses three: avenues, medians and junctions; public greens; private greens. Each drawn, each with its own agency." }
+      - { src: /assets/projects/urban-greening/09.jpg, w: 1800, h: 1273, fig: fig.09, cap: "Types of urban greens. The policy addresses three: avenues, medians and junctions; public greens; private greens, each with its own responsible agency." }
     strip:
       col: true
       fig: fig.10–11
@@ -69,7 +69,7 @@ chapters:
         - { src: /assets/projects/urban-greening/11.jpg, w: 1800, h: 1273, cap: "Criteria for tree species selection; the street in section; public parks and gardens; rain gardens." }
   - n: "03"
     name: catalogue
-    title: A green for every kind of ground
+    title: A catalogue of urban greens
     side: left
     tiles:
       ar: 1.414
@@ -83,9 +83,9 @@ chapters:
         - { src: /assets/projects/urban-greening/15.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/15-t.jpg, tw: 640, th: 453, cap: "Vertical gardens, kitchen gardens. And the summary of the chapter." }
   - n: "04"
     name: care
-    title: Heritage trees, pruning, a health card
+    title: Heritage trees and maintenance
     plates:
-      - { src: /assets/projects/urban-greening/16.jpg, w: 1800, h: 1273, fig: fig.16, cap: "Heritage trees. What makes a tree heritage (age, size, form, species, story), how one is identified, and the banyan drawn to carry the chapter." }
+      - { src: /assets/projects/urban-greening/16.jpg, w: 1800, h: 1273, fig: fig.16, cap: "Heritage trees. What makes a tree a heritage tree (age, size, form, species, history), how one is identified, and the banyan illustrated for the chapter." }
     strip:
       col: true
       fig: fig.17–18
@@ -95,7 +95,7 @@ chapters:
         - { src: /assets/projects/urban-greening/18.jpg, w: 1800, h: 1273, cap: "Pest and disease management, and the tree health card: identification, inspection, growth, soil and roots, records." }
   - n: "05"
     name: people and money
-    title: Ward committees, a fund, and a fee for felling
+    title: Governance, funding and community participation
     side: left
     plates:
       - { src: /assets/projects/urban-greening/19.jpg, w: 1800, h: 1273, fig: fig.19, cap: "Community engagement. Monthly campaigns, training in schools and housing complexes, volunteer programmes, and the weblinks a citizen can follow to start a kitchen garden." }
@@ -110,12 +110,12 @@ chapters:
         - { src: /assets/projects/urban-greening/22.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/22-t.jpg, tw: 640, th: 453, cap: "Green waste management. Collection, composting, and the interventions of Mumbai, Salem, Bengaluru and Bhubaneswar." }
   - n: "06"
     name: the greens
-    title: What the city already has
+    title: Existing parks and gardens
     tiles:
       ar: 1.414
       min: 220
       fig: fig.23–29
-      cap: "Ahmedabad's parks and gardens from above. The riverfront gardens, the oxygen park, the domed garden, the junction greens. Photographs by AMC and ICLEI South Asia; the plates that close the chapters."
+      cap: "Ahmedabad's parks and gardens from above. The riverfront gardens, the oxygen park, the domed garden, the junction greens. Photographs by AMC and ICLEI South Asia, used at the end of each chapter."
       items:
         - { src: /assets/projects/urban-greening/23.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/23-t.jpg, tw: 640, th: 453, cap: "A riverfront garden from above." }
         - { src: /assets/projects/urban-greening/24.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/24-t.jpg, tw: 640, th: 453, cap: "The riverfront promenade and its terraced garden." }
@@ -126,7 +126,7 @@ chapters:
         - { src: /assets/projects/urban-greening/29.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/29-t.jpg, tw: 640, th: 453, cap: "A neighbourhood park inside the block." }
   - n: "07"
     name: annexures
-    title: The species list and the form
+    title: Native species and the application form
     side: left
     tiles:
       ar: 1.414
@@ -138,7 +138,7 @@ chapters:
         - { src: /assets/projects/urban-greening/31.jpg, w: 1800, h: 1273, tile: /assets/projects/urban-greening/31-t.jpg, tw: 640, th: 453, cap: "Application format. The form for permission to cut, prune or plant." }
 outcome:
   built: "Urban Greening Policy, Ahmedabad. Towards a Sustainable and Resilient Future: the Urban Green Policy 2030 for the Amdavad Municipal Corporation, prepared by ICLEI South Asia, designed by Studio Commons. Nine chapters, five annexures, ward-level maps and an illustrated catalogue of every kind of urban green."
-  next: "The ward maps are the part that should be live. A public map of tree cover and park access by ward, updated as the Mission Million Trees numbers come in, would make the policy checkable by the committees it creates."
+  next: "The ward maps are the part I would like to see kept up. A public map of tree cover and park access by ward, updated as planting figures come in, would let the ward committees the policy creates check progress for themselves."
 cites:
   - { a: "Wolch, J.R., Byrne, J. and Newell, J.P. (UC Berkeley)", y: 2014, t: "Urban green space, public health, and environmental justice: The challenge of making cities 'just green enough'", in: "Landscape and Urban Planning 125", href: "https://doi.org/10.1016/j.landurbplan.2014.01.017" }
   - { a: "Bowler, D.E., Buyung-Ali, L., Knight, T.M. and Pullin, A.S.", y: 2010, t: "Urban greening to cool towns and cities: A systematic review of the empirical evidence", in: "Landscape and Urban Planning 97(3)", href: "https://doi.org/10.1016/j.landurbplan.2010.05.006" }
@@ -149,73 +149,68 @@ cites:
 
 ## 00 the commitment
 
-The Climate Resilient City Action Plan committed Ahmedabad to raising its green cover from
-6.8 square metres per person to the WHO's nine. The Urban Green Policy 2030 is how. Its
-objectives are plain: restore nature within urban spaces, connect the green areas, bring nature
-into parks, gardens and private plots, and get the community to take part. It is written
-against the frameworks the corporation has signed up to: SDGs 11, 13, 14, 15 and 17, the
-Kunming–Montreal biodiversity targets, the national ones.
+The Climate Resilient City Action Plan committed Ahmedabad to raising its green cover from 6.8 square
+metres per person to the WHO's nine. The Urban Green Policy 2030 sets out how. Its objectives are to
+restore nature within the city, connect green areas, bring planting into parks, gardens and private
+plots, and involve residents. It is aligned with the frameworks the corporation has signed up to:
+SDGs 11, 13, 14, 15 and 17, the Kunming–Montreal biodiversity targets, and the national ones.
 
-What sets it apart is the first challenge it names, inequitable distribution. The centre has
-the big green projects; the periphery does not.
+The first challenge it names is unequal distribution. The large green projects are mostly in the
+centre; the periphery has far less.
 
 ## 01 baseline
 
-The baseline chapter is where the design earned its keep. Tree cover is about 60 square
-kilometres, 12.5 per cent of the city, and it moved between 2012 and 2024: up in Bhaipura
-Hatkeshwar, Indrapuri and Kubernagar, down in Vatva, Lambha and Amraiwadi. Land surface
-temperature drawn against tree cover shows the hottest ground is the barest. Park access at 400,
-800 and 3,000 metres reaches 83.5 per cent of the city and misses Gota, Nikol, Vatva, Narol,
-Lambha and Sarkhej.
+The baseline chapter maps tree cover, heat and access ward by ward. Tree cover is about 60 square
+kilometres, 12.5 per cent of the city, and between 2012 and 2024 it rose in Bhaipura Hatkeshwar,
+Indrapuri and Kubernagar and fell in Vatva, Lambha and Amraiwadi. Mapped against land surface
+temperature, the hottest ground tends to be the least green. Park access at 400, 800 and 3,000 metres
+covers 83.5 per cent of the city and misses Gota, Nikol, Vatva, Narol, Lambha and Sarkhej.
 
-The book draws all of this ward by ward, because that is the scale the policy's committees will
-work at. A city-wide percentage hides a ward; the ward map does not.
+A city-wide percentage hides these differences. At ward level, the scale the policy's committees
+work at, they are hard to miss.
 
 ## 02 three greens
 
-The policy sorts the city's green into three kinds and gives each an owner: avenues, medians and
-junctions, under AMC, AUDA, the highways and public works; public greens (parks, gardens,
-forests, the riverfront) under the corporation; private greens, from institutional campuses to
-balconies, under whoever holds the plot. For the street, the rules are drawn to scale: the size of
-tree to the width of the verge, the section from building to carriageway, the criteria for
-choosing a native species over an ornamental one.
+The policy sorts the city's green into three kinds, each with an owner: avenues, medians and
+junctions, under AMC, AUDA, the highways and public works departments; public greens such as parks,
+gardens, forests and the riverfront, under the corporation; and private greens, from institutional
+campuses to balconies, under whoever holds the plot. For streets the rules are drawn to scale: tree
+size against verge width, the section from building to carriageway, and the criteria for choosing a
+native species over an ornamental one.
 
 ## 03 catalogue
 
-Then the catalogue: urban forests and Miyawaki plantations, riverfront and open-space planting,
-biodiversity parks, the open spaces inside residential complexes, parking lots, rooftops,
-institutional grounds, vertical gardens, kitchen gardens. Each gets its guidelines and its
-illustration on the same spread, so that the rule and the picture of the rule are never on
-different pages.
+The catalogue covers urban forests and Miyawaki plantations, riverfront and open-space planting,
+biodiversity parks, open spaces in housing complexes, parking lots, rooftops, institutional grounds,
+vertical gardens and kitchen gardens. Each type has its guidelines and its illustration on the same
+spread.
 
 ## 04 care
 
-A heritage tree is a tree with a story: age, size, form, a rare species, a festival held under
-it. The policy sets out how one is recognised and protected. The maintenance chapter is
-practical: how to prune, where to apply for permission, how to mulch, how to manage pests with
-neem and lime rather than chemicals, and how to keep a tree health card (identification,
-inspection, growth, soil, records) for every tree the corporation plants.
+A heritage tree is recognised by its age, size, form, rarity or the history attached to it, such as a
+festival held under it. The policy sets out how such trees are identified and protected. The
+maintenance chapter covers pruning, permissions, mulching, managing pests with neem and lime instead
+of chemicals, and a tree health card (identification, inspection, growth, soil, records) for every
+tree the corporation plants.
 
 ## 05 people and money
 
 The existing garden ward committees become Ward-level Urban Green Committees, with residents,
-experts, youth and women on them, planning their ward's greening and keeping the health cards.
-An Urban Green Fund takes public and private money and every penalty. Felling needs permission,
-is never permitted for red-listed or reserved species or for trees under seven years old, and
-costs a fee per tree that goes to the fund. Green waste gets a helpline, composting centres and a
-monthly training target. The chapter closes with what Mumbai, Salem, Bengaluru and Bhubaneswar
+experts, young people and women on them, planning their ward's greening and keeping the health
+cards. An Urban Green Fund collects public and private money and all penalties. Felling needs
+permission, is never allowed for red-listed or reserved species or for trees under seven years old,
+and carries a fee per tree that goes to the fund. Green waste gets a helpline, composting centres and
+a monthly training target. The chapter ends with what Mumbai, Salem, Bengaluru and Bhubaneswar
 already do.
 
 ## 06 the greens
 
-Between the chapters, the city's own gardens from above: the riverfront terraces, the oxygen
-parks, the domed garden, the planted junctions. They are there to remind the reader that the
-policy is not starting from nothing: 275 urban forests and oxygen parks in five years, three
-million trees planted in 2024, and a survival rate of sixty per cent that the policy exists to
-raise.
+Photographs of the city's existing gardens close the chapters: the riverfront terraces, the oxygen
+parks, the domed garden, the planted junctions. The policy builds on what is already there: 275 urban
+forests and oxygen parks in five years, three million trees planted in 2024, and a survival rate of
+about sixty per cent that the policy aims to raise.
 
 ## 07 annexures
 
-The annexures are the working end: a native species list with vernacular, scientific and IUCN
-status, so a committee plants what belongs; and the application form itself, designed rather
-than photocopied, because the form is the policy's most-used page.
+The annexures include a native species list with vernacular and scientific names and IUCN status,
+and the Garden Department's application form, redesigned as part of the book.

@@ -1571,3 +1571,28 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity .45s 
 }
 :root[data-theme="dark"] .graph__dot--seed{fill:var(--paper);}
 @media (prefers-reduced-motion:reduce){ .graph, .graph__edge, .graph__dot, .graph__word{transition:none;} .graph.is-drawn .graph__edge{animation:none;} }
+
+/* ---------- (margin notes) ----------
+   His small notes from src/_data/notes.js, under the grid and before about (2026-12-07). The same black
+   paper as the card post-its, but quieter: smaller, a hair of tilt (--r, fixed per note), one soft
+   shadow, no adhesive band. In normal flow, so they never cover a card or a link. Columns fill top to
+   bottom in the file's order; one column on a phone, where the tilt goes too. */
+.desk{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,9vw,112px) var(--gutter) 0;}
+.desk__head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:24.5px;}
+.desk__head .eyebrow{margin:0;}
+.desk__sub{font-family:var(--hand);font-size:11.38px;color:var(--faint-2);letter-spacing:-.01em;}
+.desk__notes{list-style:none;margin:0;padding:0;columns:4 196px;column-gap:21px;}
+.desk__note{break-inside:avoid;display:block;margin:0 0 17.5px;padding:12.25px 12.25px 10.5px;
+  background:var(--note);color:var(--note-ink);font-family:var(--hand);font-size:11.38px;line-height:1.42;
+  letter-spacing:-.01em;transform:rotate(var(--r,0deg));box-shadow:0 1px 1.75px var(--note-shadow);}
+.desk__note.alt{background:var(--note-2);}
+.desk__note p{margin:0;}
+.desk__meta{display:flex;flex-wrap:wrap;gap:3.5px 8.75px;margin-top:8.75px;font-size:9.63px;opacity:.62;}
+.desk__meta a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(250,250,248,.35);}
+.desk__meta a:hover,.desk__meta a:focus-visible{border-bottom-color:currentColor;}
+.desk__meta a:focus-visible{outline:1px solid var(--note-ink);outline-offset:2px;}
+.desk__status{font-style:italic;}
+@media (max-width:640px){
+  .desk__notes{columns:1;}
+  .desk__note{transform:none;max-width:420px;}
+}

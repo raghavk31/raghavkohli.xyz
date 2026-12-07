@@ -1,7 +1,7 @@
 ---
 title: Climate Code
 layout: climate-code.njk
-question: what does a place look like when you read all of its climate risks at once?
+question: Understanding a city through its resource systems.
 desc: sixteen climate tools · world, city grid, household
 topics: [energy, buildings, mobility, water, food, waste, air]
 card: L
@@ -21,7 +21,7 @@ covers:
   - { t: /assets/projects/climate-code/c2.jpg, f: /assets/projects/climate-code/c2-f.jpg, w: 1200, h: 630 }
   - { t: /assets/projects/climate-code/c3.jpg, f: /assets/projects/climate-code/c3-f.jpg, w: 1200, h: 630 }
   - { t: /assets/projects/climate-code/c4.jpg, f: /assets/projects/climate-code/c4-f.jpg, w: 1200, h: 630 }
-lead: "Sixteen tools built one a day, each turning an opaque climate dataset into something a non-expert can read, merged into one explorer: ten layers of the world, then one city read as a grid of 150 m cells, then one roof, one tank, one household."
+lead: "Sixteen small tools, built one a day, each making one public climate or energy dataset readable. I later put them together as one explorer that moves from countries to a single city, read as a grid of 150 m cells, and then to one building. Most of its numbers are modelled or estimated, and each chapter says which."
 next: Pune Metro · transit legibility
 cites:
   - { a: "Zscheischler, J., Westra, S., van den Hurk, B., et al. (ETH Zürich)", y: 2018, t: "Future climate risk from compound events", in: "Nature Climate Change 8", href: "https://doi.org/10.1038/s41558-018-0156-3" }

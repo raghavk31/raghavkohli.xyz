@@ -1,7 +1,7 @@
 ---
 title: Sama
-subtitle: A peer-to-peer trading layer for urban rooftop solar, built on the India Energy Stack. Research, regulatory analysis, and a working seller-side module.
-question: what would it take for a household to see, price and trade the energy it makes?
+subtitle: Can we become participants in the production and management of the energy we consume? Research, a regulatory reading, and a seller-side module for peer-to-peer rooftop solar on the India Energy Stack.
+question: What would it take for a household to see, price and trade the electricity its roof makes?
 desc: p2p rooftop solar · india energy stack
 topics: [energy, economy]
 size: lg
@@ -9,10 +9,10 @@ offset: off-70
 qsize: 22.75px
 fig: one feeder, and the two prices on it
 role: research · systems design · python
-period: 2026, ongoing
+period: 2026, on hold
 context: rooftop solar · urban indian prosumers · india energy stack
-status: live research · module built, not yet piloted
-live: true
+status: on hold · module built, not piloted
+live: false
 date: 2026-06-01
 card: L
 thumb: /assets/projects/sama/00.jpg
@@ -27,7 +27,7 @@ covers:
   - { t: /assets/projects/sama/c3.jpg, f: /assets/projects/sama/c3-f.jpg, w: 1200, h: 800 }
   - { t: /assets/projects/sama/c4.jpg, f: /assets/projects/sama/c4-f.jpg, w: 1200, h: 800 }
   - { t: /assets/projects/sama/c5.jpg, f: /assets/projects/sama/c5-f.jpg, w: 1200, h: 800 }
-lead: "A rooftop owner in an Indian city generates a unit of electricity she does not use. It goes to the grid. She is paid about ₹2.50 for it. The same unit clears the market at ₹6.40 to ₹6.80. She does not know this, because nothing in her house tells her. The meter reads a net number once a month. It does not say what she produced, when she produced it, where it went, or what it was worth to whoever received it. She has made something and sold it, and she has been told neither the quantity nor the price."
+lead: "When a rooftop solar owner in an Indian city exports a unit of electricity, they are paid about ₹2.50 for it, while the same unit clears the market at ₹6.40 to ₹6.80 (a gross figure, before the charges discussed below). Most owners never see either number. The meter reports a net figure once a month; it does not say what was produced, when, where it went, or what it was worth to whoever received it. Sama began as a question about that: what would a household need to see before it could take part in the market it is already part of?"
 next: Climate Code · sixteen tools, one map
 # The nine figure slots, each with the caption it has to earn. Uncomment a block once the drawing
 # exists at that path (and fill w/h). Priority order: fig.05, fig.03, fig.06, fig.02.
@@ -85,9 +85,9 @@ cites:
   - { a: "Rolnick, D., Donti, P.L., Kaack, L.H., ... Hassabis, D., Platt, J.C., Chayes, J. and Bengio, Y.", y: 2022, t: "Tackling Climate Change with Machine Learning", in: "ACM Computing Surveys 55(2)", href: "https://doi.org/10.1145/3485128" }
 ---
 
-Sama starts from the position that this is a legibility problem before it is a market
-problem. The household is already an economic actor in the grid. It just cannot see the
-transaction it is party to.
+I started from the idea that this is a problem of visibility before it is a problem of markets.
+The household is already an economic actor in the grid; it just cannot see the transaction it is
+part of.
 
 ## 00 the gap
 
@@ -101,7 +101,7 @@ household would net. Wheeling charges, banking charges, the cross-subsidy surcha
 platform fee all sit between the two numbers, and they vary by state and by consumer
 category. Establishing what actually survives those charges, under each state framework, is
 the first piece of work this project owes itself. **A project that quotes the gross spread
-as the opportunity has not done that work yet.**
+as the opportunity has not yet done that work.**
 
 ## 01 the rails
 
@@ -111,8 +111,8 @@ a private platform that has to be joined. Beckn, the protocol underneath it, des
 transactions between a buyer-side platform and a seller-side platform without either of them
 belonging to the same company.
 
-This is the part that changed. Peer-to-peer energy trading has been technically demonstrable
-for a decade and commercially impossible for almost as long, because settlement between two
+This is what changed. Peer-to-peer energy trading has been technically possible for about a
+decade and commercially difficult for almost as long, because settlement between two
 households required an intermediary willing to build and run it. The rails now exist as
 public infrastructure. What does not exist is the thing an ordinary prosumer opens on a
 phone.
@@ -141,8 +141,8 @@ I had thought of the grid as instrumented. It is, but unevenly. Observability is
 at the grid substation and thins out fast below it. The low-tension feeder, the part of the
 network a rooftop actually connects to, is the part the operator can see least. Peer-to-peer
 trading happens exactly there. That inverts the usual framing. A trading layer moving energy
-around a feeder the utility cannot observe is not disruptive, it is invisible, and invisible
-is what gets regulated away. So Sama starts from the opposite premise: **the utility sees the
+around a feeder the utility cannot observe would be invisible to it, and something the
+utility cannot see is unlikely to survive regulation. So Sama starts from the opposite premise: **the utility sees the
 trade, and the trade settles in terms the utility can already account for.**
 
 The second thing I took from it was about numbers rather than wires. What stopped a utility
@@ -186,14 +186,14 @@ rather than two numbers. A decision that can be made once and left alone, rather
 market to be watched. And an account after the fact that says what was traded and to whom,
 because trust in a settlement layer is built retrospectively.
 
-Underneath all of them is the constraint from section 03, arriving at the other end of the
-system. The utility would not act on a risk score nobody could explain. A household will not
-trade on a price it cannot reason about. Same failure, two very different rooms.
+Underneath all of them is the constraint from section 03, showing up at the other end of the
+system. The utility would not act on a risk score nobody could explain, and I suspect a household
+will not trade on a price it cannot reason about. That is still a hypothesis to test.
 
 ## 06 what it becomes
 
-Peer trade is the wedge, not the business. A single household exporting three units is a
-rounding error to a DISCOM. Several thousand households whose inverters and batteries can be
+Peer trade is probably the starting point rather than the business. A single household
+exporting three units barely registers for a DISCOM. Several thousand households whose inverters and batteries can be
 coordinated together are a dispatchable resource, which is the thing a distribution utility
 is short of and will pay for.
 

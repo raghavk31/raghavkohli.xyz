@@ -1,9 +1,8 @@
 ---
 title: Vadodara Climate Action Plan
-subtitle: A city audited ward by ward, then given a pathway to net zero it could adopt.
-question: what does a city have to see about itself before it can promise net zero?
+subtitle: "Vadodara's climate plan, read ward by ward: which parts of the city are served, which are exposed, and where the two coincide."
+question: What changes when you assess a city's climate risks ward by ward?
 desc: capacities · iclei · crcap
-snippet: Nineteen maps at ward level, in three passes
 topics: [energy, buildings, mobility, waste, water, air]
 size: md
 offset: ""
@@ -26,22 +25,22 @@ covers:
   - { t: /assets/projects/vadodara-crcap/c3.jpg, f: /assets/projects/vadodara-crcap/c3-f.jpg, w: 792, h: 490 }
   - { t: /assets/projects/vadodara-crcap/c4.jpg, f: /assets/projects/vadodara-crcap/c4-f.jpg, w: 792, h: 490 }
   - { t: /assets/projects/vadodara-crcap/c5.jpg, f: /assets/projects/vadodara-crcap/c5-f.jpg, w: 792, h: 490 }
-lead: "Vadodara's Climate Resilient City Action Plan is the second of the CapaCities plans: a ward-level audit of how the city works and where it breaks, a greenhouse-gas inventory that puts a number on it, and a pathway from that number to net zero by 2070. Published by the Vadodara Municipal Corporation with the Government of Gujarat under CapaCities (SDC), with ICLEI South Asia, South Pole, econcept and NIUA. I co-authored the sector strategies and designed the book."
+lead: "Vadodara's Climate Resilient City Action Plan was the second of the CapaCities plans after Ahmedabad. Its core is a set of ward-level maps that compare how well each part of the city is served (sewers, drainage, waste, transport, parks, health care) with what it is exposed to (heat, flooding, air pollution, disease). An emissions inventory and a pathway to net zero by 2070 follow. It was published by the Vadodara Municipal Corporation with the Government of Gujarat under CapaCities (SDC), and prepared by a team from ICLEI South Asia, South Pole, econcept and NIUA. I co-authored the sector strategies and designed the book."
 # routing deferred, see TODOS.md "Reading order"; placeholder label until decided
 next: Surat Climate Action Plan · the same instrument, net zero by 2047
-open: { src: /assets/projects/vadodara-crcap/01.jpg, w: 960, h: 1357, tall: true, fig: fig.01, cap: "The net-zero pathway. Annual emissions 2021 to 2070, business-as-usual rising to 30 million tonnes, each mitigation action peeled away by sector until the remaining line meets the target trajectory: 88.2% below BAU in 2070." }
+open: { src: /assets/projects/vadodara-crcap/01.jpg, w: 960, h: 1357, tall: true, fig: fig.01, cap: "The net-zero pathway. Annual emissions 2021 to 2070, with business as usual rising to 30 million tonnes and each mitigation action taken away by sector until the remaining line meets the target trajectory: 88.2% below BAU in 2070." }
 chapters:
   - n: "00"
     name: the city
     title: One municipality, 2021–22
     plates:
-      - { src: /assets/projects/vadodara-crcap/02.jpg, w: 1800, h: 1272, fig: fig.02, cap: "Demography. The city by ward, and the population the plan is written for." }
-      - { src: /assets/projects/vadodara-crcap/03.jpg, w: 1800, h: 1272, fig: fig.03, cap: "The development plan the city already has. VUDA's plan, and the region the climate plan sits inside." }
+      - { src: /assets/projects/vadodara-crcap/02.jpg, w: 1800, h: 1272, fig: fig.02, cap: "Demography. The city by ward, and its population." }
+      - { src: /assets/projects/vadodara-crcap/03.jpg, w: 1800, h: 1272, fig: fig.03, cap: "The development plan already in force. VUDA's plan, and the region the climate plan sits within." }
   - n: "01"
     name: the atlas
-    title: The city, drawn one layer at a time
+    title: Ward-level spatial assessment
     plates:
-      - { src: /assets/projects/vadodara-crcap/13.jpg, w: 1800, h: 1272, fig: fig.13, cap: "Climate trends. Temperature and rainfall, the record every hazard map in the atlas is scored against." }
+      - { src: /assets/projects/vadodara-crcap/13.jpg, w: 1800, h: 1272, fig: fig.13, cap: "Climate trends. The temperature and rainfall record the hazard maps are scored against." }
     swap:
       items:
         - { band: the systems, src: /assets/projects/vadodara-crcap/04-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/04.jpg, w: 1800, h: 1272, fig: fig.04, name: wastewater, cap: "Wastewater network and infrastructure. Sewage treatment plants and the sewer network." }
@@ -57,18 +56,18 @@ chapters:
         - { src: /assets/projects/vadodara-crcap/15-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/15.jpg, w: 1800, h: 1272, fig: fig.15, name: flood & disease, cap: "Flood-prone areas with a high incidence of water- and vector-borne diseases." }
         - { src: /assets/projects/vadodara-crcap/16-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/16.jpg, w: 1800, h: 1272, fig: fig.16, name: flood exposure, cap: "Population vulnerable to urban flooding." }
         - { src: /assets/projects/vadodara-crcap/17-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/17.jpg, w: 1800, h: 1272, fig: fig.17, name: slums & flood, cap: "Slums impacted by urban flooding." }
-        - { band: where the two meet, src: /assets/projects/vadodara-crcap/18-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/18.jpg, w: 1800, h: 1272, fig: fig.18, name: heat × water, cap: "Wards impacted by urban heat and water supply issues. The first cross: hazard against infrastructure." }
+        - { band: where the two meet, src: /assets/projects/vadodara-crcap/18-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/18.jpg, w: 1800, h: 1272, fig: fig.18, name: heat × water, cap: "Wards impacted by urban heat and water supply issues. The first overlay of a hazard on an infrastructure gap." }
         - { src: /assets/projects/vadodara-crcap/19-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/19.jpg, w: 1800, h: 1272, fig: fig.19, name: flood × water, cap: "Wards exposed to urban flooding and water supply issues." }
         - { src: /assets/projects/vadodara-crcap/20-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/20.jpg, w: 1800, h: 1272, fig: fig.20, name: transit × heat, cap: "Public transport stations and traffic junctions impacted by urban heat." }
         - { src: /assets/projects/vadodara-crcap/21-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/21.jpg, w: 1800, h: 1272, fig: fig.21, name: roads × flood, cap: "Wards with compromised road infrastructure, vulnerable to urban flooding and waterlogging." }
         - { src: /assets/projects/vadodara-crcap/22-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/22.jpg, w: 1800, h: 1272, fig: fig.22, name: emergency × flood, cap: "Emergency services vulnerable to urban flooding or waterlogging." }
-        - { band: the composite, src: /assets/projects/vadodara-crcap/23-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/23.jpg, w: 1800, h: 1272, fig: fig.23, name: every hazard at once, cap: "Wards impacted by climate hazards and fragile urban systems. Every hazard laid over every fragile system: the wards the plan has to answer for first." }
+        - { band: the composite, src: /assets/projects/vadodara-crcap/23-s.jpg, sw: 707, sh: 1000, full: /assets/projects/vadodara-crcap/23.jpg, w: 1800, h: 1272, fig: fig.23, name: every hazard at once, cap: "Wards impacted by climate hazards and fragile urban systems. Every hazard overlaid on every weak system, to identify the wards to prioritise." }
   - n: "02"
     name: the inventory
-    title: A number the city can be held to
+    title: The emissions inventory
     side: left
     plates:
-      - { src: /assets/projects/vadodara-crcap/24.jpg, w: 1800, h: 1272, fig: fig.24, cap: "The inventory. Where every activity number comes from (MGVCL, the oil companies, the gas utilities, the corporation itself), and what it adds up to: 3.04 million tCO₂e in 2021–22, transport first, homes second." }
+      - { src: /assets/projects/vadodara-crcap/24.jpg, w: 1800, h: 1272, fig: fig.24, cap: "The inventory. The source of each activity figure (MGVCL, the oil companies, the gas utilities, the corporation itself), and the total: 3.04 million tCO₂e in 2021–22, with transport first and homes second." }
     tiles:
       fig: fig.25–30
       cap: "Sector by sector. Energy use and emissions, 2017–18 to 2021–22: stationary, residential, commercial, industry, transport, waste."
@@ -88,20 +87,20 @@ chapters:
         - { n: "36%", l: "from transport" }
   - n: "03"
     name: the pathway
-    title: Three lines to 2070
+    title: Three scenarios to 2070
     plates:
-      - { src: /assets/projects/vadodara-crcap/31.jpg, w: 1800, h: 1272, fig: fig.31, cap: "The pathway, whole. Mitigation potential of every action in the net-zero pathway, 2021–2070: 46.8% below BAU in 2030, 62.7% in 2050, 88.2% in 2070." }
-      - { src: /assets/projects/vadodara-crcap/32.jpg, w: 1800, h: 1272, fig: fig.32, cap: "The progressive action scenario. Every scheme already on the books, pushed as far as it goes: 59.9% below BAU, and 12 million tonnes still on the table." }
-      - { src: /assets/projects/vadodara-crcap/33.jpg, w: 1800, h: 1272, fig: fig.33, cap: "The targets, by sector and by decade. What each strategy has to deliver for the line to hold." }
+      - { src: /assets/projects/vadodara-crcap/31.jpg, w: 1800, h: 1272, fig: fig.31, cap: "The full pathway. Mitigation potential of every action in the net-zero pathway, 2021–2070: 46.8% below BAU in 2030, 62.7% in 2050, 88.2% in 2070." }
+      - { src: /assets/projects/vadodara-crcap/32.jpg, w: 1800, h: 1272, fig: fig.32, cap: "The progressive action scenario. Every existing scheme taken as far as it goes: 59.9% below BAU, with 12 million tonnes still remaining." }
+      - { src: /assets/projects/vadodara-crcap/33.jpg, w: 1800, h: 1272, fig: fig.33, cap: "Targets by sector and by decade. What each strategy has to deliver to stay on the pathway." }
   - n: "04"
     name: strategies
-    title: Eight sectors, one goal each
+    title: Sector strategies
     side: left
     plates:
-      - { src: /assets/projects/vadodara-crcap/34.jpg, w: 1800, h: 1272, fig: fig.34, cap: "The strategy sheet. Eight sectors across the page, goals, strategies and targets in one reading." }
+      - { src: /assets/projects/vadodara-crcap/34.jpg, w: 1800, h: 1272, fig: fig.34, cap: "The strategy sheet. Eight sectors on one page, with their goals, strategies and targets." }
     tiles:
       fig: fig.35–38
-      cap: "The sector goals, drawn. Two sectors to a spread."
+      cap: "The sector goals, illustrated. Two sectors to a spread."
       items:
         - { src: /assets/projects/vadodara-crcap/35.jpg, w: 1800, h: 1272, tile: /assets/projects/vadodara-crcap/35-t.jpg, tw: 640, th: 452, cap: "Sector goals, drawn. Built environment and energy; transport." }
         - { src: /assets/projects/vadodara-crcap/36.jpg, w: 1800, h: 1272, tile: /assets/projects/vadodara-crcap/36-t.jpg, tw: 640, th: 452, cap: "Sector goals, drawn. Water; wastewater." }
@@ -109,7 +108,7 @@ chapters:
         - { src: /assets/projects/vadodara-crcap/38.jpg, w: 1800, h: 1272, tile: /assets/projects/vadodara-crcap/38-t.jpg, tw: 640, th: 452, cap: "Sector goals, drawn. Urban greening and biodiversity; air quality." }
   - n: "05"
     name: actions
-    title: Sheets a department can pick up
+    title: Action sheets
     plates:
       - { src: /assets/projects/vadodara-crcap/39.jpg, w: 1800, h: 1272, fig: fig.39, cap: "An action sheet. Built environment: strategies and actions with their targets, implementing entities, financing modes, indicative costs and resilience impact." }
     tiles:
@@ -126,7 +125,7 @@ chapters:
         - { src: /assets/projects/vadodara-crcap/47.jpg, w: 1800, h: 1272, tile: /assets/projects/vadodara-crcap/47-t.jpg, tw: 453, th: 640, cap: "Air quality. Sector sheet." }
 outcome:
   built: "Vadodara Climate Resilient City Action Plan. Towards a Net Zero Future, August 2024. Published by the Vadodara Municipal Corporation and the Government of Gujarat under CapaCities (Swiss Agency for Development and Cooperation), with ICLEI South Asia, South Pole, econcept and NIUA. The second of the three Gujarat plans, between Ahmedabad and Surat."
-  next: "Rebuild the inventory as a living thing: the same ward maps and the same sector numbers, refreshed from the utilities' data every year, so the city can watch its own line instead of waiting for the next plan."
+  next: "The composite map is the most useful page in the book and also the most static. I would like to see it kept up: the same ward maps, refreshed as drains are built and wards change, so the priority list moves with the city."
 cites:
   - { a: "Lwasa, S., Seto, K.C., et al.", y: 2022, t: "Urban Systems and Other Settlements", in: "IPCC AR6 Working Group III, ch. 8, Cambridge University Press", href: "https://doi.org/10.1017/9781009157926.010" }
   - { a: "Dodman, D., Hayward, B., Pelling, M., et al.", y: 2022, t: "Cities, Settlements and Key Infrastructure", in: "IPCC AR6 Working Group II, ch. 6, Cambridge University Press", href: "https://doi.org/10.1017/9781009325844.008" }
@@ -137,63 +136,53 @@ cites:
 
 ## 00 the city
 
-A climate action plan is only as good as the picture of the city it starts from. This one
-starts from a single municipality in a single year, Vadodara, 2021–22, a city of two and
-a half million on the Vishwamitri, with a development plan already in force and a set of
-utilities that keep it running. The plan is written for the people who run those things,
-in the units they use.
+Vadodara is a city of about two and a half million on the Vishwamitri. Like the Ahmedabad plan, this
+one starts from a single year, 2021–22, and from what the city already has: a development plan from
+VUDA, the corporation's departments and the utilities that run its water, power and waste.
 
 ## 01 the atlas
 
-Before the plan proposes anything, it draws. Nineteen maps at ward level, in three
-passes. First the infrastructure as it stands: wastewater, drainage, waste, transport,
-tree cover, parks, fire cover, health. Then the hazards: air, the slums inside the heat,
-the flood-prone areas and the diseases that follow them. Then the cross: heat laid over
-water supply, flood over water supply, heat over the transport network, flood over the
-roads and the emergency services that depend on them, and one composite of every
-hazard against every fragile system.
+Most of the work in this plan sits in its ward maps. Nineteen of them, in three passes. The first
+maps what is there: the sewer network and treatment plants, drainage and waterlogging points, waste
+facilities, bus stops, tree cover, parks, fire stations, and the distance from slum settlements to
+government health care. The second maps hazards: air pollution sources, slum populations exposed to
+heat, flood-prone areas and the water- and vector-borne disease that follows flooding.
 
-They are one drawing, not nineteen. The ward boundaries, the water bodies, the railway
-and the ring of highways sit in the same place on every sheet, so the atlas belongs on
-one stage rather than in a grid: step through it and what moves is the question, not the
-city.
+The third pass overlays the two: heat on water supply, flooding on water supply, heat on bus stops
+and junctions, flooding on roads and on emergency services. The last map combines every hazard with
+every weak system. Seen ward by ward, the city is uneven in ways a city-wide average hides: some
+wards are both poorly served and highly exposed, and those are the wards the plan asks the
+corporation to start with.
 
 ## 02 the inventory
 
-The maps say where; the inventory says how much. Every activity number has a named
-source (the electricity utility, the oil and gas companies, the corporation's own fleet
-and plants, the railway, the airport) and the sum is a number the city can be held to:
-3.04 million tonnes of CO₂e in a year, 1.25 tonnes per person. Vadodara's profile is
-the reverse of Ahmedabad's: transport first at 36%, homes second at 32%, industry only
-14%.
+Each activity figure has a named source (the electricity utility, the oil and gas companies, the
+corporation's own fleet and plants, the railway, the airport). The total is 3.04 million tonnes of
+CO₂e in a year, 1.25 tonnes per person. Vadodara's profile is close to the reverse of Ahmedabad's:
+transport first at 36 per cent, homes second at 32 per cent, and industry only 14 per cent.
 
-Five years of the same accounting, 2017–18 to 2021–22, give the trend: 16.7% up, 4.2% a
-year, with the pandemic dip in between. That is the business-as-usual line the rest of
-the plan argues against.
+Over five years, 2017–18 to 2021–22, emissions rose 16.7 per cent, about 4.2 per cent a year, with
+the pandemic dip in between. That is the business-as-usual line the plan works against.
 
 ## 03 the pathway
 
-Three lines to 2070. Business as usual, rising to thirty million tonnes. The
-progressive action scenario, every scheme and target already on the books at the
-state and the centre pushed as far as they go, which cuts 59.9% from BAU and leaves
-twelve million tonnes on the table. And the net-zero pathway, which extends each of
-those actions until the remaining line meets the target: 46.8% below BAU in 2030, 62.7%
-in 2050, 88.2% in 2070.
+Three scenarios to 2070. Business as usual rises to thirty million tonnes. The progressive scenario,
+every existing state and national scheme taken as far as it goes, cuts 59.9 per cent and leaves
+twelve million tonnes. The net-zero pathway extends those actions until the line meets the target:
+46.8 per cent below business as usual in 2030, 62.7 per cent in 2050 and 88.2 per cent in 2070.
 
-Buildings do most of the work: 78.9% of BAU emissions come from stationary energy, and
-efficiency plus renewables in homes, offices and industry can halve the BAU line on their
-own. The corporation proposes two hundred electric buses by 2025 as a start.
+Stationary energy is 78.9 per cent of business-as-usual emissions, so efficiency and renewables in
+homes, offices and industry do most of the work. The corporation proposes two hundred electric buses
+by 2025 as a start.
 
 ## 04 strategies
 
-Eight sectors, each with one goal, a handful of strategies, and targets by decade: a
-zero-waste city by 2030, 100% wastewater treated and reused, the National Clean Air
-Programme met. My part of the book begins here: the strategies were drawn before they
-were tabulated, so that a department head could see the piece of city each one changes.
+Eight sectors, each with one goal, a few strategies and targets by decade, including a zero-waste
+city by 2030, all wastewater treated and reused, and the National Clean Air Programme targets. I
+co-authored the sector strategies and drew them before they were tabulated, so that each could be
+read as a change to a particular part of the city.
 
 ## 05 actions
 
-The action sheets are the part of the plan that gets picked up. Each sector opens with
-its 2021 baseline and the gaps the audit found; each action follows with its target, the
-entity that implements it, the financing mode, the indicative cost and timeline, and a
-resilience score. A sheet is what a department takes to a budget meeting.
+Each sector opens with its 2021 baseline and the gaps the ward maps found. Each action then lists its
+target, implementing entity, financing mode, indicative cost and timeline, and a resilience score.
