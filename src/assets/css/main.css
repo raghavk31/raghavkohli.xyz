@@ -1724,3 +1724,19 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 @media(max-width:700px){
   .contact__links a,.contact__cv,.about__cvlink,.about__expand{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}
 }
+
+/* ---------- mobile, accessibility (design review step 6, 2026-12-07) ----------
+   The phone nav keeps all four links, (selected work) included: at tighter gaps they fit beside the mark
+   at 375px. Every nav link and dock button is a 44px tap target on a phone. The dock (light, dark,
+   random, the city) leaves the foot of the screen on a phone and sits at the foot of the page, after the
+   contact, so it never covers the work. */
+@media(max-width:490px){
+  .head__work{display:inline-flex;}
+  .head nav{gap:10px;}
+}
+@media(max-width:700px){
+  .head nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;}
+  .head__in{padding-top:3.5px;padding-bottom:3.5px;}
+  .dock{position:static;justify-content:flex-end;flex-wrap:wrap;padding:0 var(--gutter) 28px;margin:0;}
+  .dock button,.dock .city-pick{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;}
+}

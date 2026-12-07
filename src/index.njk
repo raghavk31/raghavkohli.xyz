@@ -26,9 +26,10 @@ title: "Raghav Kohli · making sense of things"
       hidden from the accessibility tree, and the inquiry is its description. The note sits after the link,
       so clicking it does not open the project and a screen reader reads it as its own text. -#}
   {%- set cid = "c-" + (p.url | replace("/work/", "") | replace("/", "")) -%}
-  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-describedby="{{ cid }}-q">
+  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-labelledby="{{ cid }}-t" aria-describedby="{{ cid }}-q">
     <div class="card__frame">
-      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt=""{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
+      {%- set figtxt = (p.data.fig or "") | replace(r/^fig\.?\s*[\d.–-]+\s*·\s*/, "") -%}
+      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt="{{ p.data.title }}: {{ figtxt or p.data.desc }}."{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
       {#- rotating covers (scripts/prep-covers.py): pre-cropped to the frame ratio; main.js initCovers crossfades them -#}
       {% for c in p.data.covers %}<img class="card__alt{% if contain %} contain{% endif %}" src="{{ c.f }}" alt="" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" data-i="{{ loop.index }}" />{% endfor %}
       <div class="card__fig" aria-hidden="true">{{ p.data.fig }}</div>
@@ -42,7 +43,7 @@ title: "Raghav Kohli · making sense of things"
     </div>
     <figcaption>
       <span class="n" aria-hidden="true">{{ num }}</span>
-      <h3 class="name">{{ p.data.title }}</h3>
+      <h3 class="name" id="{{ cid }}-t">{{ p.data.title }}</h3>
       <span class="desc" aria-hidden="true">{{ p.data.desc }}</span>
       {% if p.data.live or (feature and p.data.status) %}<span class="status" aria-hidden="true">({{ p.data.status }})</span>{% endif %}
       {%- if feature %}
@@ -422,7 +423,7 @@ title: "Raghav Kohli · making sense of things"
     </div>
     <div class="pv__body">
       <span class="pv__qlabel">(the inquiry)</span>
-      <h2 class="pv__q" data-pv="question"></h2>
+      <p class="pv__q" data-pv="question"></p>
       <p class="pv__sub" data-pv="subtitle" hidden></p>
       <div class="pv__meta">
         <div><div class="lbl">(role)</div><div class="val" data-pv="role"></div></div>

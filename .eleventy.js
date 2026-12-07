@@ -169,6 +169,21 @@ module.exports = function (eleventyConfig) {
   // theme colours: the file under src/ at that url
   eleventyConfig.addFilter("inlineSvg", (url) => require("fs").readFileSync(require("path").join(__dirname, "src", url), "utf8"));
 
+  // A project's first figure as a raster image, for its share preview: the opening plate, the first beat,
+  // else the first plate, strip or tile picture of a chapter, else its card thumbnail (an inline SVG
+  // figure cannot be a share image)
+  eleventyConfig.addFilter("firstFigure", (d) => {
+    if (d.open && d.open.src) return d.open.src;
+    if (d.story && d.story[0] && d.story[0].src) return d.story[0].src;
+    for (const c of d.chapters || []) {
+      const p = (c.plates || [])[0];
+      if (p) return p.src || d.thumb || "";   // a drawn (inline) first figure: the card picture stands in
+      const it = ((c.strip && c.strip.items) || (c.tiles && c.tiles.items) || []).find((x) => x.src);
+      if (it) return it.src;
+    }
+    return d.thumb || "";
+  });
+
   // The slug of a project url ("/work/solar-city/" → "solar-city")
   eleventyConfig.addFilter("slugOf", (url) => String(url || "").replace(/^\/work\//, "").replace(/\/$/, ""));
 

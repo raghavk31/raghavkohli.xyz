@@ -44,7 +44,9 @@ NOTES = r"""
       const walk = (n) => { if (n.nodeType === 3) return n.textContent; if (n.nodeType !== 1) return '';
         if (n.getAttribute('aria-hidden') === 'true') return ''; if (n.tagName === 'IMG') return n.alt || '';
         return Array.from(n.childNodes).map(walk).join(' '); };
-      const name = walk(a).replace(/\s+/g, ' ').trim();
+      // aria-labelledby wins over the content, as it does in the browser's accessible-name computation
+      const lb = a.getAttribute('aria-labelledby');
+      const name = (lb ? lb.split(/\s+/).map(id => { const e = document.getElementById(id); return e ? e.textContent : ''; }).join(' ') : walk(a)).replace(/\s+/g, ' ').trim();
       if (name !== h.textContent.trim()) bad.push('link name "' + name.slice(0, 60) + '" is not the title "' + h.textContent.trim() + '"');
     }
   });
