@@ -165,6 +165,10 @@ module.exports = function (eleventyConfig) {
   // The first year in a project's period ("2024–2025" → "2024"), for the homepage index; "" when none
   eleventyConfig.addFilter("yearOf", (period) => { const m = String(period || "").match(/(?:^|\D)((?:19|20)\d\d)(?!\d)/); return m ? m[1] : ""; });
 
+  // A figure drawn as SVG (scripts/review/make-figures.py), put inline so it takes the page's fonts and
+  // theme colours: the file under src/ at that url
+  eleventyConfig.addFilter("inlineSvg", (url) => require("fs").readFileSync(require("path").join(__dirname, "src", url), "utf8"));
+
   // The slug of a project url ("/work/solar-city/" → "solar-city")
   eleventyConfig.addFilter("slugOf", (url) => String(url || "").replace(/^\/work\//, "").replace(/\/$/, ""));
 

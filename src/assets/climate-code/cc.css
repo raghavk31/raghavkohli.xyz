@@ -234,3 +234,9 @@ body:has(.cc){overflow:hidden;}
   .cc__legend .cc-sk + .cc-sk{padding-top:0;border-top:0;}
   .cc-form{grid-template-columns:1fr;}
 }
+
+/* design review step 4: the intro's figure, four screenshots of the city grid */
+.cc-fig{margin:28px 0 0;}
+.cc-fig__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.cc-fig__grid img{display:block;width:100%;height:auto;}
+.cc-fig .plate__cap{margin-top:10.5px;}

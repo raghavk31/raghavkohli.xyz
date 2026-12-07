@@ -32,6 +32,8 @@ chapters:
   - n: "02"
     name: a summer month
     title: Simulating a summer month
+    plates:
+      - { inline: /assets/projects/feedback-city/fig-peak.svg, fig: fig.01, cap: "The hottest day of the simulated month, in 15-minute steps: the grid draw under business as usual and with full coordination, against the contract demand. On this day the peak falls from 123% to 107%; the month's worst under coordination is 109%." }
   - n: "03"
     name: the ledger
     title: Promises, meters and a shared record

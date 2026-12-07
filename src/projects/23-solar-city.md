@@ -28,6 +28,8 @@ chapters:
   - n: "01"
     name: the census
     title: Counting every roof by hand
+    plates:
+      - { inline: /assets/projects/solar-city/fig-census.svg, fig: fig.01, cap: "The census grid: 1,053 cells of 40 m over Singh Nagar, Vijayawada. Each dot is one of the 63 PV installations counted by hand." }
     side: left
   - n: "02"
     name: off the shelf
@@ -35,10 +37,22 @@ chapters:
   - n: "03"
     name: what they see
     title: What the models mistake for panels
+    strip:
+      fig: fig.02
+      cap: "Zero-shot detections, circled, as I checked them by hand. The first three were panels; the last three were dark concrete roofs, the commonest false alarm."
+      items:
+        - { src: /assets/projects/solar-city/detect-1.jpg, w: 400, h: 400, cap: "A detection that was a panel." }
+        - { src: /assets/projects/solar-city/detect-2.jpg, w: 400, h: 400, cap: "A detection that was a panel." }
+        - { src: /assets/projects/solar-city/detect-3.jpg, w: 400, h: 400, cap: "A detection that was a panel." }
+        - { src: /assets/projects/solar-city/detect-4.jpg, w: 400, h: 400, cap: "A false alarm on a dark concrete roof." }
+        - { src: /assets/projects/solar-city/detect-5.jpg, w: 400, h: 400, cap: "A false alarm on a dark concrete roof." }
+        - { src: /assets/projects/solar-city/detect-6.jpg, w: 400, h: 400, cap: "A false alarm on a dark concrete roof." }
     side: left
   - n: "04"
     name: training
     title: Training on the site
+    plates:
+      - { inline: /assets/projects/solar-city/fig-f1.svg, fig: fig.03, cap: "F1 on held-out halves of the site, each threshold chosen on the other half. The open models, one run each; the classifier trained on the site, the mean of five seeds, the line from the lowest run to the highest." }
   - n: "05"
     name: limitations
     title: Limitations
