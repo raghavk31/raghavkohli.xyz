@@ -10,7 +10,7 @@ const path = require("path");
 
 const K = 8 / 7;
 const PX = /(?<![\w.#-])(-?\d*\.?\d+)px\b/g;
-const SVG = /fill:|stroke|(^|[\s,>])text\b(?!-)|eco__label|eco__count|kmap__n/;
+const SVG = /fill:|stroke|(^|[\s,>])text\b(?!-)|eco__(?!callout|tip)|kmap__n/;
 const fmt = (v) => { const t = Math.round(v * 10) / 10; return String(Math.abs(v - t) < .015 ? t : Math.round(v * 100) / 100); };
 const up = (s) => s.replace(PX, (m, n) => (Math.abs(+n) <= 1 ? m : fmt(+n * K) + "px"));
 const noComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -22,6 +22,8 @@ function phone(css) {
   css = css.replace(/([^{}]*)\{([^{}]*)\}/g, (m, sel, body) => {
     const s = noComments(sel).trim();
     if (s.startsWith("@") || SVG.test(s) || SVG.test(noComments(body))) return m;
+    // the type scale (design review 2026-12-07) is the same on every screen: its tokens are not scaled
+    if (/--fs-cap\s*:/.test(body)) return m;
     return sel + "{" + up(body) + "}";
   });
   return css.replace(/font-size:87.5%;/, "font-size:100%;").replace(/PX\)/g, "px)");

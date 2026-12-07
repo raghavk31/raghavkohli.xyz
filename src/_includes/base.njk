@@ -48,7 +48,7 @@
         var ink = c.dark ? [236, 234, 227] : [28, 27, 24];
         d.style.setProperty("--line", mix(mean, ink, c.dark ? .2 : .22));
         // the quiet greys are mixed from the paper toward the ink, so they still read on a loud paper
-        d.style.setProperty("--mute", mix(mean, ink, .62)); d.style.setProperty("--faint", mix(mean, ink, .55)); d.style.setProperty("--faint-2", mix(mean, ink, .5));
+        d.style.setProperty("--mute", mix(mean, ink, .78)); d.style.setProperty("--faint", mix(mean, ink, .76)); d.style.setProperty("--faint-2", mix(mean, ink, .74));
         d.style.setProperty("--stripe", "repeating-linear-gradient(135deg," + p2 + " 0px," + p2 + " 1px," + p + " 1px," + p + " 11px)");
         if (c.stops.length > 1) d.style.setProperty("--wash", "linear-gradient(" + c.deg + "deg," + c.stops.join(",") + ")");
       }

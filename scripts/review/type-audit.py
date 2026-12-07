@@ -69,7 +69,8 @@ JS = r"""
     let op = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) op *= +getComputedStyle(e).opacity;
     if (op < 1) col = over(col.slice(0, 3).concat(op), g);
     out.push({ tag: el.tagName.toLowerCase(), cls: (el.getAttribute('class') || '').split(' ')[0], text: own.slice(0, 40),
-      size: Math.round(parseFloat(s.fontSize) * 100) / 100, fam: s.fontFamily.split(',')[0].replace(/['"]/g, ''),
+      // SVG text is sized in viewBox units: report what reaches the screen
+      size: Math.round(parseFloat(s.fontSize) * (svg && el.getScreenCTM() ? el.getScreenCTM().a : 1) * 100) / 100, fam: s.fontFamily.split(',')[0].replace(/['"]/g, ''),
       color: hex(col), bg: hex(g), ratio: Math.round(ratio(col, g) * 100) / 100 });
   }
   return out;
