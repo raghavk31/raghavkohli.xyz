@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: "Raghav Kohli · invisible systems, made visible"
+title: "Raghav Kohli · making sense of things"
 ---
 
 {#- The card: frame (thumb + rotating covers), glass overlay with the research question, the hover
@@ -39,7 +39,7 @@ title: "Raghav Kohli · invisible systems, made visible"
       {% for c in p.data.covers %}<img class="card__alt{% if contain %} contain{% endif %}" src="{{ c.f }}" alt="" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" data-i="{{ loop.index }}" />{% endfor %}
       <div class="card__fig">{{ p.data.fig }}</div>
       <div class="card__overlay">
-        <span class="card__qlabel">(research question)</span>
+        <span class="card__qlabel">(the inquiry)</span>
         <p class="card__q">{{ p.data.question }}</p>
         <span class="card__view">(view project &rarr;)</span>
       </div>
@@ -77,9 +77,10 @@ title: "Raghav Kohli · invisible systems, made visible"
         data-topics="{{ topics | join(' ') }}" data-weight="{{ w }}"
         style="--span:{{ span }};--car:{{ car }};--cpad:{{ 31.5 if w == 1 else (26.25 if w == 2 else 19.25) }}px;--cq:21px;">
   <a class="card__click" href="#set-{{ s.id }}" aria-controls="set-{{ s.id }}" aria-expanded="false" aria-label="{{ title }}, {{ kids.length }} plans">
-    {%- if s.snippet %}
+    {%- set snote = (title | cardNote) or s.snippet -%}
+    {%- if snote %}
     <div class="card__note right" style="--r:{{ 3 if num % 2 else -2.5 }}deg">
-      <p>{{ s.snippet }}</p>
+      <p>{{ snote }}</p>
       <span class="note__lbl">(click to open the set)</span>
     </div>
     {%- endif %}
@@ -87,7 +88,7 @@ title: "Raghav Kohli · invisible systems, made visible"
       {% for k in kids %}{% if k.data.thumb %}<img {% if not loop.first %}class="card__alt contain" data-i="{{ loop.index0 }}"{% else %}class="contain"{% endif %} src="{{ k.data.thumb }}" alt="{{ k.data.title if loop.first else '' }}" loading="lazy" />{% endif %}{% endfor %}
       <div class="card__fig">({{ kids.length }} plans)</div>
       <div class="card__overlay">
-        <span class="card__qlabel">(research question)</span>
+        <span class="card__qlabel">(the inquiry)</span>
         <p class="card__q">{{ s.question }}</p>
         <span class="card__view" data-set-view>(open the {{ kids.length }} plans &rarr;)</span>
       </div>
@@ -205,22 +206,60 @@ title: "Raghav Kohli · invisible systems, made visible"
   </div>
 </section>
 
+{#- (margin notes): his small notes from src/_data/notes.js, laid out in the file's order (columns fill
+    top to bottom). Card notes live on their cards, so they are left out here. A note can name a
+    project (linked), an aspect of it, a status and a date. In normal flow under the grid, so it never
+    covers a card, a link or a control, and it sits below the free layout too. Each tilt comes from the
+    note's position, so nothing moves between visits. -#}
+{%- set deskNotes = [] -%}
+{%- for n in notes %}{% if not n.card and n.show !== false %}{% set deskNotes = (deskNotes.push(n), deskNotes) %}{% endif %}{% endfor -%}
+{%- if deskNotes.length %}
+<section class="desk" id="notes" aria-labelledby="desk-h">
+  <div class="desk__head">
+    <h2 class="eyebrow" id="desk-h">(margin notes)</h2>
+    <span class="desk__sub">things i noticed, questions i'm still turning over</span>
+  </div>
+  <ul class="desk__notes">
+    {%- for n in deskNotes %}
+    {%- set dp = (P | find("title", n.project)) if n.project else null -%}
+    {%- set ds = sets[n.project] if n.project else null -%}
+    <li class="desk__note{% if loop.index % 3 == 0 %} alt{% endif %}" style="--r:{{ [-1.2, 0.6, -0.4, 1, -0.8, 0.3][loop.index0 % 6] }}deg">
+      <p>{{ n.t }}</p>
+      {%- if n.project or n.tags or n.status or n.date %}
+      <span class="desk__meta">
+        {%- if dp %}<a href="{{ dp.url }}">({{ n.project | lower }}{% if n.about %} · {{ n.about }}{% endif %})</a>
+        {%- elif ds %}<a href="#set-{{ ds.id }}">({{ n.project | lower }}{% if n.about %} · {{ n.about }}{% endif %})</a>
+        {%- elif n.project %}<span>({{ n.project | lower }})</span>{% endif %}
+        {%- for tg in (n.tags or []) %}<span>({{ tg }})</span>{% endfor %}
+        {%- if n.status %}<span class="desk__status">{{ n.status }}</span>{% endif %}
+        {%- if n.date %}<span class="desk__date">{{ n.date }}</span>{% endif %}
+      </span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
 <section class="about" id="about">
   <div class="reveal" data-reveal>
     <h2 class="eyebrow">(about)</h2>
-    {#- Raghav's own words, 2026-11-30. -#}
+    {#- Raghav's own words: the quote 2026-11-30, the three paragraphs 2026-12-07. -#}
     <blockquote class="about__quote">Making sense of things.<br>Making things that make sense.</blockquote>
 
     <p class="about__body">
-      I&rsquo;m an urban designer, researcher and builder, curious about how cities work and how
-      we can make them work better. My journey so far has taken me across urban design, climate
-      policy, entrepreneurship and technology.
+      I&rsquo;m an urban designer by training. Over the past few years, my curiosity about cities
+      and the way they function has taken me across urban design, climate policy, entrepreneurship
+      and computation.
     </p>
     <p class="about__body">
-      I&rsquo;m currently exploring the physical&ndash;digital intersection of urban resource
-      management, starting with clean energy and electricity. I enjoy learning how existing
-      systems work, experimenting with ideas and building things that have the potential to
-      improve how we live.
+      I&rsquo;m currently interested in building solutions at the physical&ndash;digital
+      intersection of resource management. Starting with clean energy and solar, this means
+      understanding and building for the electricity grid.
+    </p>
+    <p class="about__body">
+      I enjoy getting to the bottom of how things work, exploring possibilities and building things
+      out of that understanding.
     </p>
 
     <button type="button" class="about__expand" aria-expanded="false" aria-controls="about-cv">
@@ -277,10 +316,17 @@ title: "Raghav Kohli · invisible systems, made visible"
         <div class="cv-sec">
           <span class="eyebrow">(independent research)</span>
           <div class="cv-item">
-            <div class="cv-head"><span class="cv-role">Solar City &middot; rooftop photovoltaic mapping, Vijayawada</span><span class="cv-year">2026</span></div>
+            <div class="cv-head"><span class="cv-role"><a href="/work/solar-city/">Solar City</a> &middot; rooftop photovoltaic mapping, Vijayawada</span><span class="cv-year">2026</span></div>
             <ul class="cv-bullets">
-              <li>Built a 1,053-cell sampling grid over Vijayawada and a hand-annotated reference set from aerial imagery; the first random sample of 283 roofs held 2 with solar.</li>
-              <li>Evaluated pretrained PV detection models: the best found 3 of 24 small installations off the shelf and 9 after training, with precision between 0.63 and 0.82. The models also flagged installations missing from my own labels, so I am now studying detection uncertainty and what it means for distribution-network planning.</li>
+              <li>Hand-counted every rooftop PV installation across 1,053 cells of 40 m in Singh Nagar, Vijayawada (63 installations, 30 solar water heaters), after a random sample of 283 roofs held only 2 with solar.</li>
+              <li>Ran two open PV detection models unchanged: none found more than 43% of installations (best F1 0.39), most false alarms were dark concrete roofs, and they found at most 12% of small systems. A small model trained on the site roughly doubled F1 (0.66 to 0.73 over five seeds) and found half the small systems. The models also found installations my own census had missed, so I am now studying detection uncertainty and what it means for distribution-network planning.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role"><a href="/work/feedback-city/">Feedback City</a> &middot; neighbourhood-scale coordination</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>Simulated a 600-flat housing society over a summer month in 15-minute steps (assumed data): coordinating EV charging, pumps and AC easing cut the worst peak from 123% to 109% of contract demand, with savings mostly from diesel and penalties.</li>
+              <li>Ran the same month through a signed, hash-chained ledger with residents who break promises; found that rule design (who gets suspended, whose sensors are trusted) mattered as much as the record.</li>
             </ul>
           </div>
           <div class="cv-item">
@@ -293,7 +339,7 @@ title: "Raghav Kohli · invisible systems, made visible"
           <div class="cv-item">
             <div class="cv-head"><span class="cv-role"><a href="/work/climate-code/">Climate Code India</a> &middot; open climate data tools</span><span class="cv-year">2026</span></div>
             <ul class="cv-bullets">
-              <li>Shipped 15 public climate and energy data tools in 15 days, built in Python and Streamlit on Indian datasets, each paired with a written analysis.</li>
+              <li>Built 16 public climate and energy data tools, one a day, in Python and Streamlit, each paired with a written analysis; they now run together as one explorer, from the country down to a 150 m city grid and a single building.</li>
             </ul>
           </div>
           <div class="cv-item">
@@ -357,7 +403,7 @@ title: "Raghav Kohli · invisible systems, made visible"
         {% if site.linkedin %}<a href="{{ site.linkedin }}">(linkedin)</a>{% endif %}
       </nav>
     </div>
-    <div class="contact__fine">&copy; {{ '' | year }} &middot; making invisible systems visible, legible, and participatory.</div>
+    <div class="contact__fine">&copy; {{ '' | year }} &middot; a working notebook, updated as things get made.</div>
   </div>
 </footer>
 
@@ -374,7 +420,7 @@ title: "Raghav Kohli · invisible systems, made visible"
       <button type="button" class="pv__nav pv__close" data-pv-close>(close)<span class="pv__esc"> esc</span></button>
     </div>
     <div class="pv__body">
-      <span class="pv__qlabel">(research question)</span>
+      <span class="pv__qlabel">(the inquiry)</span>
       <h2 class="pv__q" data-pv="question"></h2>
       <p class="pv__sub" data-pv="subtitle" hidden></p>
       <div class="pv__meta">

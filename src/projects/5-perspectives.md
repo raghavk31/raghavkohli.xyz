@@ -4,8 +4,8 @@ title: Perspectives
 # reuses the project page's classes (.detail, .chap, .stats, .plate) and adds only scoped
 # .psp-* styles. Prose lives below, split at `## NN` like every chapter page.
 layout: perspectives.njk
-question: can you engineer serendipity?
-subtitle: Perspectives. Offline conversation circles in Delhi and Bangalore, co-founded and run from March 2025 to April 2026. The participatory leg of the thesis.
+question: Why is it so difficult to meet people we would otherwise love to spend time with?
+subtitle: Perspectives. In-person conversation circles in Delhi and Bangalore, which I co-founded and ran from March 2025 to April 2026.
 desc: conversation circles · delhi, bangalore
 topics: [education]
 card: M
@@ -78,18 +78,17 @@ C · Partly. We could manufacture the conditions for a chance encounter. We coul
     manufacture the encounter. The protocol stayed the same from circle to circle and the
     depth did not, and what moved with the depth was who opened the room.
 #}
-Serendipity cannot be put on a calendar, but its preconditions can be manufactured. The
-framework turned out to be the cheap part. The binding constraint was the person opening the
-room.
+We started with conversations and tried to build a social network around them. What I learned is
+that a chance meeting can't be scheduled, but the conditions for one can be set up. Writing the format
+turned out to be the easy part; what made a difference was the person opening the room.
 
 ## 02 the hypothesis
 
-The project started as a bet on format. Write the protocol well enough and anyone can run it.
-Hand it to enough people and depth becomes a property of the system rather than of whoever is
-hosting.
+The project started as a bet on format: write the protocol well enough and anyone could run it,
+and with enough hosts, depth would come from the system rather than from whoever was hosting.
 
-What came back moved the weight off the protocol and onto the person running it. The protocol
-held from room to room. The rooms did not.
+What we saw shifted the weight from the protocol to the person running it. The protocol stayed the
+same from room to room; the rooms didn't.
 
 <span class="tk">TKTK · confirm the starting bet really was on the format; this paragraph and the first box of the diagram assume it</span>
 
@@ -144,9 +143,9 @@ along?
 The pol houses of Ahmedabad meet the street over an otla, a plinth wide enough to sit on. The
 square in front of them has a chabutra. The agora did the same work for Athens. None of these
 were built for conversation. They were built so that people would stop near each other with
-no one in charge, and conversation followed. Perspectives took that arrangement off the street
-and ran it as a protocol, in cities where the street had mostly stopped doing it. That makes
-it urban design by other means.
+no one in charge, and conversation followed. Perspectives tried to recreate that arrangement as a
+format, in cities where the street mostly no longer does it. For me it was a continuation of the
+urban design questions I started with, by other means.
 
 ## 13 credits
 

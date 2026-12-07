@@ -139,9 +139,16 @@ module.exports = function (eleventyConfig) {
     (chapters || []).some((c) => c.plates || c.pair || c.strip || c.tiles || c.swap || c.stack || c.compare || c.carousel)
   );
 
-  // The card's hover post-it: `snippet:` when he has written one, else the first chapter's title —
-  // the line the story itself opens on after the subtitle.
+  // The card's hover post-it: his card note from src/_data/notes.js when there is one, else `snippet:`,
+  // else the first chapter's title (the line the story itself opens on after the subtitle).
+  const cardNote = (title) => {
+    const n = require("./src/_data/notes.js").find((x) => x.card && x.show !== false && x.project === title);
+    return n ? n.t : "";
+  };
+  eleventyConfig.addFilter("cardNote", cardNote);
   eleventyConfig.addFilter("snippetOf", (d) => {
+    const note = cardNote(d.title);
+    if (note) return note;
     if (d.snippet) return d.snippet;
     // skip a title that is only a date line ("One municipality, 2021–22")
     const c = (d.chapters || []).find((x) => x.title && x.title.length <= 70 && !/\d{4}[–-]\d{2}/.test(x.title));

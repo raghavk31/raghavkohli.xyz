@@ -1,7 +1,7 @@
 ---
 title: Malaysia GCAP
-subtitle: Green City Action Plans for Kota Bharu, Langkawi, Kuching–Padawan and Penang Island, four cities read on one instrument, from base map to inventory to investment.
-question: can four cities on two coasts be measured the same way, and what does the measurement change?
+subtitle: How do we develop methods that allow us to compare cities without losing the specificity of each place?
+question: Developing a common framework to understand four very different cities.
 desc: iclei · imt-gt · four green city action plans
 topics: [energy, mobility, buildings, waste, air]
 size: md
@@ -24,16 +24,16 @@ covers:
   - { t: /assets/projects/gcap/c3.jpg, f: /assets/projects/gcap/c3-f.jpg, w: 960, h: 1200 }
   - { t: /assets/projects/gcap/c4.jpg, f: /assets/projects/gcap/c4-f.jpg, w: 960, h: 1200 }
   - { t: /assets/projects/gcap/c5.jpg, f: /assets/projects/gcap/c5-f.jpg, w: 960, h: 1200 }
-lead: "A Green City Action Plan is a city's first climate ledger: what it is, what it is exposed to, what it emits, and what it should build next. ICLEI South Asia prepared four of them for the Indonesia–Malaysia–Thailand Growth Triangle (Kota Bharu on the east coast, Langkawi and Penang Island off the west, Kuching's Padawan council in Sarawak) on one method, so that a state secretariat can read them side by side. Each runs the same four sections: a city profile built in GIS, a climate risk and vulnerability assessment, a GPC-compliant GHG inventory for 2017–2022, and the priority sectors and investment projects that follow. My work ran across all four: the maps, the inventory, the sector diagrams that open each city's services, and the books themselves."
+lead: "ICLEI South Asia prepared Green City Action Plans for four Malaysian local governments in the Indonesia–Malaysia–Thailand Growth Triangle: Kota Bharu on the east coast, Langkawi and Penang Island off the west, and Kuching's Padawan council in Sarawak. They were prepared on one method so they could be read side by side, and each has the same four sections: a city profile built in GIS, a climate risk and vulnerability assessment, a GPC-compliant GHG inventory for 2017–2022, and the priority sectors and investment projects that follow. I worked across all four: the maps, the inventories, the sector diagrams for each city's services, and the design of the books."
 next: Ahmedabad Climate Action Plan · the same instrument, first city
-open: { src: /assets/projects/gcap/01.jpg, w: 1800, h: 1272, fig: fig.01, cap: "Penang Island. Land surface temperature, 2017 and 2022. The island runs 20–34 °C at the surface; the hottest ground is George Town and the Bayan Lepas industrial zone, the coolest the forested hill at its centre." }
+open: { src: /assets/projects/gcap/01.jpg, w: 1800, h: 1272, fig: fig.01, cap: "Penang Island. Land surface temperature, 2017 and 2022. Surface temperatures range from 20 to 34 °C; the hottest ground is George Town and the Bayan Lepas industrial zone, the coolest the forested hill at the centre." }
 chapters:
   - n: "00"
     name: four cities
-    title: One method, two coasts, a state and an island
+    title: Four very different cities
     strip:
       fig: fig.02–05
-      cap: "The four plans. Kota Bharu, Langkawi, Kuching (Padawan Municipal Council), Penang Island. Each cover carries the city's outline and its coordinates; the colour is the city's."
+      cap: "The four plans. Kota Bharu, Langkawi, Kuching (Padawan Municipal Council) and Penang Island. Each cover carries the city's outline, its coordinates and its own colour."
       items:
         - { src: /assets/projects/gcap/02.jpg, w: 1273, h: 1800, cap: "Kota Bharu Green City Action Plan. Kelantan, east coast; 411,391 people." }
         - { src: /assets/projects/gcap/03.jpg, w: 1273, h: 1800, cap: "Langkawi Green City Action Plan. Kedah; an island of 96,697 people and a tourism economy." }
@@ -41,14 +41,14 @@ chapters:
         - { src: /assets/projects/gcap/05.jpg, w: 1273, h: 1800, cap: "Penang Island Green City Action Plan. 307 km², 811,081 people, George Town at its heart." }
   - n: "01"
     name: four layers
-    title: Each layer, four cities across
+    title: Reading one layer across four cities
     compare:
       ar: 445 / 640
       steps:
-        - { name: the ground, fig: fig.06–09, cap: "Where each city is. The first map of every plan, prepared in GIS from council, PLANMalaysia and OpenStreetMap data: boundaries, planning blocks, the network that reaches them." }
-        - { name: land use, fig: fig.10–13, cap: "What the ground is for. The same legend, four very different grounds: a river town trading fields for commerce, an island of forest and beach, a council of villages under forest, a city dense on the plain below its hill." }
-        - { name: heat, fig: fig.30–33, cap: "Land surface temperature, from Landsat, on one scale. The pattern repeats in all four: the built plain heats, the forest and the water hold." }
-        - { name: flood, fig: fig.34–37, cap: "Where the water comes in. Hazard against the roads, substations, schools and clinics standing in it — the exposure maps are where each investment list starts." }
+        - { name: the ground, fig: fig.06–09, cap: "Base maps. The first map of every plan, prepared in GIS from council, PLANMalaysia and OpenStreetMap data: boundaries, planning blocks, the network that reaches them." }
+        - { name: land use, fig: fig.10–13, cap: "Land use. The same legend over four very different places: a river town where farmland is turning commercial, an island of forest and beach, a council of villages under forest, and a dense city on the plain below its hill." }
+        - { name: heat, fig: fig.30–33, cap: "Land surface temperature from Landsat, on one scale. The pattern repeats in all four: built-up ground is hottest, forest and water coolest." }
+        - { name: flood, fig: fig.34–37, cap: "Flood hazard. The hazard against the roads, substations, schools and clinics within it; each investment list starts from these exposure maps." }
       cities:
         - name: Kota Bharu
           items:
@@ -76,14 +76,14 @@ chapters:
             - { src: /assets/projects/gcap/37-t.jpg, tw: 353, th: 640, full: /assets/projects/gcap/37.jpg, w: 995, h: 1800, fig: fig.37, cap: "Penang Island. Flood impacts on urban infrastructure: 64 waterlogging locations, the north-east district's low ground and the river mouths." }
   - n: "02"
     name: services
-    title: Energy, waste, water, wastewater, sixteen times
+    title: Energy, waste, water and wastewater in each city
     compare:
       ar: 1
       steps:
-        - { name: energy, fig: fig.14 · 18 · 22 · 26, cap: "Energy. The agency, the source, the supply and the demand. Coal at Kota Bharu and Penang, gas at Langkawi, Sarawak's hydropower at Padawan — and a spread from 1,109 to 6,130 kWh a person." }
+        - { name: energy, fig: fig.14 · 18 · 22 · 26, cap: "Energy. The agency, the source, the supply and the demand. Coal at Kota Bharu and Penang, gas at Langkawi, Sarawak's hydropower at Padawan, and a range from 1,109 to 6,130 kWh a person." }
         - { name: waste, fig: fig.15 · 19 · 23 · 27, cap: "Waste. Tonnes a day, share collected, where it ends. Penang collects all 800 tonnes and sends them over the bridge; Langkawi collects 56 per cent and burns a tenth of what it gathers." }
         - { name: water, fig: fig.16 · 20 · 24 · 28, cap: "Water. Demand against supply, and the source. Kota Bharu is entirely groundwater, Padawan entirely one river, Langkawi pipes more than half of its water from the mainland." }
-        - { name: wastewater, fig: fig.17 · 21 · 25 · 29, cap: "Wastewater. Generated, treated, sewered. The widest gap on the page: 2.11 per cent of Kota Bharu's households are sewered against 60.77 per cent of Penang Island's." }
+        - { name: wastewater, fig: fig.17 · 21 · 25 · 29, cap: "Wastewater. Generated, treated, sewered. The widest gap between the four: 2.11 per cent of Kota Bharu's households are sewered against 60.77 per cent of Penang Island's." }
       cities:
         - name: Kota Bharu
           items:
@@ -111,7 +111,7 @@ chapters:
             - { src: /assets/projects/gcap/29-t.jpg, tw: 640, th: 553, full: /assets/projects/gcap/29.jpg, w: 1800, h: 1556, fig: fig.29, cap: "Penang Island · wastewater. 60.77 % sewered; 154 public and 3 regional treatment plants." }
   - n: "03"
     name: inventory
-    title: Four ledgers on one protocol
+    title: Four inventories on one protocol
     side: left
     stats:
       src: "GCAP GHG inventories, ICLEI South Asia 2024 · baseline 2022 · GPC BASIC"
@@ -139,7 +139,7 @@ chapters:
 outcome:
   built: "Four Green City Action Plans, Kota Bharu, Langkawi, Kuching (Padawan Municipal Council), Penang Island, prepared by ICLEI South Asia with ICLEI Southeast Asia for IMT-GT JBC Malaysia, 2023–24. City profile, climate risk and vulnerability assessment, GHG inventory and priority sectors for each; sixteen service overview diagrams on one drawing system."
   recognised: "Named contributor on all four plans, ICLEI South Asia contributing team."
-  next: "The four inventories are in four PDFs. They should be one table, the same sectors, the same years, the same per-capita line, published open, so the next city in the Triangle starts from a comparison and not from a blank page."
+  next: "The four inventories live in four separate PDFs. As one open table, with the same sectors, years and per-capita line, they would let the next city in the Triangle start from a comparison."
 cites:
   - { a: "Bai, X., Dawson, R.J., Ürge-Vorsatz, D., et al.", y: 2018, t: "Six research priorities for cities and climate change", in: "Nature 555", href: "https://doi.org/10.1038/d41586-018-02409-z" }
   - { a: "Lwasa, S., Seto, K.C., et al.", y: 2022, t: "Urban Systems and Other Settlements", in: "IPCC AR6 Working Group III, ch. 8, Cambridge University Press", href: "https://doi.org/10.1017/9781009157926.010" }
@@ -149,72 +149,72 @@ cites:
 
 ## 00 four cities
 
-The Indonesia–Malaysia–Thailand Growth Triangle asked for green city action plans for four
-Malaysian local governments at once, and the point of doing four together was the method. A
-state secretariat reading Kota Bharu next to Penang needs the same sections in the same order,
-built from the same kinds of data: a city profile from GIS, a climate risk and vulnerability
-assessment on the ClimateResilientCITIES method, a GHG inventory on the Global Protocol at
-BASIC level for 2017 to 2022, and a list of priority sectors and quality-infrastructure projects
-a bank can pick up. The method is the real deliverable; the four books are it, run four times.
-This page reads them the way the secretariat would: each layer, four cities across.
+The brief was to prepare green city action plans for four Malaysian local governments at the same
+time, and the method mattered as much as the plans. Someone reading Kota Bharu next to Penang needs
+the same sections in the same order, built from comparable data: a city profile from GIS, a climate
+risk and vulnerability assessment on the ClimateResilientCITIES method, a GHG inventory on the
+Global Protocol at BASIC level for 2017 to 2022, and a list of priority sectors and infrastructure
+projects a bank could take forward.
+
+The difficulty is that the four places have very little in common. A common framework is only useful
+if it still lets each city's own situation show through, and that tension runs through the whole
+project.
 
 ## 01 four layers
 
-Every plan opens with a map made from the city's own data, boundaries and roads from the
-council and PLANMalaysia, population from the census, so the first thing a reader sees is a
-place they recognise, drawn consistently. Four cities that could not be more different in shape:
-Kota Bharu, a river town of 411,000 on the east coast; Langkawi, an island of 97,000 that lives
-on tourism; Padawan, a municipal council of 267,000 spread over 884 square kilometres of Sarawak
-villages; Penang Island, 811,000 people on 307 square kilometres with George Town at its heart.
+Each plan opens with a base map made from the city's own data: boundaries and roads from the council
+and PLANMalaysia, population from the census. Kota Bharu is a river town of 411,000 on the east
+coast; Langkawi an island of 97,000 that lives on tourism; Padawan a municipal council of 267,000
+spread over 884 square kilometres of Sarawak villages; Penang Island 811,000 people on 307 square
+kilometres, with George Town at its heart.
 
-The land-use maps share a legend and say four different things. Kota Bharu is trading fields
-for commerce along the Kelantan. Langkawi is forest on its massif and hotels on its southern
-shore. Padawan is still mostly forest, with the built-up strip creeping along the Kuching–Serian
-road between 2017 and 2022. Penang is 45 per cent forest on the hill and dense on the plain
-around it. What a city can do about carbon and heat starts with what its ground is for.
+The land-use maps share a legend and show four different situations. Kota Bharu is converting farmland
+to commerce along the Kelantan. Langkawi is forest on its massif and hotels along its southern shore.
+Padawan is still mostly forest, with built-up land creeping along the Kuching–Serian road between
+2017 and 2022. Penang is 45 per cent forest on the hill and dense on the plain around it.
 
-Then the heat. Land surface temperature from Landsat, on the same scale for each city, and the
-pattern repeats: the built plain heats; the forest and the water hold. Kota Bharu's whole plain
-runs hot; Langkawi's Kuah and airport plain against its massif; Padawan's Kuching-side wards
-against its hills; Penang's George Town and Bayan Lepas at 34 °C against the hill at its centre.
-At 76 per cent humidity Penang's 37 °C feels like 55, and the mean maximum has risen 0.9 °C
+Land surface temperature from Landsat, on one scale for all four, repeats a pattern: built-up ground
+is hottest, forest and water coolest. Penang's George Town and Bayan Lepas reach 34 °C at the
+surface; at 76 per cent humidity a 37 °C day feels like 55, and the mean maximum has risen 0.9 °C
 since 1981.
 
-Then the water. Kota Bharu floods from the Kelantan every December monsoon. Langkawi's flood
-zone is 18 square kilometres, with Padang Matsirat and Ulu Melaka the hotspots. Padawan floods
-along the Sarawak Kiri. Penang counts 64 waterlogging locations in the north-east district's low
-ground. Each map puts the roads, substations, schools and clinics on the hazard, and the exposure
-maps are where the investment list starts.
+Flooding differs in kind. Kota Bharu floods from the Kelantan every December monsoon. Langkawi's
+flood zone covers 18 square kilometres, with Padang Matsirat and Ulu Melaka the hotspots. Padawan
+floods along the Sarawak Kiri. Penang records 64 waterlogging locations in the low ground of its
+north-east district. Each map shows the roads, substations, schools and clinics within the hazard,
+and the investment lists start from there.
 
 ## 02 services
 
-Before the risk and the carbon, the services. For each city, four diagrams (energy, waste,
-water, wastewater) on one drawing system: the agency responsible, the source, the supply and
-the demand, and the number that tells you where the city stands. Kota Bharu is 70 per cent
-coal-fed and 2 per cent sewered. Langkawi pipes more than half its water from the mainland.
-Padawan runs on Sarawak's hydropower, uses five times the electricity per person that Kota Bharu
-does, and has 76 per cent of its households on septic tanks. Penang collects all of its 800
-tonnes of waste a day and sends it across the bridge to a landfill.
+For each city, four diagrams (energy, waste, water, wastewater) on one drawing system: the agency
+responsible, the source, supply and demand, and the figure that summarises where the city stands.
+Kota Bharu is 70 per cent coal-fed and 2 per cent sewered. Langkawi pipes more than half its water
+from the mainland. Padawan runs on Sarawak's hydropower, uses five times the electricity per person
+that Kota Bharu does, and has 76 per cent of its households on septic tanks. Penang collects all of
+its 800 tonnes of waste a day and sends it across the bridge to a landfill.
 
-Sixteen drawings, one legend. Read a sector at a time, four cities across, they are the
-comparison the secretariat asked for, before a single table.
+Read one sector at a time across the four cities, the sixteen diagrams make the comparison before
+any table does.
 
 ## 03 inventory
 
+Not every city had the data an inventory asks for. For Langkawi, some resource indicators were
+missing, and I estimated them from census data and comparable cities' datasets using linear
+regression. They are estimates rather than measured values.
 
-The inventory is the ledger, and the same table appears in each book: energy use by sector,
-emissions by sector, the per-capita line, Malaysia's 10.16 tonnes beside it. Penang Island used
-25.58 million gigajoules in 2022 and emitted 4.72 million tonnes, 5.82 a person, with
-manufacturing first. Padawan is 1.11 million tonnes and 4.18 a person, transport nearly half and
-waste a fifth, its electricity light because the grid is hydro. Langkawi is 0.45 million tonnes
-and 4.70 a person, transport first, and its emissions grew 44 per cent in five years on tourism.
-Kota Bharu, with half Penang's people and no heavy industry, is 0.76 million tonnes and 1.86 a
-person. Four cities, 7.04 million tonnes, one protocol, and the differences between them are the plan.
+The same table appears in each book: energy use by sector, emissions by sector, the per-capita figure,
+and Malaysia's national 10.16 tonnes beside it. Penang Island used 25.58 million gigajoules in 2022
+and emitted 4.72 million tonnes, 5.82 a person, with manufacturing first. Padawan emitted 1.11
+million tonnes, 4.18 a person, nearly half from transport and a fifth from waste; its electricity is
+low-carbon because the grid is hydro. Langkawi emitted 0.45 million tonnes, 4.70 a person, with
+transport first, and its emissions grew 44 per cent in five years with tourism. Kota Bharu, with half
+Penang's population and no heavy industry, emitted 0.76 million tonnes, 1.86 a person. Together the
+four come to 7.04 million tonnes.
 
 ## 04 next
 
-Each plan closes with the priority sectors that fall out of its profile, its risks and its
-inventory, and a shortlist of quality infrastructure investment projects a development bank can
-pick up: for Penang, waste-to-energy at Pulau Burung, a raw-water transfer from the Perak, effluent
-reclamation at two treatment plants, a light rail, rooftop solar on every public building, an
-electric fleet. The lists differ by city; the way they were arrived at does not.
+Each plan closes with priority sectors drawn from its profile, risks and inventory, and a shortlist of
+infrastructure projects a development bank could take up. For Penang that includes waste-to-energy at
+Pulau Burung, a raw-water transfer from the Perak, effluent reclamation at two treatment plants, a
+light rail line, rooftop solar on public buildings and an electric fleet. The lists differ from city
+to city, while the way they were arrived at stays the same.

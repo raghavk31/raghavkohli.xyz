@@ -11,8 +11,8 @@ module.exports = {
     card: "L",
     desc: "iclei · capacities · c40",
     count: "3 plans · 3 cities",
-    question: "one method, three cities: what does a city learn when its ledger can be read beside another's?",
-    snippet: "Ahmedabad, Vadodara and Surat, all on the same instrument.",
+    question: "Understanding how cities consume resources, contribute to climate change and experience its consequences.",
+    snippet: "Ahmedabad, Vadodara and Surat, three plans on a shared method.",
     plans: ["Ahmedabad Climate Action Plan", "Vadodara Climate Action Plan", "Surat Climate Action Plan"],
   },
 };
