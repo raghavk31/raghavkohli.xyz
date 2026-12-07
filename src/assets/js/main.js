@@ -40,24 +40,6 @@
   }
   initReveal(document, null);
 
-  /* ---------- card: put the hover post-it on whichever side has room ---------- */
-  document.querySelectorAll(".card__click").forEach(function (card) {
-    card.addEventListener("mouseenter", function () {
-      var meta = card.parentNode.querySelector(":scope > .card__note");
-      if (!meta) return;
-      var r = card.getBoundingClientRect();
-      var need = 190 - 28 + 16, vw = window.innerWidth;   // note width, less the overlap, plus a margin
-      var rs = vw - r.right, ls = r.left;
-      var side = rs >= need ? "right" : (ls >= need ? "left" : (rs >= ls ? "right" : "left"));
-      meta.classList.remove("left", "right");
-      meta.classList.add(side);
-      // keep the note's foot above the frame's foot, so its overlap never reaches the strip below a
-      // short landscape card; on a short card it rides up over the top edge instead
-      var frame = card.querySelector(".card__frame");
-      if (frame && window.matchMedia("(min-width: 788px)").matches) meta.style.top = Math.max(-21, Math.min(19.25, frame.offsetHeight - meta.offsetHeight - 10.5)) + "px";
-    });
-  });
-
   /* ---------- card: rotating covers ----------
      The frame holds the thumb plus N pre-cropped alternates (.card__alt); one is "on" at a time.
      While a card is in view it steps every COVER_MS, each card offset by its position so the grid

@@ -327,7 +327,7 @@
   // the city stays out from under the words and the work: it shows in the margins and the gaps between
   // design review 2026-12-07: text blocks get a wider, fully cleared box (PAD), so no glyph comes near a line of
   // words; the diagram keeps its softer quiet zone
-  var CLEAR = [[".work__head .eyebrow, .work__name, .work__why, .work__index, .work__filterbar, .work__break, .card__frame, .card figcaption, .card__note, .index__row, .about .reveal > *, .contact__row, .contact__fine, .dock, .pin", 1], [".eco", .7]];
+  var CLEAR = [[".work__head .eyebrow, .work__name, .work__why, .work__index, .work__filterbar, .work__break, .card__frame, .card figcaption, .mnote, .index__row, .about .reveal > *, .contact__row, .contact__fine, .dock, .pin", 1], [".eco", .7]];
   var PAD = 30;
   // The soft edge is a shadow, not ctx.filter: a filter blurs a whole-canvas layer for every box (about
   // half a second a draw, seven draws a second, 2026-10-14), a rect's shadow is cheap. Each box is drawn

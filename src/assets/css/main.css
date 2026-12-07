@@ -354,23 +354,44 @@ figcaption .status{margin-left:auto;color:var(--accent);font-size:var(--fs-cap);
    One paper for every note on the site: the hover note on a card, and the notes pinned on a story's
    frames. Paper colour, ink, the --hand face, a faint adhesive band across the top, a two-layer
    shadow. --r is the note's own tilt. Light only: the site has no dark theme. */
-.postit,.card__note,.eco__callout{position:absolute;z-index:4;background:var(--note);color:var(--note-ink);
+.postit,.eco__callout{position:absolute;z-index:4;background:var(--note);color:var(--note-ink);
   font-family:var(--hand);font-weight:400;font-size:var(--fs-cap);line-height:var(--lh-cap);letter-spacing:-.01em;
   box-shadow:0 1px 1.75px var(--note-shadow),0 10.5px 21px -7px var(--note-shadow);}
-.postit.alt,.card__note.alt,.eco__callout.alt{background:var(--note-2);}
-.postit::before,.card__note::before,.eco__callout::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(250,250,248,.08);}
-.postit p,.card__note p,.eco__callout p{margin:0;position:relative;}
+.postit.alt,.eco__callout.alt{background:var(--note-2);}
+.postit::before,.eco__callout::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(250,250,248,.08);}
+.postit p,.eco__callout p{margin:0;position:relative;}
 .note__lbl{display:block;margin-top:8.75px;font-family:var(--nh);font-weight:500;font-size:var(--fs-cap);letter-spacing:.04em;
   opacity:.55;font-variant-numeric:tabular-nums;}
 
-/* the hover note: beside the card, overlapping its edge by 28px so it reads as stuck on. main.js puts
-   it on whichever side has room. It lands from a little above and a little larger, with a short
-   overshoot, and never takes the pointer, so the card underneath stays clickable. */
-.card__note{top:19.25px;width:166.25px;padding:19.25px 14px 10.5px;pointer-events:none;opacity:0;
-  transform:translateY(-10.5px) scale(1.06) rotate(var(--r,3deg));
-  transition:opacity var(--dur-fast) ease,transform var(--dur) cubic-bezier(.2,1.4,.4,1);}
-.card__note.right{left:calc(100% - 24.5px);}
-.card__note.left{right:calc(100% - 24.5px);}
+/* ---------- margin notes (design review 2026-12-07) ----------
+   His notes on a project are sidenotes: no paper, no tilt, no shadow. IBM Plex Mono at the caption size in
+   the mid-grey, a hairline on the left, the (project) label under the words. margins.js lays them in a
+   220px column on the right of the work at 1200px and up; below that they sit under the caption. */
+.notes:not(:has(.mnote)){display:none;}
+.notes{display:flex;flex-direction:column;gap:14px;margin-top:14px;}
+.mnote{position:relative;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);letter-spacing:-.01em;
+  color:var(--mute);border-left:1px solid var(--line);padding:1px 0 1px 10.5px;}
+.mnote p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.mnote__lbl{display:block;margin-top:4px;color:var(--mute);}
+.mnote img{display:block;width:100%;height:auto;margin:0 0 7px;}
+.mnote .pin__tools{position:static;display:inline-flex;gap:8px;margin-top:4px;opacity:1;font-size:var(--fs-cap);}
+.mnote .pin__tools a{color:var(--accent);opacity:1;}
+.mnote .grip{display:none;}
+.mnote textarea{width:100%;min-height:6em;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);resize:vertical;}
+.mnote .pin__bar a,.mnote .pin__pick,.mnote .pin__msg{color:var(--accent);opacity:1;}
+.margins__loose{display:none;}
+/* a pinned note in the margin: the pin's own box rules (absolute, 192px, padded paper) give way to the sidenote */
+.pin.mnote{position:relative;width:auto;padding:1px 0 1px 10.5px;transform:none;cursor:auto;}
+body:has(.pin-add) .pin.mnote:not(.is-editing){cursor:auto;}
+.mnote.is-editing{z-index:60;background:var(--paper);}
+@media(min-width:1200px){
+  .work__body{position:relative;}
+  .work__body.has-margins{padding-right:calc(220px + 35px);}
+  .work__body.has-margins .work__filterbar{margin-right:calc(-220px - 35px);}
+  .work__body.has-margins .notes{position:absolute;width:220px;margin:0;z-index:2;}
+  .work__body.has-margins .margins__loose{display:block;position:absolute;right:0;top:0;width:220px;}
+  .work__body.has-margins .margins__loose .mnote{position:absolute;left:0;width:220px;}
+}
 
 /* expanding thumbnail strip (desktop hover) */
 .card__thumbs{display:flex;gap:7px;margin-top:12.25px;overflow:hidden;max-height:0;opacity:0;
@@ -388,7 +409,6 @@ figcaption .status{margin-left:auto;color:var(--accent);font-size:var(--fs-cap);
   .card__click:hover .card__frame,.card__click:focus-within .card__frame{transform:translateY(-7px);}
   .card__click:hover .card__frame > img,.card__click:focus-within .card__frame > img{transform:scale(1.04);}
   .card__click:hover .card__overlay,.card__click:focus-within .card__overlay{opacity:1;}
-  .card:has(> .card__click:hover) > .card__note,.card:has(> .card__click:focus-visible) > .card__note{opacity:1;transform:translateY(0) scale(1) rotate(var(--r,3deg));}
   .card__click:hover .card__thumbs,.card__click:focus-within .card__thumbs{max-height:71.75px;opacity:1;}
   /* over the strip the glass lifts, so the cover the pointer picks is seen clean */
   .card__click:has(.card__thumbs:hover) .card__overlay,.card__click:has(.card__thumb:focus) .card__overlay{opacity:0;}
@@ -611,7 +631,8 @@ body.note-open{overflow:hidden;}
 /* ---------- contact ---------- */
 .contact{max-width:var(--maxw);margin:0 auto;padding:clamp(70px,11vw,131.25px) var(--gutter) clamp(78.75px,12vw,140px);}
 .contact__row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:21px;margin-top:24.5px;}
-.contact__email{line-height:1.02;letter-spacing:-0.025em;font-family:var(--serif);font-size:var(--fs-h1);font-weight:500;color:var(--ink);}
+.contact__email{line-height:1.02;letter-spacing:-0.025em;font-family:var(--serif);font-size:var(--fs-h1);font-weight:500;color:var(--ink);overflow-wrap:anywhere;}
+@media(max-width:540px){ .contact__email{font-size:var(--fs-lead);} }   /* 36px does not fit a phone: the next step down */
 .contact__links{display:flex;gap:19.25px;font-size:var(--fs-cap);}
 .contact__links a{color:var(--mute);}
 .contact__fine{margin-top:clamp(49px,8vw,78.75px);font-size:var(--fs-cap);color:var(--faint-2);letter-spacing:.02em;}
@@ -951,13 +972,6 @@ body.lb-open{overflow:hidden;}
   .work__lead{align-items:flex-start;}
   .card.w3 .card__q{font-size:var(--fs-body);}
   .card__thumbs{display:none;}
-  /* no hover on the phone: a corner of the post-it peeks over the card's top right all the time,
-     one line of it, cut off. Tapping the card opens the story as usual. */
-  .card > .card__note{
-    left:auto;right:10.5px;top:-14px !important;width:119px;   /* !important: beats the desktop top main.js may have set */max-height:36.75px;overflow:hidden;padding:11.38px 10.5px 0;
-    font-size:var(--fs-cap);opacity:1;transform:rotate(var(--r,3deg));}
-  .card__note p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .card__note .note__lbl{display:none;}
   /* on the phone the frame takes the thumb's own height and the question flows below the image
      instead of over it: the thumb goes static, the rotating alternates stay absolute inside it */
   .card__frame{aspect-ratio:auto;overflow:visible;background:none;}
@@ -1320,7 +1334,7 @@ body.lb-open{overflow:hidden;}
    (design review 2026-12-07). The canvas also clears under them (city.js CLEAR); this holds between redraws. */
 .work__lead, .about > .reveal, .contact > .reveal { position: relative; isolation: isolate; }
 .work__lead::before, .about > .reveal::before, .contact > .reveal::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
-  inset: -28px -36px; background: var(--paper) var(--wash, none) fixed;
+  inset: -28px max(-36px, calc(-1 * var(--gutter))); background: var(--paper) var(--wash, none) fixed;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent), linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent), linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
@@ -1419,7 +1433,7 @@ body.is-arranging .work__grid .card * { pointer-events: none; }
 body.is-arranging .work__grid .card .grip { pointer-events: auto; color: var(--ink); }
 body.is-arranging .work__grid .card.is-dragging { cursor: grabbing; outline-color: var(--ink); }
 body.is-arranging .work__grid .card { opacity: 1 !important; filter: none !important; }
-body.is-arranging .card__note { display: none; }
+body.is-arranging .notes { visibility: hidden; }
 
 /* the collage's own pins (pins.js): an image placed as it is, and words at his size and colour. No
    paper, no tilt; the width is set from the pin, the corner grip and the tools sit just outside it */
@@ -1476,7 +1490,7 @@ body.is-arranging .pins--back > .pin { z-index: 2 !important; outline: 1px dashe
 :root[data-theme="dark"] .pv__backdrop, :root[data-mode="random"] .pv__backdrop{background:color-mix(in srgb, var(--paper) 75%, transparent);}
 :root[data-theme="dark"] .pv__bar, :root[data-mode="random"] .pv__bar{background:color-mix(in srgb, var(--paper) 75%, transparent);}
 :root[data-theme="dark"] .lb__backdrop, :root[data-mode="random"] .lb__backdrop{background:color-mix(in srgb, var(--paper) 96%, transparent);}
-:root[data-theme="dark"] .postit::before, :root[data-theme="dark"] .card__note::before, :root[data-theme="dark"] .eco__callout::before{background:rgba(28,27,24,.06);}
+:root[data-theme="dark"] .postit::before, :root[data-theme="dark"] .eco__callout::before{background:rgba(28,27,24,.06);}
 /* the (thoughts) board's notes stay white paper in the dark, so they keep the light page's ink: the page's
    own ink turns pale here and left their titles and words white on white */
 :root[data-theme="dark"] .board .thought{--ink:#1C1B18; --ink-2:#3B3A34; --ink-soft:#57564F; --mute:#5F5E55;
@@ -1489,7 +1503,7 @@ body{transition:background-color var(--dur) ease, color var(--dur) ease;}
    Open, the hover scrim is held: everything but the set and its plans fades to the paper. Without JS
    the tray is a plain list at the foot of the grid. */
 .set__count { font-family: var(--mono); font-size: var(--fs-cap); letter-spacing: .04em; color: var(--accent); margin-left: .5em; white-space: nowrap; }
-.card--set.is-open .card__note { display: none; }
+
 .card--set.is-open .card__frame { outline: 1px solid var(--ink); outline-offset: 6px; }
 .work__grid.set-open .card:not(.card--set) { isolation: isolate; pointer-events: none; }
 .work__grid.set-open .card:not(.card--set) .card__click::after { opacity: .86; }

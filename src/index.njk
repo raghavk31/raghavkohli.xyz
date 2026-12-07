@@ -50,13 +50,13 @@ title: "Raghav Kohli · making sense of things"
     </div>
     {%- endif %}
   </a>
+  {#- his notes on this project: the card note (src/_data/notes.js) and, once pins.js has loaded, any of his
+      homepage notes whose label names it. A margin column beside the work at 1200px and up (margins.js),
+      inline under the caption below that. Never inside the link. -#}
   {%- set snip = p.data | snippetOf -%}
-  {%- if snip %}
-  <aside class="card__note right{% if p.data.snippet_alt or num % 3 == 2 %} alt{% endif %}" style="--r:{{ p.data.snippet_rot if p.data.snippet_rot is number else (3 if num % 2 else -2.5) }}deg" aria-label="note on {{ p.data.title }}">
-    <p>{{ snip }}</p>
-    <span class="note__lbl">({{ p.data.title | lower }})</span>
+  <aside class="notes" data-notes-for="{{ p.data.title | lower }}" aria-label="notes on {{ p.data.title }}">
+    {%- if snip %}<div class="mnote"><p>{{ snip }}</p><span class="mnote__lbl">({{ p.data.title | lower }})</span></div>{% endif %}
   </aside>
-  {%- endif %}
 </figure>
 {% endmacro %}
 
@@ -94,12 +94,9 @@ title: "Raghav Kohli · making sense of things"
     </figcaption>
   </a>
   {%- set snote = (title | cardNote) or s.snippet -%}
-  {%- if snote %}
-  <aside class="card__note right" style="--r:{{ 3 if num % 2 else -2.5 }}deg" aria-label="note on {{ title }}">
-    <p>{{ snote }}</p>
-    <span class="note__lbl">({{ title | lower }})</span>
+  <aside class="notes" data-notes-for="{{ title | lower }}" aria-label="notes on {{ title }}">
+    {%- if snote %}<div class="mnote"><p>{{ snote }}</p><span class="mnote__lbl">({{ title | lower }})</span></div>{% endif %}
   </aside>
-  {%- endif %}
 </figure>
 {% endmacro %}
 
@@ -151,6 +148,7 @@ title: "Raghav Kohli · making sense of things"
     </figure>
   </div>
 
+  <div class="work__body" data-margins>
   {#- The bar over the grid: what it is, and while a branch is chosen, which one, and the way back. -#}
   <div class="work__filterbar">
     <h2 class="eyebrow">(selected work)</h2>
@@ -204,6 +202,9 @@ title: "Raghav Kohli · making sense of things"
     </div>
     {%- endif %}
     {%- endfor %}{% endfor %}
+  </div>
+  {#- his homepage notes that name no project (pins.js puts them here): the margin column's gaps -#}
+  <aside class="margins__loose" data-margins-loose aria-label="notes"></aside>
   </div>
 </section>
 

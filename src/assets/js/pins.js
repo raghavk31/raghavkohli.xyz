@@ -75,9 +75,13 @@
     });
   }
   function hasSpots() { return boxes.some(function (c) { return spots[idOf(c)]; }); }
+  // FREE (design review 2026-12-07): the hand arrangement of the boxes is off. The work now keeps a margin
+  // column for his notes and a fixed order (featured, then the index), which a free arrangement would
+  // break. His saved arrangement stays in the worker; set FREE = true to bring it and its tools back.
+  var FREE = false;
   function arrange() {
     if (!grid) return;
-    var on = wide.matches && (arranging || hasSpots());
+    var on = FREE && wide.matches && (arranging || hasSpots());
     grid.classList.toggle("is-free", on);
     if (!on) { boxes.forEach(function (c) { c.style.left = c.style.top = c.style.width = c.style.zIndex = ""; }); grid.style.height = ""; return; }
     var W = grid.clientWidth, bottom = 0, loose = [];
@@ -109,7 +113,7 @@
     var end = 0; boxes.forEach(function (c) { end = Math.max(end, c.offsetTop + c.offsetHeight); });
     grid.style.height = end + 40 + "px";
   }
-  if (grid) {
+  if (grid && FREE) {
     // visitors on a wide screen: hold the grid back until the arrangement is known, so it does not jump
     var unwait = function () { grid.classList.remove("board-wait"); };
     if (wide.matches) { grid.classList.add("board-wait"); setTimeout(unwait, 1500); }
@@ -135,12 +139,40 @@
   function kindOf(p) { return p.kind || "note"; }
   function styleOf(p) { return p.style || (p.style = {}); }
   function colour(c) { return !c ? "var(--ink)" : c.charAt(0) === "#" ? c : "var(--" + c + ")"; }
+  // his notes are margin notes now (design review 2026-12-07, margins.js): a note whose label names a project,
+  // "(solar city · false alarms)", joins that project's notes; one that names none goes to the loose column,
+  // in the order he placed them down the page. Images and texts stay where he put them.
+  var margins = document.querySelector("[data-margins]"), marginsLoose = margins && margins.querySelector("[data-margins-loose]");
+  function homeFor(p) {
+    if (!margins) return null;
+    var labels = String(p.body || "").match(/\(([^()]+)\)/g) || [];
+    for (var i = labels.length - 1; i >= 0; i--) {
+      var name = labels[i].slice(1, -1).split("·")[0].trim().toLowerCase();
+      var box = margins.querySelector('.notes[data-notes-for="' + name.replace(/"/g, '\\"') + '"]');
+      if (box) return box;
+    }
+    return marginsLoose;
+  }
+  function marginNote(p) {
+    var el = document.createElement("div");
+    el.className = "pin mnote"; el.dataset.id = p.id;
+    var bodyTop = margins.getBoundingClientRect().top + scrollY;
+    el.dataset.y = Math.max(0, Math.round(p.y * S - bodyTop));
+    el.innerHTML = (p.images || []).map(function (i) { return '<img src="' + api + "/images/" + i + '" alt="" loading="lazy" />'; }).join("") +
+      (p.body ? "<p>" + esc(p.body) + "</p>" : "") + toolsFor(p);
+    el.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", function () { if (window.layoutMargins) window.layoutMargins(); }); });
+    return el;
+  }
   function render() {
     layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (el) { el.remove(); }); });
+    if (margins) margins.querySelectorAll(".pin.mnote").forEach(function (el) { el.remove(); });
     pins.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); }).forEach(function (p) {
-      (styleOf(p).back ? under : layer).appendChild(pinEl(p));
+      var home = kindOf(p) === "note" && homeFor(p);
+      if (home) home.appendChild(marginNote(p));
+      else (styleOf(p).back ? under : layer).appendChild(pinEl(p));
     });
     position();
+    if (window.layoutMargins) window.layoutMargins(0);
   }
   function pinEl(p) { var k = kindOf(p); return k === "image" ? picture(p) : k === "text" ? words(p) : note(p); }
   function toolsFor(p) {
@@ -289,7 +321,7 @@
   back.hidden = tidy.hidden = true;
   function tool(label, title) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pin-add"; b.textContent = label; b.title = title;
-    if (grid) tools.appendChild(b); return b; }
+    if (grid && FREE) tools.appendChild(b); return b; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { startAdding(null); if (draft) cancel(); } });
   document.addEventListener("click", function (e) {
     if (!adding || e.target.closest(".pin, .pin-add")) return;
@@ -411,11 +443,11 @@
     input.click();
   }
 
-  layers.forEach(function (l) { l.addEventListener("click", function (e) {
+  layers.concat(margins ? [margins] : []).forEach(function (l) { l.addEventListener("click", function (e) {
     var a = e.target.closest("[data-edit], [data-del], [data-back]"); if (!a || a.closest(".is-editing")) return;
     e.preventDefault();
     var el = a.closest(".pin"), p = byId(el.dataset.id);
-    if ("edit" in a.dataset) return (kindOf(p) === "text" ? editText : editNote)(el, p);
+    if ("edit" in a.dataset) { var ed = (kindOf(p) === "text" ? editText : editNote)(el, p); if (window.layoutMargins) window.layoutMargins(0); return ed; }
     if ("back" in a.dataset) {
       var style = Object.assign({}, styleOf(p)); if (style.back) delete style.back; else style.back = true;
       return send("PUT", "/pins/" + p.id, JSON.stringify({ style: style }), "application/json").then(function (j) { saved(p, j); }, function (err) { alert(keyErr(err)); });
