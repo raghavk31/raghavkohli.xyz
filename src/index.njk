@@ -22,33 +22,27 @@ title: "Raghav Kohli · making sense of things"
         data-topics="{{ (p.data.topics or []) | join(' ') }}" data-weight="{{ w }}"
         style="--span:{{ span }};--car:{{ car }};--cpad:{{ 31.5 if w == 1 else (26.25 if w == 2 else 19.25) }}px;--cq:{{ p.data.qsize or '21px' }};">
   {#- a page that is an app of its own (Climate Code) opens as itself, not in the overlay -#}
-  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-label="{{ p.data.title }}">
-    {#- the post-it: one or two lines of story, stuck to the card's edge on hover (main.js flips it to
-        the side with room). `snippet_rot` tilts it (default 3°), `snippet_alt` takes the second paper.
-        On the phone a corner of it peeks from the card's top right all the time. -#}
-    {%- set snip = p.data | snippetOf -%}
-    {%- if snip %}
-    <div class="card__note right{% if p.data.snippet_alt or num % 3 == 2 %} alt{% endif %}" style="--r:{{ p.data.snippet_rot if p.data.snippet_rot is number else (3 if num % 2 else -2.5) }}deg">
-      <p>{{ snip }}</p>
-      <span class="note__lbl">(click to read)</span>
-    </div>
-    {%- endif %}
+  {#- the link carries the image and the title. Its name is the title alone: everything else inside it is
+      hidden from the accessibility tree, and the inquiry is its description. The note sits after the link,
+      so clicking it does not open the project and a screen reader reads it as its own text. -#}
+  {%- set cid = "c-" + (p.url | replace("/work/", "") | replace("/", "")) -%}
+  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-describedby="{{ cid }}-q">
     <div class="card__frame">
-      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt="{{ p.data.title }}"{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
+      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt=""{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
       {#- rotating covers (scripts/prep-covers.py): pre-cropped to the frame ratio; main.js initCovers crossfades them -#}
       {% for c in p.data.covers %}<img class="card__alt{% if contain %} contain{% endif %}" src="{{ c.f }}" alt="" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" data-i="{{ loop.index }}" />{% endfor %}
-      <div class="card__fig">{{ p.data.fig }}</div>
-      <div class="card__overlay">
+      <div class="card__fig" aria-hidden="true">{{ p.data.fig }}</div>
+      <div class="card__overlay" aria-hidden="true">
         <span class="card__qlabel">(the inquiry)</span>
-        <p class="card__q">{{ p.data.question }}</p>
+        <p class="card__q" id="{{ cid }}-q">{{ p.data.question }}</p>
         <span class="card__view">(view project &rarr;)</span>
       </div>
     </div>
     <figcaption>
-      <span class="n">{{ num }}</span>
+      <span class="n" aria-hidden="true">{{ num }}</span>
       <h3 class="name">{{ p.data.title }}</h3>
-      <span class="desc">{{ p.data.desc }}</span>
-      {% if p.data.live %}<span class="status">({{ p.data.status }})</span>{% endif %}
+      <span class="desc" aria-hidden="true">{{ p.data.desc }}</span>
+      {% if p.data.live %}<span class="status" aria-hidden="true">({{ p.data.status }})</span>{% endif %}
     </figcaption>
     {%- if p.data.covers and p.data.covers.length -%}
     <div class="card__thumbs" aria-hidden="true">
@@ -56,6 +50,13 @@ title: "Raghav Kohli · making sense of things"
     </div>
     {%- endif %}
   </a>
+  {%- set snip = p.data | snippetOf -%}
+  {%- if snip %}
+  <aside class="card__note right{% if p.data.snippet_alt or num % 3 == 2 %} alt{% endif %}" style="--r:{{ p.data.snippet_rot if p.data.snippet_rot is number else (3 if num % 2 else -2.5) }}deg" aria-label="note on {{ p.data.title }}">
+    <p>{{ snip }}</p>
+    <span class="note__lbl">({{ p.data.title | lower }})</span>
+  </aside>
+  {%- endif %}
 </figure>
 {% endmacro %}
 
@@ -76,29 +77,29 @@ title: "Raghav Kohli · making sense of things"
         data-kids="{% for k in kids %}home-{{ k.url | replace('/work/', '') | replace('/', '') }}{% if not loop.last %} {% endif %}{% endfor %}"
         data-topics="{{ topics | join(' ') }}" data-weight="{{ w }}"
         style="--span:{{ span }};--car:{{ car }};--cpad:{{ 31.5 if w == 1 else (26.25 if w == 2 else 19.25) }}px;--cq:21px;">
-  <a class="card__click" href="#set-{{ s.id }}" aria-controls="set-{{ s.id }}" aria-expanded="false" aria-label="{{ title }}, {{ kids.length }} plans">
-    {%- set snote = (title | cardNote) or s.snippet -%}
-    {%- if snote %}
-    <div class="card__note right" style="--r:{{ 3 if num % 2 else -2.5 }}deg">
-      <p>{{ snote }}</p>
-      <span class="note__lbl">(click to open the set)</span>
-    </div>
-    {%- endif %}
+  <a class="card__click" href="#set-{{ s.id }}" aria-controls="set-{{ s.id }}" aria-expanded="false" aria-describedby="set-{{ s.id }}-q">
     <div class="card__frame">
-      {% for k in kids %}{% if k.data.thumb %}<img {% if not loop.first %}class="card__alt contain" data-i="{{ loop.index0 }}"{% else %}class="contain"{% endif %} src="{{ k.data.thumb }}" alt="{{ k.data.title if loop.first else '' }}" loading="lazy" />{% endif %}{% endfor %}
-      <div class="card__fig">({{ kids.length }} plans)</div>
-      <div class="card__overlay">
+      {% for k in kids %}{% if k.data.thumb %}<img {% if not loop.first %}class="card__alt contain" data-i="{{ loop.index0 }}"{% else %}class="contain"{% endif %} src="{{ k.data.thumb }}" alt="" loading="lazy" />{% endif %}{% endfor %}
+      <div class="card__fig" aria-hidden="true">({{ kids.length }} plans)</div>
+      <div class="card__overlay" aria-hidden="true">
         <span class="card__qlabel">(the inquiry)</span>
-        <p class="card__q">{{ s.question }}</p>
+        <p class="card__q" id="set-{{ s.id }}-q">{{ s.question }}</p>
         <span class="card__view" data-set-view>(open the {{ kids.length }} plans &rarr;)</span>
       </div>
     </div>
     <figcaption>
-      <span class="n">{{ num }}</span>
+      <span class="n" aria-hidden="true">{{ num }}</span>
       <h3 class="name">{{ title }}</h3>
-      <span class="desc">{{ s.desc }}{% if s.count %}<span class="set__count">({{ s.count }})</span>{% endif %}</span>
+      <span class="desc" aria-hidden="true">{{ s.desc }}{% if s.count %}<span class="set__count">({{ s.count }})</span>{% endif %}</span>
     </figcaption>
   </a>
+  {%- set snote = (title | cardNote) or s.snippet -%}
+  {%- if snote %}
+  <aside class="card__note right" style="--r:{{ 3 if num % 2 else -2.5 }}deg" aria-label="note on {{ title }}">
+    <p>{{ snote }}</p>
+    <span class="note__lbl">({{ title | lower }})</span>
+  </aside>
+  {%- endif %}
 </figure>
 {% endmacro %}
 

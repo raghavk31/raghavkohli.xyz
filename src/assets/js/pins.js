@@ -189,7 +189,11 @@
       var q = at(p), w = (p.w || DEF[kindOf(p)] || 220) * S;
       if (kindOf(p) !== "note") el.style.width = w + "px";
       el.style.left = Math.round(Math.min(Math.max(8, q.left), innerWidth - Math.min(w, innerWidth - 16) - 8)) + "px";
-      el.style.top = Math.round(q.top) + "px";
+      // nothing sits over the masthead: the name, the statement, the category counts and the diagram
+      // (design review 2026-12-07). A note placed there drops to just under the bar over the work.
+      var top = q.top, head = document.querySelector(".work__filterbar");
+      if (head && !styleOf(p).back) { var hb = head.getBoundingClientRect().bottom + scrollY + 14; if (top < hb) top = hb + (q.top % 140); }
+      el.style.top = Math.round(top) + "px";
       el.style.zIndex = styleOf(p).back ? 0 : 2 + (p.z || 0);
     }); });
   }

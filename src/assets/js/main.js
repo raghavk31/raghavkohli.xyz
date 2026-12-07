@@ -3,25 +3,47 @@
 (function () {
   "use strict";
 
-  /* ---------- reveal on scroll ---------- */
-  var reveals = document.querySelectorAll(".reveal, [data-reveal]");
-  if (reveals.length) {
-    if (!("IntersectionObserver" in window)) {
-      reveals.forEach(function (el) { el.classList.add("in"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-      reveals.forEach(function (el) { io.observe(el); });
+  /* ---------- reveal on scroll (design review 2026-12-07) ----------
+     Figures only: a plate, a gallery picture, a set piece. Text is never hidden. A figure on or above
+     the first screen is left alone, so the page is never blank; one further down waits (.rv-wait) and
+     rises in when it nears the screen. Whatever the observer misses, a check 300ms after the last
+     scroll shows anything that is on screen and still waiting. Reduced motion: nothing waits. */
+  var REVEAL = ".detail .plate, .detail .g, .detail .g-row, .detail .stats, .detail__outcome";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initReveal(root, scroller) {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var view = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    var waiting = [];
+    Array.prototype.forEach.call(root.querySelectorAll(REVEAL), function (el) {
+      if (el.closest(".story--split") || el.parentNode.closest(".rv")) return;   // the split story stages its own frames
+      if (el.getBoundingClientRect().top < view.bottom) return;
+      el.classList.add("rv", "rv-wait");
+      waiting.push(el);
+    });
+    if (!waiting.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
+    }, { root: scroller || null, rootMargin: "0px 0px 10% 0px" });
+    function show(el) { el.classList.remove("rv-wait"); io.unobserve(el); }
+    waiting.forEach(function (el) { io.observe(el); });
+    var t = null, target = scroller || window;
+    function sweep() {
+      var b = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      waiting = waiting.filter(function (el) {
+        if (!el.classList.contains("rv-wait")) return false;
+        if (el.getBoundingClientRect().top < b) { show(el); return false; }
+        return true;
+      });
     }
+    target.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(sweep, 300); }, { passive: true });
+    setTimeout(sweep, 300);
   }
+  initReveal(document, null);
 
   /* ---------- card: put the hover post-it on whichever side has room ---------- */
   document.querySelectorAll(".card__click").forEach(function (card) {
     card.addEventListener("mouseenter", function () {
-      var meta = card.querySelector(".card__note");
+      var meta = card.parentNode.querySelector(":scope > .card__note");
       if (!meta) return;
       var r = card.getBoundingClientRect();
       var need = 190 - 28 + 16, vw = window.innerWidth;   // note width, less the overlap, plus a margin
@@ -735,16 +757,8 @@
       pageBody.hidden = false;
       if (jsonBody) jsonBody.hidden = true;
       setField("name", name);
-      // reveal-on-scroll inside the panel (the panel is the scroll container, not the window)
-      var items = clone.querySelectorAll(".reveal, [data-reveal]");
-      if ("IntersectionObserver" in window) {
-        var pio = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); pio.unobserve(e.target); } });
-        }, { root: panel, rootMargin: "0px 0px -8% 0px" });
-        items.forEach(function (el) { pio.observe(el); });
-      } else {
-        items.forEach(function (el) { el.classList.add("in"); });
-      }
+      // figures below the panel's first screen rise in as it scrolls (the panel is the scroller)
+      initReveal(clone, panel);
       if (originEl) {
         var r = originEl.getBoundingClientRect();
         panel.style.setProperty("--pv-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
