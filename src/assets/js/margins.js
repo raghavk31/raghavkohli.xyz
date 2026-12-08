@@ -21,7 +21,7 @@
     var looseNotes = loose ? Array.prototype.slice.call(loose.querySelectorAll(".mnote")) : [];
     groups.concat(looseNotes).forEach(function (n) { n.style.left = n.style.top = ""; });
     body.style.minHeight = "";
-    var on = wide.matches;
+    var on = wide.matches && document.documentElement.dataset.board !== "free";   // (free): the notes are post-its
     body.classList.toggle("has-margins", on);
     if (!on) return;
 
@@ -72,6 +72,7 @@
   window.layoutMargins = soon;
   window.addEventListener("resize", function () { soon(); });
   if (wide.addEventListener) wide.addEventListener("change", function () { soon(0); });
+  document.addEventListener("boardchange", function () { soon(0); });
   // a filter lights items in place, so nothing moves under it; lay out again only if pictures change size
   Array.prototype.forEach.call(body.querySelectorAll(".card__frame img"), function (im) { if (!im.complete) im.addEventListener("load", function () { soon(); }); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { soon(0); });

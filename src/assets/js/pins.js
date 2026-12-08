@@ -75,15 +75,19 @@
     });
   }
   function hasSpots() { return boxes.some(function (c) { return spots[idOf(c)]; }); }
-  // FREE (design review 2026-12-07): the hand arrangement of the boxes is off. The work now keeps a margin
-  // column for his notes and a fixed order (featured, then the index), which a free arrangement would
-  // break. His saved arrangement stays in the worker; set FREE = true to bring it and its tools back.
-  var FREE = false;
+  // The board has two ways (the dock's (margins) and (free), <html data-board>, set in base.njk). (margins),
+  // the default since the design review (2026-12-07): the work in order, featured then the index, his notes
+  // in the margin column (margins.js). (free): his arrangement of the boxes from the worker, his notes as
+  // post-its where he pinned them, and the (arrange) tools. Only the featured cards are boxes; the index
+  // follows under the arranged ones.
+  // under 788px there is no free space: a phone always has the margins way (notes under each caption)
+  function free() { return document.documentElement.dataset.board === "free" && wide.matches; }
+  var index = grid && grid.querySelector(".index");
   function arrange() {
     if (!grid) return;
-    var on = FREE && wide.matches && (arranging || hasSpots());
+    var on = free() && wide.matches && (arranging || hasSpots());
     grid.classList.toggle("is-free", on);
-    if (!on) { boxes.forEach(function (c) { c.style.left = c.style.top = c.style.width = c.style.zIndex = ""; }); grid.style.height = ""; return; }
+    if (!on) { boxes.forEach(function (c) { c.style.left = c.style.top = c.style.width = c.style.zIndex = ""; }); grid.style.height = ""; if (index) index.style.paddingTop = ""; return; }
     var W = grid.clientWidth, bottom = 0, loose = [];
     // a box's z only orders it among the boxes (it climbs by one with every move); drawn as its rank,
     // so the stack stays under the project overlay (.pv, z-index 100) however often he rearranges
@@ -111,17 +115,25 @@
     });
     loose.forEach(function (c, i) { c.style.width = W * .3 + "px"; c.style.left = (i % 3) * W * .35 + "px"; c.style.top = bottom + 80 + Math.floor(i / 3) * W * .35 + "px"; c.style.zIndex = 1; });
     var end = 0; boxes.forEach(function (c) { end = Math.max(end, c.offsetTop + c.offsetHeight); });
-    grid.style.height = end + 40 + "px";
+    // the boxes are out of the flow: the index starts under the lowest of them
+    if (index) index.style.paddingTop = end + 80 + "px";   // padding: a margin would collapse out of the grid and carry the boxes down with it
+    else grid.style.height = end + 40 + "px";
   }
-  if (grid && FREE) {
-    // visitors on a wide screen: hold the grid back until the arrangement is known, so it does not jump
+  var asked = false;   // the arrangement is fetched the first time the board is free
+  function loadLayout() {
+    if (!grid || asked) return; asked = true;
+    // a wide screen: hold the grid back until the arrangement is known, so it does not jump
     var unwait = function () { grid.classList.remove("board-wait"); };
     if (wide.matches) { grid.classList.add("board-wait"); setTimeout(unwait, 1500); }
     fetch(api + "/layout").then(function (r) { return r.json(); }).then(function (j) {
       var L = j.layout || {}; Object.keys(L).forEach(function (k) { spots[k] = L[k]; }); adopt(); arrange(); unwait(); position();
+      if (window.layoutMargins) window.layoutMargins(0);
     }, unwait);
+  }
+  if (grid) {
+    if (free()) loadLayout();
     window.addEventListener("resize", arrange);
-    if (wide.addEventListener) wide.addEventListener("change", arrange);
+    if (wide.addEventListener) wide.addEventListener("change", function () { if (free()) loadLayout(); arrange(); render(); });
   }
 
   // ---------- where a pin sits ----------
@@ -167,7 +179,7 @@
     layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (el) { el.remove(); }); });
     if (margins) margins.querySelectorAll(".pin.mnote").forEach(function (el) { el.remove(); });
     pins.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); }).forEach(function (p) {
-      var home = kindOf(p) === "note" && homeFor(p);
+      var home = !free() && kindOf(p) === "note" && homeFor(p);
       if (home) home.appendChild(marginNote(p));
       else (styleOf(p).back ? under : layer).appendChild(pinEl(p));
     });
@@ -299,6 +311,15 @@
     if (e.key === "Escape" && open) { e.stopPropagation(); closeNote(); }
   }, true);
 
+  // the dock's (margins) / (free): the boxes go to his arrangement or back to the order, the notes to post-its
+  // or back to the margin
+  var ownerBoard = null;
+  document.addEventListener("boardchange", function () {
+    if (ownerBoard) ownerBoard();
+    if (free()) loadLayout();
+    arrange(); render();
+  });
+
   if (!owner) return;
 
   // ---------- the owner's tools ----------
@@ -321,7 +342,9 @@
   back.hidden = tidy.hidden = true;
   function tool(label, title) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pin-add"; b.textContent = label; b.title = title;
-    if (grid && FREE) tools.appendChild(b); return b; }
+    if (grid) tools.appendChild(b); return b; }
+  arr.hidden = !free();
+  ownerBoard = function () { if (!free() && arranging) arr.click(); arr.hidden = !free(); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { startAdding(null); if (draft) cancel(); } });
   document.addEventListener("click", function (e) {
     if (!adding || e.target.closest(".pin, .pin-add")) return;

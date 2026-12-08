@@ -1347,7 +1347,7 @@ body:is(:has(> .city), :has(> .pins--back)) > *:not(.city):not(.dock):not(.head)
 .dock { position: fixed; z-index: 40; bottom: 12.25px; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
   display: flex; align-items: center; gap: 19.25px; padding: 1.75px 8.75px; margin-right: -8.75px;
   background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(5.25px); -webkit-backdrop-filter: blur(5.25px); }
-.dock__tools, .dock__modes { display: flex; gap: 12.25px; }
+.dock__tools, .dock__modes, .dock__board { display: flex; gap: 12.25px; }
 .dock__tools:empty { display: none; }
 .dock button { padding: 3.5px 0; border: 0; background: none; cursor: pointer;
   font: 400 var(--fs-cap)/1.4 var(--mono); letter-spacing: .02em; color: var(--mute); transition: color var(--dur) ease; }
@@ -1467,7 +1467,7 @@ body.is-arranging .pins--back > .pin { z-index: 2 !important; outline: 1px dashe
   background: repeating-linear-gradient(90deg, var(--gl) 0 1px, transparent 1px calc(var(--cw, 0px) - 1px), var(--gl) calc(var(--cw, 0px) - 1px) var(--cw, 0px), transparent var(--cw, 0px) var(--pitch, 1px));
   background-position-x: var(--gx, 0px); }
 .snap-guides.on { opacity: 1; }
-@media (max-width:787px) { .pins, .dock .pin-add { display: none; } .dock { gap: 14px; } }
+@media (max-width:787px) { .pins, .dock .pin-add, .dock__board { display: none; } .dock { gap: 14px; } }
 
 /* ---------- colour modes (2026-10-10; base.njk, the dock): dark, and random ----------
    The paper goes to near-black and the ink to the paper's colour; the city is drawn in light ink
