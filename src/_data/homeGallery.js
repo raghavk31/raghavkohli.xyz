@@ -29,7 +29,7 @@ const items = [
   P("Living Heritage", ["living-heritage"], ["Ambli, Ahmedabad", "2019–2020", "Fieldwork"]),
   P("Koliwadas", ["koliwadas"], ["Worli, Mumbai", "2022", "Thesis"]),
   P("Rebel Bodies Rebel Cities", ["rebel-bodies"], ["Bhadra, Ahmedabad", "2018", "Studio"]),
-  P("Urban Performances", ["urban-performances"], ["Khadia, Ahmedabad", "2018", "Performance"]),
+  P("Urban Performances", ["urban-performances"], ["Walled city, Ahmedabad", "2018", "Three performances"]),
 
   { group: "(plans & policy)" },
   { kind: "set", title: "City Climate Action Plans", imgs: ["plans-ahmedabad", "plans-vadodara", "plans-surat"],
