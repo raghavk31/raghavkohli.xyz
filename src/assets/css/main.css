@@ -1348,6 +1348,7 @@ body:is(:has(> .city), :has(> .pins--back)) > *:not(.city):not(.dock):not(.head)
   display: flex; align-items: center; gap: 19.25px; padding: 1.75px 8.75px; margin-right: -8.75px;
   background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(5.25px); -webkit-backdrop-filter: blur(5.25px); }
 .dock__tools, .dock__modes, .dock__board { display: flex; gap: 12.25px; }
+.dock__board[hidden] { display: none; }   /* the switch is the owner's only */
 .dock__tools:empty { display: none; }
 .dock button { padding: 3.5px 0; border: 0; background: none; cursor: pointer;
   font: 400 var(--fs-cap)/1.4 var(--mono); letter-spacing: .02em; color: var(--mute); transition: color var(--dur) ease; }
