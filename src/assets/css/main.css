@@ -1744,3 +1744,215 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 /* the counts are buttons now (step 3): 24px tall at least, so a finger or a pointer finds each one */
 .work__count{min-height:24px;padding:3px 0;}
 .work__index{gap:2px;}
+
+/* =========================================================
+   The homepage as a composed exhibition (homepage refinement, 2026-12-08)
+   src/home.njk, three looks under review at /home/a|b|c/. Everything here is scoped to .gal-work,
+   .gal-eco and the dock's look switch, so no project page is touched.
+
+   One grid governs the page: twelve columns, 21px apart, inside the site's one page edge. Exhibits take a
+   span from homeGallery.js (--gc/--gs on a desktop, --tc/--ts on a tablet, --pc/--ps of six on a phone);
+   a drop (--dy) of 14px steps sets the asymmetry. A picture keeps its own proportions: nothing is
+   cropped. Under a fine pointer, hovering (or focusing) a picture fades it to a trace on the paper and
+   lets the title come through; on a touch screen the caption under it is always there instead.
+   ========================================================= */
+.gal-work{--u:14px;--row:63px;--sec:105px;--fade:.14;--t-w:500;--t-track:-.035em;}
+.look-a{--row:77px;--sec:119px;--fade:.12;}
+.look-b{--row:56px;--sec:91px;--fade:.18;--t-w:300;--t-track:-.025em;}
+
+/* ---- the intro: who, the question, then why ---- */
+.gal-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:21px;align-items:start;padding-top:14px;}
+/* who on the left, why on the right, beside it; then the question, and under it the work's contents */
+.gal-intro__name{grid-column:1 / span 6;grid-row:1;font-size:clamp(36px,3.6vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1;color:var(--ink);}
+.gal-intro__role{grid-column:1 / span 5;grid-row:2;margin-top:12.25px;font-size:var(--fs-sm);line-height:1.5;color:var(--ink-soft);max-width:34em;}
+.gal-intro__why{grid-column:8 / span 5;grid-row:1 / span 4;margin-top:7px;display:grid;gap:10.5px;}
+.gal-intro__why p{font-size:var(--fs-sm);line-height:1.6;color:var(--ink-soft);max-width:31em;}
+.gal-intro__q{grid-column:1 / span 6;grid-row:3;margin-top:42px;font-size:clamp(24px,2.3vw,30px);font-weight:300;line-height:1.2;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;}
+.gal-intro__index{grid-column:1 / span 5;grid-row:4;justify-self:start;justify-items:start;margin-top:28px;}
+.gal-intro__index > div{grid-template-columns:2.2em auto;}
+.gal-intro__index dt{order:2;text-align:left;}
+.gal-intro__index dd{order:1;text-align:left;color:var(--mute);}
+/* B: quieter. The name at its old size, the question at reading size, one column, the index at the right */
+.look-b .gal-intro__name{font-size:var(--fs-h1);}
+.look-b .gal-intro__q{font-size:var(--fs-lead);font-weight:400;line-height:1.35;letter-spacing:-.01em;margin-top:35px;grid-column:1 / span 6;}
+.look-b .gal-intro__why{grid-column:1 / span 6;grid-row:4;margin-top:14px;}
+.look-b .gal-intro__index{grid-column:9 / span 4;grid-row:1 / span 3;justify-self:end;justify-items:end;margin-top:4px;}
+.look-b .gal-intro__index > div{grid-template-columns:auto 2.2em;}
+.look-b .gal-intro__index dt{order:1;text-align:right;}
+.look-b .gal-intro__index dd{order:2;text-align:right;color:var(--ink);}
+/* A: the question as the page's one large statement */
+.look-a .gal-intro__q{grid-column:1 / span 7;font-size:clamp(26px,2.8vw,36px);}
+
+/* ---- the bar over the work: the resources as a quiet index ---- */
+.gal__bar{margin-top:49px;margin-bottom:28px;align-items:baseline;gap:7px 21px;}
+.look-b .gal__bar{margin-top:70px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.gal__res{display:flex;flex-wrap:wrap;gap:4px 14px;}
+.gal__rbtn{font:inherit;font-size:var(--fs-cap);letter-spacing:.02em;color:var(--mute);background:none;border:0;padding:3.5px 0;cursor:pointer;
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color var(--dur-fast) ease,text-decoration-color var(--dur-fast) ease;}
+.gal__rbtn:hover{color:var(--ink);}
+.gal__rbtn[aria-pressed="true"]{color:var(--ink);text-decoration-color:currentColor;}
+.gal__rbtn:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;}
+
+/* ---- the grid ---- */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:21px;row-gap:var(--row);align-items:start;}
+.gal__label{grid-column:1 / -1;margin-top:calc(var(--sec) - var(--row));margin-bottom:calc(21px - var(--row));}
+.gal__label:first-child{margin-top:0;}
+.look-b .gal__label{padding-top:10.5px;border-top:1px solid var(--line);}
+.look-b .gal > .gal__label:first-child{border-top:0;padding-top:0;}   /* the bar above already draws the line */
+.look-c .gal__label{display:flex;align-items:center;gap:14px;}
+.look-c .gal__label::after{content:"";height:1px;width:56px;background:var(--line);}
+
+.ex{grid-column:var(--gc) / span var(--gs);margin-top:calc(var(--dy) * var(--u));min-width:0;position:relative;}
+.ex__link{display:block;color:inherit;position:relative;}
+.ex__link:hover{color:inherit;}
+.ex__frame{position:relative;background:var(--paper);}
+.ex__frame img{width:100%;height:auto;object-fit:contain;transition:opacity .26s var(--ease-out);}
+/* on the light paper a figure's own white ground drops into the page, so a drawing is not a pale box on it */
+html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-mode:multiply;}
+.ex__frame--row{display:flex;gap:7px;align-items:flex-end;}
+.ex__pic{flex:var(--grow) 1 0;min-width:0;position:relative;display:block;}
+/* the project's other pictures (gallery.js): laid over the first, in the same box, crossfading */
+.ex__alt{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top;opacity:0;}
+.ex__frame .ex__pic[data-covers] img{transition:opacity .9s var(--ease-out);}
+.ex__alt.is-on{opacity:1;}
+.ex__pic.is-alt > img:not(.ex__alt){opacity:0;}
+/* a set: each plan is a picture and a link of its own, its city named over it */
+.ex--set .ex__pic{container-type:inline-size;}
+.ex__frame:not(.ex__frame--row),.ex--many .ex__frame{container-type:inline-size;}
+
+/* a project with no photograph yet: its question, in type, on a hairline */
+.ex__frame--type{aspect-ratio:4 / 3;border-top:1px solid var(--ink);padding-top:14px;}
+.ex__typeq{font-size:clamp(20px,8.5cqi,32px);font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;transition:opacity .26s var(--ease-out);}
+
+/* the caption: a number and the name, what it is only where it matters */
+.ex__cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin-top:10.5px;line-height:1.35;}
+.ex__n{font-size:var(--fs-cap);color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.ex__name{font-size:var(--fs-sm);font-weight:500;letter-spacing:-.005em;color:var(--ink);}
+.ex__desc{flex-basis:100%;font-size:var(--fs-cap);color:var(--mute);}
+.ex__desc{display:none;}
+.look-c .ex__desc{display:block;}
+
+/* ---- what the picture becomes under the pointer: the paper, and the project's question on it ---- */
+.ex__over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:5% 5.5% 4.5%;opacity:0;pointer-events:none;
+  background:var(--paper);transition:opacity .26s var(--ease-out);}
+.ex__oq{font-size:clamp(15px,7.4cqi,34px);font-weight:300;letter-spacing:-.02em;line-height:1.14;color:var(--ink);text-wrap:pretty;max-width:17em;}
+.ex__ov{margin-top:auto;font-size:var(--fs-cap);color:var(--ink-2);}
+.ex--set .ex__oq{font-size:clamp(14px,10cqi,22px);}
+.ex--type .ex__over{background:none;}                        /* the type tile already is its question */
+@media (hover:hover) and (pointer:fine){
+  .ex__link:hover img{opacity:0;}
+  .ex__link:hover .ex__over{opacity:1;}
+}
+/* the keyboard gets the same reveal, and a ring round the picture */
+.ex__link:focus-visible{outline:none;}
+.ex__link:focus-visible img{opacity:0;}
+.ex__link:focus-visible .ex__over{opacity:1;}
+.ex__link:focus-visible .ex__frame,.ex--set .ex__link:focus-visible{outline:1.5px solid var(--ink);outline-offset:5px;}
+@media (prefers-reduced-motion:reduce){ .ex__frame img,.ex__typeq,.ex__over{transition:none;} }
+
+/* ---- notes: his, beside or under the work they belong to ---- */
+.gal-work .mnote{font-family:var(--hand);font-size:var(--fs-cap);line-height:1.5;letter-spacing:-.01em;color:var(--ink-soft);max-width:24em;border:0;padding:0;}
+.gal-work .mnote p{white-space:pre-wrap;}
+.gal-work .mnote__lbl{display:none;}
+.gal-work .mnote img{width:100%;height:auto;margin:0 0 7px;}
+.ex__notes{margin-top:12.25px;}
+.ex__notes:not(:has(.mnote)){display:none;}
+.gal__slot .mnote + .mnote{margin-top:21px;}
+.gal__slot:not(.has-notes){visibility:hidden;}
+.look-b .ex__notes{display:none;}                         /* B: the notes wait in the notebook below */
+
+/* the notebook: the notes that name no project, in his order, as a page of short columns */
+.gal__notebook{display:block;margin-top:var(--sec);columns:4 196px;column-gap:35px;}
+.gal__notebook.is-empty{display:none;}
+.gal__notebook-h{column-span:all;display:block;margin-bottom:21px;}
+.gal__notebook .mnote{break-inside:avoid;margin-bottom:24.5px;}
+
+/* ---- filtering, in place: the matches stay, the rest recede ---- */
+.gal [data-item]{transition:opacity var(--dur) ease;}
+.gal.filtering [data-item]:not(.match){opacity:.16;}
+.gal.filtering .gal__label,.gal.filtering .gal__slot{opacity:.3;}
+.gal.peek [data-item]:not(.hint){opacity:.4;}
+.gal.filtering [data-item]:not(.match):hover{opacity:.6;}
+
+/* ---- the diagram, after the work ---- */
+.gal-eco{max-width:var(--maxw);margin:0 auto;padding:var(--sec,112px) var(--gutter) 0;}
+.gal-eco > .eyebrow{display:block;margin-bottom:14px;}
+.gal-eco .eco{margin-top:0;}
+
+/* ---- the dock's look switch (review only) ---- */
+.dock__looks{display:flex;gap:0;margin-right:9px;padding-right:12.25px;border-right:1px solid var(--line);font-size:var(--fs-cap);}
+.dock__looks a{color:var(--mute);display:inline-flex;align-items:center;min-width:24px;min-height:24px;padding:0 3px;}
+.dock__looks a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+
+/* ---- B: the quiet gallery. Captions over the pictures, every single picture in the same square box,
+   sitting on its foot, so the row reads as objects on one shelf ---- */
+.look-b .gal{align-items:start;}
+.look-b .ex__link{display:flex;flex-direction:column;}
+.look-b .ex__cap{order:-1;margin:0 0 10.5px;display:block;}
+.look-b .ex__n{display:none;}
+.look-b .ex__name{font-weight:400;}
+.look-b .ex__desc{display:block;}
+.look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type){aspect-ratio:4 / 3;}
+.look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type) .ex__pic{position:absolute;inset:0;}
+.look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type) img{width:100%;height:100%;object-position:left top;}
+.look-b .ex__frame--type{aspect-ratio:4 / 3;}
+.look-b .ex:not(.ex--set) .ex__frame--row{aspect-ratio:4 / 3;align-items:flex-start;}   /* one box size for every single exhibit */
+.look-b .ex__typeq{font-size:clamp(17.5px,7cqi,22px);font-weight:400;}
+.look-b .ex--set .ex__cap{order:-1;}
+.look-b .ex--set{display:flex;flex-direction:column;}
+
+/* ---- A: the editorial grid. Name only under a picture; the rest comes with the pointer ---- */
+.look-a .ex__cap{gap:2px 7px;}
+.look-a .ex__name{font-weight:400;}
+
+/* ---- side notes, on a desktop: the exhibit takes the note's columns too, on the same grid (subgrid) ---- */
+@media(min-width:1180px){
+  .ex.n-r,.ex.n-l{display:grid;grid-template-columns:subgrid;column-gap:inherit;align-items:end;}
+  .ex.n-r > :not(.ex__notes),.ex.n-l > :not(.ex__notes){grid-column:var(--ic) / span var(--is);}
+  .ex.n-r > .ex__notes,.ex.n-l > .ex__notes{grid-column:var(--nc) / span var(--ns);grid-row:1 / span 2;align-self:end;margin:0 0 3.5px;}
+  .ex.n-l > .ex__notes .mnote{margin-left:auto;text-align:right;}
+  .gal__slot{grid-column:var(--gc) / span var(--gs);margin-top:calc(var(--dy) * var(--u));}
+}
+/* tablet: twelve columns, fewer sizes, the drops halved, every note under its picture */
+@media(max-width:1179px){
+  .ex{grid-column:var(--tc) / span var(--ts);margin-top:calc(var(--dy) * var(--u) * .5);}
+  .gal__slot{display:none;}
+  .gal-intro__q,.look-a .gal-intro__q{grid-column:1 / span 8;}
+  .gal-intro__why,.look-b .gal-intro__why{grid-column:1 / span 8;grid-row:4;margin-top:21px;}
+  .gal-intro__index,.look-b .gal-intro__index{grid-column:9 / span 4;grid-row:3 / span 2;justify-self:end;justify-items:end;margin-top:49px;}
+}
+/* phone: six columns; big and middle pictures full width, small ones two-thirds, to alternate sides */
+@media(max-width:717px){
+  .gal-work{--row:49px;--sec:77px;}
+  .look-a,.look-b{--row:49px;--sec:77px;}
+  .gal-intro{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:14px;}
+  .gal-intro__name,.gal-intro__role,.gal-intro__q,.gal-intro__why,.look-a .gal-intro__q,.look-a .gal-intro__why,.look-b .gal-intro__q,.look-b .gal-intro__why{grid-column:1 / -1;}
+  .gal-intro__index,.look-b .gal-intro__index{grid-column:1 / -1;grid-row:5;justify-self:start;justify-items:start;margin-top:28px;}
+  /* the five groups as one wrapped line, so the work starts sooner */
+  .gal-intro__index{display:flex;flex-wrap:wrap;gap:0 16px;}
+  .gal-intro__index > div,.look-b .gal-intro__index > div{display:inline-flex;gap:5px;align-items:baseline;}
+  .gal-intro__index dd{order:2;color:var(--mute);}
+  .gal-intro__index dt{order:1;}
+  .gal-intro__q{margin-top:35px;}
+  .gal{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:14px;}
+  .ex{grid-column:var(--pc) / span var(--ps);margin-top:0;}
+  .gal__bar{margin-top:56px;margin-bottom:21px;}
+  .gal__notebook{columns:2 140px;column-gap:21px;}
+  .ex__cap{margin-top:8.75px;}
+}
+
+
+/* his notes in the gallery's white space (gallery.js, 2026-12-08): each in the cells at the end of the group it
+   speaks to, or a strip under the group's work on smaller screens. Sticky notes of the paper's own colour a
+   shade deeper, so they sit in the page rather than on it; every other one a little across its cell. */
+.gal__slot .mnote,.gal__strip .mnote{position:relative;width:min(100%,203px);max-width:none;padding:12.25px 14px 14px;
+  background:var(--paper-2);color:var(--ink-2);box-shadow:0 1px 2px rgba(28,27,24,.05);transform:rotate(-.5deg);}
+.gal__slot .mnote:nth-child(even),.gal__strip .mnote:nth-child(even){margin-left:auto;transform:rotate(.6deg);
+  background:color-mix(in srgb, var(--paper-2), var(--ink) 3%);}
+.gal__strip .mnote:nth-child(even){margin-left:0;}
+.gal__slot .mnote + .mnote{margin-top:14px;}
+.gal__strip{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 21px;margin:-7px 0 14px;}
+.gal.filtering .gal__strip{opacity:.3;}
+:root[data-theme="dark"] .gal__slot .mnote,:root[data-theme="dark"] .gal__strip .mnote{box-shadow:none;}
+@media (max-width:717px){ .gal__strip .mnote{width:calc(50% - 10.5px);} }
+@media (prefers-reduced-motion:reduce){ .gal__slot .mnote,.gal__strip .mnote{transform:none;} }

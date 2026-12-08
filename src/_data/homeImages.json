@@ -1,0 +1,316 @@
+{
+ "feedback-city": {
+  "w": 1200,
+  "h": 800,
+  "src": "feedback-city/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "Bar chart: the worst peak of a simulated summer month, as a share of the society's contract demand, under four ways of running it"
+ },
+ "solar-city-1": {
+  "w": 400,
+  "h": 400,
+  "src": "solar-city/detect-1.jpg",
+  "widths": [
+   640
+  ],
+  "real": [
+   400
+  ],
+  "alt": "An aerial view of a roof in Singh Nagar, Vijayawada, with a detection circled: it was a panel"
+ },
+ "solar-city-2": {
+  "w": 400,
+  "h": 400,
+  "src": "solar-city/detect-2.jpg",
+  "widths": [
+   640
+  ],
+  "real": [
+   400
+  ],
+  "alt": "Another roof from above, a detection circled: a panel"
+ },
+ "solar-city-3": {
+  "w": 400,
+  "h": 400,
+  "src": "solar-city/detect-3.jpg",
+  "widths": [
+   640
+  ],
+  "real": [
+   400
+  ],
+  "alt": "A third roof from above, a detection circled: a panel"
+ },
+ "permutation-city": {
+  "w": 840,
+  "h": 810,
+  "src": "permutation-city/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   840
+  ],
+  "alt": "One generated plan for the Bengaluru site: blocks, open ground and water"
+ },
+ "climate-code": {
+  "w": 1970,
+  "h": 1694,
+  "src": "climate-code/01.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1280
+  ],
+  "alt": "A city drawn as a 150 m grid, each cell shaded blue by its value"
+ },
+ "plans-ahmedabad": {
+  "w": 900,
+  "h": 1158,
+  "src": "ahmedabad-crcap/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   900
+  ],
+  "alt": "Ahmedabad: feel-like temperature by ward, May 2021"
+ },
+ "plans-vadodara": {
+  "w": 900,
+  "h": 1272,
+  "src": "vadodara-crcap/15.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   900
+  ],
+  "alt": "Vadodara: flood-prone areas mapped ward by ward"
+ },
+ "plans-surat": {
+  "w": 849,
+  "h": 1200,
+  "src": "surat-crcap/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   849
+  ],
+  "alt": "Surat: every hazard against every fragile system, by zone"
+ },
+ "gcap": {
+  "w": 855,
+  "h": 1200,
+  "src": "gcap/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   855
+  ],
+  "alt": "Langkawi, Malaysia: land use, 2022"
+ },
+ "state-of-cities": {
+  "w": 1200,
+  "h": 633,
+  "src": "state-of-cities/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "Cities at crossroads: a strip of drawn city scenes from the State of Cities report"
+ },
+ "urban-greening": {
+  "w": 1800,
+  "h": 1273,
+  "src": "urban-greening/24.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1280
+  ],
+  "alt": "The Ahmedabad riverfront promenade and its terraced garden, from above"
+ },
+ "koliwadas": {
+  "w": 848,
+  "h": 1200,
+  "src": "koliwadas/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   848
+  ],
+  "alt": "Worli Koliwada drawn as a commons, the fishing village at the tip of the peninsula"
+ },
+ "living-heritage": {
+  "w": 867,
+  "h": 640,
+  "src": "living-heritage/04.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   867
+  ],
+  "alt": "Children of Ambli sitting in a circle at a workshop"
+ },
+ "rebel-bodies": {
+  "w": 1800,
+  "h": 1350,
+  "src": "rebel-bodies/06.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1280
+  ],
+  "alt": "Bhadra plaza as a fairground: the market crowd seen from above"
+ },
+ "urban-performances": {
+  "w": 774,
+  "h": 774,
+  "src": "urban-performances/00.jpg",
+  "widths": [
+   640
+  ],
+  "real": [
+   640
+  ],
+  "alt": "The screen: a face projected large on a cloth hung between old walls, in black and white"
+ },
+ "generative-techniques": {
+  "w": 1200,
+  "h": 848,
+  "src": "generative-techniques/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "Density as a rule: attractor points and their circles of influence over the site in north Ahmedabad"
+ },
+ "water-urbanism": {
+  "w": 1200,
+  "h": 814,
+  "src": "water-urbanism/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "Rajgir across the centuries: the plan drawn over the aahar-pyne water system"
+ },
+ "one-is-to-one": {
+  "w": 1499,
+  "h": 1602,
+  "src": "one-is-to-one/14.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1280
+  ],
+  "alt": "The small brick tower, finished, with its tile roof, on the CEPT campus"
+ },
+ "eco-machine": {
+  "w": 1200,
+  "h": 675,
+  "src": "eco-machine/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "An illustrated view of the eco-machine along Mumbai's eastern waterfront"
+ },
+ "utopias": {
+  "w": 1200,
+  "h": 800,
+  "src": "utopias/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "A model of the housing clusters for Maan Darwaza, Surat"
+ },
+ "majuli": {
+  "w": 1200,
+  "h": 881,
+  "src": "majuli/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "A Majuli homestead, drawn in axonometric"
+ },
+ "pune-metro": {
+  "w": 1200,
+  "h": 656,
+  "src": "pune-metro/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "A section through a Pune Metro station"
+ }
+}

@@ -9,6 +9,7 @@
   "use strict";
   var body = document.querySelector("[data-margins]");
   if (!body) return;
+  if (body.querySelector("[data-gallery]")) return;   // the gallery places its notes itself (gallery.js)
   var loose = body.querySelector("[data-margins-loose]");
   var wide = window.matchMedia("(min-width: 1200px)");
   var GAP = 21, COL = 220;

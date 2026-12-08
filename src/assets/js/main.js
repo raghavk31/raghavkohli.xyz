@@ -118,6 +118,8 @@
     var callouts = Array.prototype.slice.call(eco.querySelectorAll("[data-for]"));
     var bar = document.querySelector(".work__filterbar");
     var groupBtns = Array.prototype.slice.call(document.querySelectorAll("[data-group-filter]"));
+    // the resources as words over the gallery (/home/<look>/): the same filter as the diagram's nodes
+    var topicBtns = Array.prototype.slice.call(document.querySelectorAll("[data-topic-filter]"));
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // a node's callout box: stuck onto the node in whichever drawing is showing. A resource's sits
@@ -164,6 +166,7 @@
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      topicBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-topic-filter") === active ? "true" : "false"); });
       if (resetBtn) resetBtn.hidden = !active;
       if (showing) { showing.hidden = !active; showing.textContent = active ? "· " + active : ""; }
       peek(null);
@@ -172,10 +175,16 @@
       applyFilter(active);
       document.dispatchEvent(new Event("ecotopic"));
       // the grid starts below the diagram: bring it up so the change is seen
-      if (active && bar && bar.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      if (active && bar && offView(bar)) {
         bar.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }
     }
+
+    // the bar over the work is below the fold (the diagram above it) or above the screen (the diagram under the gallery)
+    function offView(el) { var t = el.getBoundingClientRect().top; return t > window.innerHeight * 0.6 || t < 0; }
+    topicBtns.forEach(function (b) {
+      b.addEventListener("click", function () { var t = b.getAttribute("data-topic-filter"); setActive(active === t ? null : t); });
+    });
 
     // hover / focus a node: a light preview of which cards it holds, without repacking
     var hot = null;   // the node under the pointer / focus: its dots run faster
@@ -211,7 +220,7 @@
         svg.querySelectorAll(".eco__node").forEach(function (n) { n.classList.toggle("lit", !!p && ts.indexOf(n.getAttribute("data-topic")) !== -1); });
       });
     }
-    function cardFor(w) { var h = w.getAttribute("href"); return grid.querySelector('a.card__click[href="' + h + '"], a.index__link[href="' + h + '"], .index__plans a[href="' + h + '"]'); }
+    function cardFor(w) { var h = w.getAttribute("href"); return grid.querySelector('a.card__click[href="' + h + '"], a.index__link[href="' + h + '"], .index__plans a[href="' + h + '"], a.ex__link[href="' + h + '"]'); }
     words.forEach(function (w) {
       function over() {
         light(null, w);
@@ -241,7 +250,7 @@
       if (resetBtn) resetBtn.hidden = !activeGroup;
       if (showing) { showing.hidden = !activeGroup; showing.textContent = activeGroup ? "· " + activeGroup : ""; }
       applyFilter(null, activeGroup);
-      if (activeGroup && bar && bar.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      if (activeGroup && bar && offView(bar)) {
         bar.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }
     }
@@ -372,7 +381,7 @@
       if (!c) return;
       e.stopPropagation();   // not the node's click: that would unchoose the topic
       tip.classList.remove("on");
-      var card = document.querySelector('a.card__click[href="' + c.dataset.url + '"]');
+      var card = document.querySelector('a.card__click[href="' + c.dataset.url + '"], a.ex__link[href="' + c.dataset.url + '"]');
       if (card) card.click(); else location.href = c.dataset.url;
     }, true);
     document.addEventListener("ecotopic", function () { if (reduce) flows.forEach(function (f) { place(f, false, 1); }); });
@@ -572,7 +581,7 @@
     function go(url, originEl, push) {
       var d = DATA[url] || {}, my = ++want;
       if (push && history.state && history.state.pv === url) push = false;   // a second click on the same card
-      var card = originEl || document.querySelector('.card__click[data-project="' + url + '"]');
+      var card = originEl || document.querySelector('.card__click[data-project="' + url + '"], .ex__link[data-project="' + url + '"]');
       if (!pv.classList.contains("open")) lastFocus = card || document.activeElement;
       if (push) {
         var depth = history.state && history.state.pv ? history.state.d : 0;
@@ -711,7 +720,7 @@
       }); });
     }
 
-    document.querySelectorAll(".card__click[data-project], .index__link[data-project], .index__plans a[data-project]").forEach(function (card) {
+    document.querySelectorAll(".card__click[data-project], .index__link[data-project], .index__plans a[data-project], .ex__link[data-project]").forEach(function (card) {
       var url = card.getAttribute("data-project");
       // warm the cache on intent so the open feels instant
       card.addEventListener("mouseenter", function () { fetchPage(url).catch(function () {}); }, { passive: true });
