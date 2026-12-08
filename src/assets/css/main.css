@@ -94,12 +94,12 @@ img{display:block;width:100%;height:100%;object-fit:cover;}
 
 /* ---------- work section ---------- */
 .work{padding:clamp(31.5px,5vw,63px) var(--gutter) 0;max-width:var(--maxw);margin:0 auto;}
-.work__head{display:block;}   /* eyebrow, then the masthead row beneath it */
+   /* eyebrow, then the masthead row beneath it */
 
 /* keyword filter chips */
 /* the lead row: the tagline (the argument, once) with the topic chips to its right, smaller
    (plan 2026-09-19, D3 + D5). Chips wrap under the tagline below 1200px. */
-.work__lead{display:flex;justify-content:space-between;align-items:flex-start;gap:24.5px 42px;flex-wrap:wrap;margin-top:21px;}
+
 /* the contents, as a ledger: what is below, and how much of it. Gives the masthead a right-hand
    weight so the corner is composed rather than left over. */
 .work__index{display:grid;gap:4.38px;margin:0;justify-items:end;}
@@ -123,10 +123,6 @@ img{display:block;width:100%;height:100%;object-fit:cover;}
 .work__showing[hidden]{display:none;}
 
 /* the name, then his statement: who, then why */
-.work__name{font-size:var(--fs-h1);font-weight:500;letter-spacing:-0.025em;line-height:1;color:var(--ink);}
-.work__why{max-width:34em;display:grid;gap:12.25px;}
-.work__why p{font-size:var(--fs-body);font-weight:400;line-height:1.45;color:var(--ink-soft);letter-spacing:-0.005em;}
-.work__why p:first-child{color:var(--ink);}
 
 /* ---------- the ecology diagram (src/_data/ecologyViz.js) ----------
    One loop: ecology a word in a ring, the resources on wires into it, a wire down through education
@@ -248,8 +244,7 @@ img{display:block;width:100%;height:100%;object-fit:cover;}
 @media(prefers-reduced-motion:reduce){ .eco__callout{transition:opacity var(--dur-fast) ease;} }
 @media(max-width:630px){ .eco__callout{width:157.5px;padding:14px 10.5px 8.75px;font-size:var(--fs-cap);} }
 /* hover preview on the grid: the cards a node holds stay, the rest step back a little */
-.work__grid.peek .card:not(.hint){isolation:isolate;}
-.work__grid.peek .card:not(.hint) .card__click::after{opacity:.5;transition:opacity var(--dur) ease;}
+
 /* reset control — shown by main.js only while a filter is active */
 .work__reset{font-weight:500;font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:.04em;color:var(--accent);
   background:none;border:1px solid var(--line);padding:4.38px 9.62px;border-radius:874.12px;cursor:pointer;line-height:1;
@@ -261,88 +256,44 @@ img{display:block;width:100%;height:100%;object-fit:cover;}
    (L = 6, M = 4, S = 3); inside a row each card grows in proportion to its units, so every row
    fills the width and a size is read against its neighbours. main.js repacks the same way while
    a chip filter is active. (plan 2026-09-19, D16/D17) */
-.work__grid{display:flex;flex-direction:column;row-gap:clamp(49px,7vw,84px);}
-.work__row{display:flex;align-items:flex-start;gap:35px;}
-.work__row > .card{flex:var(--span,4) 1 0;min-width:0;}
+
 /* Smaller cards (2026-10-05): a card no longer stretches to fill its row. Each has a cap by size
    (94px a column-unit: L 564, M 376, S 282, read from --span so the filter's re-weighting still
    resizes; a portrait frame narrower again, so it is not taller than its row), the row packs them
    from the left at one gap, and the rest of the row is white space. Straight, still: he tried
    tilted, drifting cards and did not like them. */
-.work__row > .card{flex:0 1 calc(var(--span,4) * 82.25px * min(1, var(--car,1.33)));}
-.work__rest{display:flex;flex-direction:column;row-gap:clamp(49px,7vw,84px);margin-top:7px;}
+
 /* group break: a hairline across the grid with the (label) under it (D10) */
-.work__break{border-top:1px solid var(--line);padding-top:10.5px;margin-top:clamp(35px,5vw,56px);margin-bottom:-10.5px;
-  transition:opacity var(--dur-slow) ease;}
-.work__break:first-child{margin-top:7px;}
-.work__grid.filtering .work__break{display:none;}
 
 /* filtered state: main.js re-weights every card by its relevance to the chip (data-topics order)
    and swaps the span inline; matches float first via order, the rest recede. FLIP transforms
    (set inline by main.js) animate the reflow. */
-.work__grid.filtering .card:not(.match){isolation:isolate;}
-.work__grid.filtering .card:not(.match) .card__click::after{opacity:.62;}
-.work__grid.filtering .card:not(.match):hover .card__click::after{opacity:.15;}
-.card.flip{transition:transform var(--dur-slow) cubic-bezier(.16,1,.3,1),opacity var(--dur-slow) ease;will-change:transform;}
 
 /* hover scrim: while one card is hovered or holds focus, every other card fades to the paper and
    the breaks recede, so the post-it lands on nothing that matters (D16). Pointer-only;
    touch never gets a stuck scrim. The fade is a veil of paper over the card, not the card's own
    opacity: a see-through card let the city's glyphs through, so it seemed to sink under the map
    (2026-10-22). Each faded card is its own stack, so its veil never covers the hovered card's post-it. */
-.card__click::after{content:"";position:absolute;inset:0;z-index:6;background:var(--paper);opacity:0;pointer-events:none;transition:opacity var(--dur-slow) ease;}
-@media (hover:hover){
-  .work__grid:has(.card__click:hover, .card__click:focus-within) .card:not(:has(.card__click:hover, .card__click:focus-within)){isolation:isolate;}
-  .work__grid:has(.card__click:hover, .card__click:focus-within) .card:not(:has(.card__click:hover, .card__click:focus-within)) .card__click::after{opacity:.86;}
-  .work__grid:has(.card__click:hover, .card__click:focus-within) .card:not(:has(.card__click:hover, .card__click:focus-within)) .card__frame{filter:saturate(.4);}
-  .work__grid:has(.card__click:hover, .card__click:focus-within) .work__break{opacity:.25;}
-  .card:has(.card__click:hover, .card__click:focus-within){position:relative;z-index:5;}
-}
 
 /* --cmt offset, --car aspect, --cpad overlay padding, --cq question size are
    per-card inline custom props; grid-column is inline too. min-width:0 keeps
    grid items from overflowing their track. */
-figure.card{position:relative;max-width:100%;min-width:0;transition:opacity var(--dur-slow) ease,filter var(--dur-slow) ease;}
-.card__click{cursor:pointer;position:relative;display:block;color:inherit;}
+
 /* container-type lets the question below size to the card's own width */
-.card__frame{position:relative;aspect-ratio:var(--car);overflow:hidden;background:var(--paper);
-  container-type:inline-size;transition:transform var(--dur-slow) cubic-bezier(.16,1,.3,1);}
-.card__frame > img{position:absolute;inset:0;transition:transform var(--dur-slow) cubic-bezier(.16,1,.3,1);}
+
 /* rotating covers: the alternates sit over the thumb, hidden, and fade in one at a time (main.js
    initCovers). Every alternate is pre-cropped to the frame ratio, so object-fit never matters. */
-.card__frame > img.card__alt{width:100%;height:100%;object-fit:cover;opacity:0;
-  transition:opacity var(--dur-slow) cubic-bezier(.4,0,.2,1), transform var(--dur-slow) cubic-bezier(.16,1,.3,1);}
-.card__frame > img.card__alt.on{opacity:1;}
+
 /* thumbfit: contain — show the whole drawing on the page's own paper instead of cover-cropping */
-.card__frame > img.contain{object-fit:contain;}
+
 /* the label sits on the image, and the images are dense maps — it needs its own ground */
-.card__fig{font-weight:500;position:absolute;left:10.5px;bottom:8.75px;max-width:calc(100% - 21px);padding:3.5px 7px;
-  background:rgba(250,250,248,.88);backdrop-filter:blur(2.62px);-webkit-backdrop-filter:blur(2.62px);
-  font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:.04em;line-height:1.3;color:var(--faint-2);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:opacity var(--dur-slow) ease;font-variant-numeric:tabular-nums;}
-.card__frame.is-alt .card__fig{opacity:0;}
+
 /* frosted-glass + halftone screen over the image, question text on top */
-.card__overlay{position:absolute;inset:0;background:rgba(250,250,248,.5);
-  backdrop-filter:blur(7.88px) saturate(1.15);-webkit-backdrop-filter:blur(7.88px) saturate(1.15);
-  display:flex;flex-direction:column;justify-content:flex-end;padding:var(--cpad,26.25px);
-  opacity:0;transition:opacity var(--dur-slow) cubic-bezier(.16,1,.3,1);pointer-events:none;overflow:hidden;}
-.card__overlay::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle at center,rgba(28,27,24,.2) 1px,transparent 1.31px);
-  background-size:5.25px 5.25px;mix-blend-mode:multiply;opacity:.7;}
-.card__overlay > *{position:relative;z-index:1;}
+
 /* if the browser can't frost the glass, fall back to a near-opaque tint so text stays legible */
-@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  .card__overlay{background:rgba(250,250,248,.92);}
-}
-.card__qlabel{font-weight:500;font-family:var(--mono);font-size:var(--fs-cap);letter-spacing:.04em;color:var(--faint-2);margin-bottom:12.25px;font-variant-numeric:tabular-nums;}
+
 /* scale to the card width (cqi), capped at the designed --cq, floored at 14px,
    so a long question in a narrow card shrinks instead of clipping */
-.card__q{letter-spacing:-0.01em;font-family:var(--serif);font-weight:300;font-size:var(--fs-body);
-  line-height:1.32;color:#23221E;margin:0;}
-.card__view{margin-top:17.5px;font-size:var(--fs-cap);color:var(--accent);}
-.card.w3 .card__q{font-size:var(--fs-sm);}
-.card.w3 .card__view{margin-top:10.5px;font-size:var(--fs-cap);}
-.card.w3 figcaption{font-size:var(--fs-cap);}
 
 figcaption{display:flex;align-items:baseline;gap:10.5px;margin-top:15.75px;font-size:var(--fs-cap);flex-wrap:wrap;}
 figcaption .n{color:var(--faint-2);font-variant-numeric:tabular-nums;}
@@ -394,26 +345,19 @@ body:has(.pin-add) .pin.mnote:not(.is-editing){cursor:auto;}
 }
 
 /* expanding thumbnail strip (desktop hover) */
-.card__thumbs{display:flex;gap:7px;margin-top:12.25px;overflow:hidden;max-height:0;opacity:0;
-  transition:max-height var(--dur-slow) cubic-bezier(.16,1,.3,1), opacity var(--dur) ease;}
+
 /* squares shrink to share the card's width (five fit a three-column card), never exceeding 78px */
-.card__thumb{flex:1 1 0;min-width:0;max-width:68.25px;aspect-ratio:1;background:var(--stripe);position:relative;}
-.card__thumb span{letter-spacing:.04em;font-weight:500;position:absolute;left:5.25px;bottom:4.38px;font-family:var(--mono);font-size:var(--fs-cap);color:var(--faint-2);font-variant-numeric:tabular-nums;}
-.card__thumb img{display:block;width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity var(--dur) ease;}
-.card__thumb.on img,.card__thumb:hover img{opacity:1;}
-.card__thumb.on::after{content:"";position:absolute;left:0;right:0;bottom:-3.5px;height:1.31px;background:var(--accent);}
 
 /* hover-only interactions — gated so touch devices never get stuck states */
 @media (hover:hover){
   /* the reveal fires on hover and on keyboard focus alike (D12) */
-  .card__click:hover .card__frame,.card__click:focus-within .card__frame{transform:translateY(-7px);}
-  .card__click:hover .card__frame > img,.card__click:focus-within .card__frame > img{transform:scale(1.04);}
-  .card__click:hover .card__overlay,.card__click:focus-within .card__overlay{opacity:1;}
-  .card__click:hover .card__thumbs,.card__click:focus-within .card__thumbs{max-height:71.75px;opacity:1;}
+  
+  
+  
+  
   /* over the strip the glass lifts, so the cover the pointer picks is seen clean */
-  .card__click:has(.card__thumbs:hover) .card__overlay,.card__click:has(.card__thumb:focus) .card__overlay{opacity:0;}
+  
 }
-.card__thumb:focus-visible{outline:1px solid var(--accent);outline-offset:1.75px;}
 
 /* ---------- about ---------- */
 .about{max-width:var(--maxw);margin:0 auto;padding:clamp(70px,12vw,148.75px) var(--gutter) 0;}
@@ -860,7 +804,6 @@ html{scrollbar-gutter:stable;}
 .story__outcome .val{font-size:var(--fs-cap);line-height:1.55;color:var(--ink-2);margin-top:3.5px;}
 .pv:has(.story--split) .pv__bar{padding-inline:clamp(17.5px,3vw,42px) 17.5px;}
 
-
 /* post-its pinned on a frame: authored at x/y percent and tilt r, dragged by --dx/--dy (story.js) */
 .postit{--nw:150.5px;width:var(--nw);padding:19.25px 12.25px 9.62px;font-size:var(--fs-cap);z-index:2;
   left:clamp(-26.25px, calc(var(--x) * 1%), calc(100% - var(--nw) + 26.25px));top:calc(var(--y) * 1%);
@@ -964,25 +907,24 @@ body.lb-open{overflow:hidden;}
 @media(max-width:787px){
   /* one column on the phone; frames keep the same rule as desktop (D11): landscape native,
      portrait 4:5 contained — nothing is cropped */
-  .work__grid,.work__rest{row-gap:clamp(42px,10vw,70px);}
-  .work__row{flex-direction:column;gap:clamp(42px,10vw,70px);}
-  .work__row > .card{flex:none;width:100%;}
-  .work__grid.filtering .card.match,.work__grid.filtering .card:not(.match){opacity:1;}
-  .work__break{margin-top:21px;margin-bottom:-7px;}
-  .work__lead{align-items:flex-start;}
-  .card.w3 .card__q{font-size:var(--fs-body);}
-  .card__thumbs{display:none;}
+  
+  
+  
+  
+  
+  
+  
+  
   /* on the phone the frame takes the thumb's own height and the question flows below the image
      instead of over it: the thumb goes static, the rotating alternates stay absolute inside it */
-  .card__frame{aspect-ratio:auto;overflow:visible;background:none;}
-  .card__frame > img:first-child{position:static;height:auto;width:100%;background:var(--paper);}
-  .card__frame > img.card__alt{position:absolute;inset:0;height:100%;}
-  .card__fig{display:none;}
-  .card__overlay{opacity:1;position:static;background:none;padding:14px 0 0;pointer-events:auto;
-    backdrop-filter:none;-webkit-backdrop-filter:none;}
-  .card__overlay::before{display:none;}
-  .card__q{font-size:var(--fs-body);}
-  .card__qlabel{color:var(--faint);}
+  
+  
+  
+  
+  
+  
+  
+  
   .cv-line{grid-template-columns:1fr;gap:3.5px;}
   /* larger touch targets on mobile (>=~44px hit area) */
   .head{padding-block:7px;}
@@ -1332,37 +1274,24 @@ body.lb-open{overflow:hidden;}
 /* ── the city behind the homepage (city.js) ── */
 /* text blocks sit on their own paper, feathered at the edges, so the city never runs behind a line of words
    (design review 2026-12-07). The canvas also clears under them (city.js CLEAR); this holds between redraws. */
-.work__lead, .about > .reveal, .contact > .reveal { position: relative; isolation: isolate; }
-.work__lead::before, .about > .reveal::before, .contact > .reveal::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+.about > .reveal, .contact > .reveal { position: relative; isolation: isolate; }
+.about > .reveal::before, .contact > .reveal::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
   inset: -28px max(-36px, calc(-1 * var(--gutter))); background: var(--paper) var(--wash, none) fixed;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent), linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent), linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
   mask-composite: intersect; }
-.city { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .43; transition: opacity var(--dur) ease; }
-.city.is-out { opacity: 0; }
-body:is(:has(> .city), :has(> .pins--back)) > *:not(.city):not(.dock):not(.head):not(.pv):not(.lb):not(.pins):not(.pin-zoom):not(.board__scrim):not(script) { position: relative; z-index: 1; }
+body:has(> .pins--back) > *:not(.dock):not(.head):not(.pv):not(.lb):not(.pins):not(.pin-zoom):not(.board__scrim):not(script) { position: relative; z-index: 1; }
 /* the dock: the homepage's controls in one line at the foot of the screen, on the page's right edge:
-   the city's name (a click moves to the next city), the owner's tools, the colour modes */
+   the owner's tools, the colour modes */
 .dock { position: fixed; z-index: 40; bottom: 12.25px; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
   display: flex; align-items: center; gap: 19.25px; padding: 1.75px 8.75px; margin-right: -8.75px;
   background: color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter: blur(5.25px); -webkit-backdrop-filter: blur(5.25px); }
-.dock__tools, .dock__modes, .dock__board { display: flex; gap: 12.25px; }
-.dock__board[hidden] { display: none; }   /* the switch is the owner's only */
+.dock__tools, .dock__modes { display: flex; gap: 12.25px; }
 .dock__tools:empty { display: none; }
 .dock button { padding: 3.5px 0; border: 0; background: none; cursor: pointer;
   font: 400 var(--fs-cap)/1.4 var(--mono); letter-spacing: .02em; color: var(--mute); transition: color var(--dur) ease; }
 .dock button:hover, .dock button:focus-visible, .dock button[aria-pressed="true"] { color: var(--ink); }
-.city-pick__r { display: inline-block; transition: transform var(--dur-slow) ease; }
-.city-pick:hover .city-pick__r { transform: rotate(180deg); }
-.city.is-off { opacity: 0 !important; }   /* over the dark and (random) opacities */
-/* the dot before the city's name: filled while the city shows, a ring when it is off */
-.dock .city-dot { width: 13px; height: 13px; margin-right: -12.25px; display: inline-grid; place-items: center; }
-.city-dot::before { content: ""; width: 5.25px; height: 5.25px; border-radius: 50%; box-sizing: border-box;
-  border: 1px solid currentColor; background: currentColor; transition: background-color var(--dur) ease; }
-.city-dot[aria-pressed="false"]::before { background: transparent; }
-.dock .city-pick.is-off { color: var(--faint); }
-@media (prefers-reduced-motion: reduce) { .city, .city-pick__r { transition: none; } }
 
 /* ── notes pinned on the homepage's empty spaces (pins.js): the site's black post-it, placed by hand ── */
 .pins { position: absolute; left: 0; top: 0; width: 0; height: 0; }
@@ -1402,7 +1331,7 @@ body.is-pinning, body.is-pinning * { cursor: crosshair !important; }
 .grip { position: absolute; right: -5.25px; bottom: -5.25px; width: 12.25px; height: 12.25px; cursor: nwse-resize; z-index: 3; touch-action: none;
   border-right: 1.31px solid currentColor; border-bottom: 1.31px solid currentColor; opacity: 0; transition: opacity var(--dur-fast) ease; }
 .pin .grip { color: var(--note-ink); right: 3.5px; bottom: 3.5px; }
-.pin:hover .grip, body.is-arranging .card .grip { opacity: .7; }
+.pin:hover .grip { opacity: .7; }
 .pin.is-editing .grip { display: none; }
 /* a note opened (pins.js zoom): a big square of the same paper over the thoughts board's scrim, grown from where
    the note sits, the way a note opens on /thoughts/. The note stays on the board, hidden, until it shrinks back. */
@@ -1421,19 +1350,7 @@ body.is-pinning, body.is-pinning * { cursor: crosshair !important; }
 
 /* the project boxes placed by hand (pins.js): no rows, no breaks; each box sits at its own spot and
    width, inline. Visitors see the same arrangement; under 900px the boxes stack as before. */
-.work__grid.is-free { display: block; position: relative; }
-.work__grid.is-free .work__row, .work__grid.is-free .work__rest { display: contents; }
-.work__grid.is-free .work__break { display: none; }
-.work__grid.is-free .card { position: absolute; margin: 0; max-width: none; }
-.work__grid.is-free .card:has(.card__click:hover, .card__click:focus-within) { z-index: 9999 !important; }
-.work__grid.is-free .card.flip { transition: opacity var(--dur-slow) ease, filter var(--dur-slow) ease; }
-.work__grid.board-wait { opacity: 0; }
-.work__grid { transition: opacity var(--dur) ease; }
-body.is-arranging .work__grid .card { cursor: grab; outline: 1px dashed var(--line); outline-offset: 5.25px; touch-action: none; user-select: none; -webkit-user-select: none; }
-body.is-arranging .work__grid .card * { pointer-events: none; }
-body.is-arranging .work__grid .card .grip { pointer-events: auto; color: var(--ink); }
-body.is-arranging .work__grid .card.is-dragging { cursor: grabbing; outline-color: var(--ink); }
-body.is-arranging .work__grid .card { opacity: 1 !important; filter: none !important; }
+
 body.is-arranging .notes { visibility: hidden; }
 
 /* the collage's own pins (pins.js): an image placed as it is, and words at his size and colour. No
@@ -1468,7 +1385,7 @@ body.is-arranging .pins--back > .pin { z-index: 2 !important; outline: 1px dashe
   background: repeating-linear-gradient(90deg, var(--gl) 0 1px, transparent 1px calc(var(--cw, 0px) - 1px), var(--gl) calc(var(--cw, 0px) - 1px) var(--cw, 0px), transparent var(--cw, 0px) var(--pitch, 1px));
   background-position-x: var(--gx, 0px); }
 .snap-guides.on { opacity: 1; }
-@media (max-width:787px) { .pins, .dock .pin-add, .dock__board { display: none; } .dock { gap: 14px; } }
+@media (max-width:787px) { .pins, .dock .pin-add { display: none; } .dock { gap: 14px; } }
 
 /* ---------- colour modes (2026-10-10; base.njk, the dock): dark, and random ----------
    The paper goes to near-black and the ink to the paper's colour; the city is drawn in light ink
@@ -1480,14 +1397,9 @@ body.is-arranging .pins--back > .pin { z-index: 2 !important; outline: 1px dashe
   --stripe:repeating-linear-gradient(135deg,#1D1D1A 0px,#1D1D1A 1px,#141412 1px,#141412 9.62px);
   color-scheme:dark;}
 :root[data-theme="dark"] .eco{--ed:#2A2640; --ed-ink:#A99FE6; --ec:#1B2C23; --ec-ink:#7CC79C; --wire:rgba(236,234,227,.34);}
-:root[data-theme="dark"] .city{opacity:.34;}   /* design review 2026-12-07: was .62, light glyphs on black read far louder than dark on paper */
 :root[data-theme="dark"] .head, :root[data-mode="random"] .head{background:color-mix(in srgb, var(--paper) 72%, transparent);}
-:root[data-theme="dark"] .card__overlay, :root[data-mode="random"] .card__overlay{background:color-mix(in srgb, var(--paper) 55%, transparent);}
-:root[data-theme="dark"] .card__q{color:var(--ink);}
-:root[data-theme="dark"] .card__fig, :root[data-mode="random"] .card__fig,
-:root[data-theme="dark"] .frame__fig, :root[data-mode="random"] .frame__fig,
-:root[data-theme="dark"] .kmap__tag, :root[data-mode="random"] .kmap__tag,
-:root[data-theme="dark"] .kmap__out, :root[data-mode="random"] .kmap__out{background:color-mix(in srgb, var(--paper) 85%, transparent);}
+
+:root[data-theme="dark"] .frame__fig, :root[data-mode="random"] .frame__fig, :root[data-theme="dark"] .kmap__tag, :root[data-mode="random"] .kmap__tag, :root[data-theme="dark"] .kmap__out, :root[data-mode="random"] .kmap__out {background:color-mix(in srgb, var(--paper) 85%, transparent);}
 :root[data-theme="dark"] .pv__backdrop, :root[data-mode="random"] .pv__backdrop{background:color-mix(in srgb, var(--paper) 75%, transparent);}
 :root[data-theme="dark"] .pv__bar, :root[data-mode="random"] .pv__bar{background:color-mix(in srgb, var(--paper) 75%, transparent);}
 :root[data-theme="dark"] .lb__backdrop, :root[data-mode="random"] .lb__backdrop{background:color-mix(in srgb, var(--paper) 96%, transparent);}
@@ -1497,47 +1409,13 @@ body.is-arranging .pins--back > .pin { z-index: 2 !important; outline: 1px dashe
 :root[data-theme="dark"] .board .thought{--ink:#1C1B18; --ink-2:#3B3A34; --ink-soft:#57564F; --mute:#5F5E55;
   --faint:#5F5E55; --faint-2:#5F5E55; --line:#C2C0B7; --accent:#2E3A57;}
 :root[data-theme="dark"] .cv-item, :root[data-theme="dark"] .pv__method .m{border-top-color:rgba(236,234,227,.1);}
-:root[data-mode="random"]:not([data-theme="dark"]) .city{opacity:.5;}
 body{transition:background-color var(--dur) ease, color var(--dur) ease;}
 
 /* sets (src/_data/sets.js, sets.js): one card for several projects, and the tray of them it opens.
    Open, the hover scrim is held: everything but the set and its plans fades to the paper. Without JS
    the tray is a plain list at the foot of the grid. */
-.set__count { font-family: var(--mono); font-size: var(--fs-cap); letter-spacing: .04em; color: var(--accent); margin-left: .5em; white-space: nowrap; }
 
-.card--set.is-open .card__frame { outline: 1px solid var(--ink); outline-offset: 6px; }
-.work__grid.set-open .card:not(.card--set) { isolation: isolate; pointer-events: none; }
-.work__grid.set-open .card:not(.card--set) .card__click::after { opacity: .86; }
-.work__grid.set-open .card:not(.card--set) .card__frame { filter: saturate(.4); }
-.work__grid.set-open .work__break { opacity: .25; }
-.work__grid.set-open .card--set.is-open, .work__grid.set-open .set__tray.on .card { opacity: 1 !important; filter: none !important; pointer-events: auto; }
-.work__grid.set-open .set__tray.on .card .card__click::after { opacity: 0 !important; }
-.work__grid.set-open .set__tray.on .card .card__frame { filter: none; }
 body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(--dur-slow) ease; }
-.set__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; font-family: var(--mono); font-size: var(--fs-cap); letter-spacing: .04em; color: var(--mute); }
-.set__close { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; }
-.set__close:hover { color: var(--ink); }
-.set__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 35px 28px; align-items: start; }
-.set__tray .card__thumbs { display: none; }
-.set__tray .card .desc { font-size: var(--fs-sm); }
-.set__close { display: none; }
-.js .set__close { display: inline; }
-.js .set__tray { position: absolute; z-index: 10000; width: 500px; visibility: hidden; pointer-events: none; }
-.js .set__tray.on { visibility: visible; pointer-events: auto; }
-.js .set__head { opacity: 0; transition: opacity var(--dur) ease; }
-.js .set__tray.on .set__head { opacity: 1; }
-.js .set__grid { grid-template-columns: 1fr 1fr; }
-.work__grid .set__tray .card { position: relative; left: auto; top: auto; width: auto; max-width: none; margin: 0; z-index: auto; }
-.js .work__grid .set__tray .card { opacity: 0 !important; transform: translateX(var(--from, -24px)) scale(.96);
-  transition: opacity var(--dur) ease, transform var(--dur-slow) cubic-bezier(.16,1,.3,1) !important; transition-delay: calc(var(--i) * 55ms) !important; }
-.js .work__grid .set__tray.on .card { opacity: 1 !important; transform: none; }
-@media (max-width: 787px) {
-  .js .set__tray { position: static; width: auto !important; display: none; margin: 28px 0 0; }
-  .js .set__tray.on { display: block; }
-  .js .set__grid { grid-template-columns: 1fr; }
-  .js .work__grid .set__tray .card { transform: translateY(-12px); }
-}
-@media (prefers-reduced-motion: reduce) { .js .work__grid .set__tray .card { transition: opacity var(--dur-fast) ease !important; transform: none; } }
 
 /* ---------- (thoughts): the graph view (graph.js, docs/plans/2026-10-21-thoughts-graph.md) ----------
    The board's other face: the ideas that run through the notes, set as words; the notes as ink dots,
@@ -1624,54 +1502,19 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(-
 :root[data-theme="dark"] .graph__dot--seed{fill:var(--paper);}
 @media (prefers-reduced-motion:reduce){ .graph, .graph__edge, .graph__dot, .graph__word{transition:none;} .graph.is-drawn .graph__edge{animation:none;} }
 
-
 /* ---------- featured work and the index (design review step 3, 2026-12-07) ----------
    The four projects of (code & systems) two to a row at full width, each with its figure, title (20px),
    subtitle, status and its inquiry as the caption. The other sixteen are an index under them: a row
    each (number, title, descriptor, a 64px thumbnail), by group, two columns on a wide screen. */
-.work__row--feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 35px;align-items:start;}
-.work__row--feature > .card{flex:none;width:auto;}
-.card--feature figcaption{column-gap:10.5px;row-gap:4px;}
-.card--feature figcaption .name{font-size:var(--fs-lead);line-height:1.3;font-weight:500;}
-.card--feature figcaption .desc{font-size:var(--fs-sm);}
-.card--feature .card__inq{flex-basis:100%;margin:6px 0 0;font-family:var(--serif);font-weight:300;font-size:var(--fs-body);
-  line-height:var(--lh-body);color:var(--ink);max-width:36em;}
-.card--feature .card__overlay{justify-content:flex-end;}
 
 .index{margin-top:clamp(49px,7vw,84px);}
-.index__group{border-top:1px solid var(--line);padding-top:10.5px;margin-top:35px;}
-.index__group:first-child{margin-top:0;}
-.index__head{margin:0 0 7px;}
-.index__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px;}
-.index__row{position:relative;min-width:0;}
-.index__link{display:grid;grid-template-columns:2.4em minmax(0,1fr) 64px;gap:14px;align-items:center;padding:10.5px 0;
-  border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:64px;}
-.index__n{font-family:var(--hand);font-size:var(--fs-cap);color:var(--faint-2);font-variant-numeric:tabular-nums;align-self:start;padding-top:3px;}
-.index__text{display:flex;flex-direction:column;gap:3px;min-width:0;}
-.index__title{font-size:var(--fs-body);font-weight:500;color:var(--ink);line-height:1.3;}
-.index__desc{font-size:var(--fs-sm);color:var(--mute);line-height:1.4;}
-.index__plans{display:flex;flex-wrap:wrap;gap:4px 12px;font-family:var(--hand);font-size:var(--fs-cap);}
-.index__plans a{color:var(--accent);text-decoration:none;padding:4px 0;}
-.index__plans a:hover,.index__plans a:focus-visible{text-decoration:underline;}
-.index__thumb{width:64px;height:64px;object-fit:cover;display:block;background:var(--paper);}
-a.index__link:hover .index__title,a.index__link:focus-visible .index__title{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
-a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-.index__row .notes{margin:7px 0 7px calc(2.4em + 14px);}
-.work__body.has-margins .index__row .notes{margin:0;}
 
 /* a filter (a count at the top, or a node of the diagram) lights the matches; the rest recede in place */
-.work__grid.filtering .index__row:not(.match){opacity:.3;}
-.work__grid.filtering .index__group:not(:has(.match)) .index__head{opacity:.3;}
-.work__grid.filtering .index__row,.work__grid.filtering .index__head{transition:opacity var(--dur) var(--ease-out);}
+
 .work__count{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;
   text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
 .work__count:hover,.work__count[aria-pressed="true"]{color:var(--ink);text-decoration-color:currentColor;}
 .work__count:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-
-@media(max-width:900px){
-  .work__row--feature{grid-template-columns:minmax(0,1fr);}
-  .index__list{grid-template-columns:minmax(0,1fr);}
-}
 
 /* ---------- one project page (design review step 4, 2026-12-07) ----------
    A single column of reading: the text at about 65 characters (36em), each chapter's figures under its
@@ -1709,7 +1552,7 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .plate__svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 
 /* ---------- hero line and contact (design review step 5, 2026-12-07) ---------- */
-.work__role{margin:10.5px 0 0;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--ink);max-width:40em;}
+
 .contact__main{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 21px;min-width:0;}
 .contact__email{text-decoration:none;}
 .contact__email:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;}
@@ -1739,16 +1582,15 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .head nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;}
   .head__in{padding-top:3.5px;padding-bottom:3.5px;}
   .dock{position:static;justify-content:flex-end;flex-wrap:wrap;padding:0 var(--gutter) 28px;margin:0;}
-  .dock button,.dock .city-pick{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;}
+  .dock button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;}
 }
 /* the counts are buttons now (step 3): 24px tall at least, so a finger or a pointer finds each one */
 .work__count{min-height:24px;padding:3px 0;}
 .work__index{gap:2px;}
 
 /* =========================================================
-   The homepage as a composed exhibition (homepage refinement, 2026-12-08)
-   src/home.njk, three looks under review at /home/a|b|c/. Everything here is scoped to .gal-work,
-   .gal-eco and the dock's look switch, so no project page is touched.
+   The homepage as a gallery (homepage refinement, 2026-12-08: look B, "the quiet gallery", his choice of
+   three). src/index.njk. Everything here is scoped to .gal-work and .gal-eco, so no project page is touched.
 
    One grid governs the page: twelve columns, 21px apart, inside the site's one page edge. Exhibits take a
    span from homeGallery.js (--gc/--gs on a desktop, --tc/--ts on a tablet, --pc/--ps of six on a phone);
@@ -1757,7 +1599,6 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
    lets the title come through; on a touch screen the caption under it is always there instead.
    ========================================================= */
 .gal-work{--u:14px;--row:63px;--sec:105px;--fade:.14;--t-w:500;--t-track:-.035em;}
-.look-a{--row:77px;--sec:119px;--fade:.12;}
 .look-b{--row:56px;--sec:91px;--fade:.18;--t-w:300;--t-track:-.025em;}
 
 /* ---- the intro: who, the question, then why ---- */
@@ -1781,7 +1622,6 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .look-b .gal-intro__index dt{order:1;text-align:right;}
 .look-b .gal-intro__index dd{order:2;text-align:right;color:var(--ink);}
 /* A: the question as the page's one large statement */
-.look-a .gal-intro__q{grid-column:1 / span 7;font-size:clamp(26px,2.8vw,36px);}
 
 /* ---- the bar over the work: the resources as a quiet index ---- */
 .gal__bar{margin-top:49px;margin-bottom:28px;align-items:baseline;gap:7px 21px;}
@@ -1799,8 +1639,6 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .gal__label:first-child{margin-top:0;}
 .look-b .gal__label{padding-top:10.5px;border-top:1px solid var(--line);}
 .look-b .gal > .gal__label:first-child{border-top:0;padding-top:0;}   /* the bar above already draws the line */
-.look-c .gal__label{display:flex;align-items:center;gap:14px;}
-.look-c .gal__label::after{content:"";height:1px;width:56px;background:var(--line);}
 
 .ex{grid-column:var(--gc) / span var(--gs);margin-top:calc(var(--dy) * var(--u));min-width:0;position:relative;}
 .ex__link{display:block;color:inherit;position:relative;}
@@ -1830,7 +1668,6 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 .ex__name{font-size:var(--fs-sm);font-weight:500;letter-spacing:-.005em;color:var(--ink);}
 .ex__desc{flex-basis:100%;font-size:var(--fs-cap);color:var(--mute);}
 .ex__desc{display:none;}
-.look-c .ex__desc{display:block;}
 
 /* ---- what the picture becomes under the pointer: the paper, and the project's question on it ---- */
 .ex__over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:5% 5.5% 4.5%;opacity:0;pointer-events:none;
@@ -1880,9 +1717,6 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 .gal-eco .eco{margin-top:0;}
 
 /* ---- the dock's look switch (review only) ---- */
-.dock__looks{display:flex;gap:0;margin-right:9px;padding-right:12.25px;border-right:1px solid var(--line);font-size:var(--fs-cap);}
-.dock__looks a{color:var(--mute);display:inline-flex;align-items:center;min-width:24px;min-height:24px;padding:0 3px;}
-.dock__looks a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 
 /* ---- B: the quiet gallery. Captions over the pictures, every single picture in the same square box,
    sitting on its foot, so the row reads as objects on one shelf ---- */
@@ -1901,32 +1735,24 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 .look-b .ex--set .ex__cap{order:-1;}
 .look-b .ex--set{display:flex;flex-direction:column;}
 
-/* ---- A: the editorial grid. Name only under a picture; the rest comes with the pointer ---- */
-.look-a .ex__cap{gap:2px 7px;}
-.look-a .ex__name{font-weight:400;}
-
-/* ---- side notes, on a desktop: the exhibit takes the note's columns too, on the same grid (subgrid) ---- */
+/* the note cells at the end of each group take their place on the desktop grid */
 @media(min-width:1180px){
-  .ex.n-r,.ex.n-l{display:grid;grid-template-columns:subgrid;column-gap:inherit;align-items:end;}
-  .ex.n-r > :not(.ex__notes),.ex.n-l > :not(.ex__notes){grid-column:var(--ic) / span var(--is);}
-  .ex.n-r > .ex__notes,.ex.n-l > .ex__notes{grid-column:var(--nc) / span var(--ns);grid-row:1 / span 2;align-self:end;margin:0 0 3.5px;}
-  .ex.n-l > .ex__notes .mnote{margin-left:auto;text-align:right;}
   .gal__slot{grid-column:var(--gc) / span var(--gs);margin-top:calc(var(--dy) * var(--u));}
 }
 /* tablet: twelve columns, fewer sizes, the drops halved, every note under its picture */
 @media(max-width:1179px){
   .ex{grid-column:var(--tc) / span var(--ts);margin-top:calc(var(--dy) * var(--u) * .5);}
   .gal__slot{display:none;}
-  .gal-intro__q,.look-a .gal-intro__q{grid-column:1 / span 8;}
+  .gal-intro__q{grid-column:1 / span 8;}
   .gal-intro__why,.look-b .gal-intro__why{grid-column:1 / span 8;grid-row:4;margin-top:21px;}
   .gal-intro__index,.look-b .gal-intro__index{grid-column:9 / span 4;grid-row:3 / span 2;justify-self:end;justify-items:end;margin-top:49px;}
 }
 /* phone: six columns; big and middle pictures full width, small ones two-thirds, to alternate sides */
 @media(max-width:717px){
   .gal-work{--row:49px;--sec:77px;}
-  .look-a,.look-b{--row:49px;--sec:77px;}
+  .look-b{--row:49px;--sec:77px;}
   .gal-intro{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:14px;}
-  .gal-intro__name,.gal-intro__role,.gal-intro__q,.gal-intro__why,.look-a .gal-intro__q,.look-a .gal-intro__why,.look-b .gal-intro__q,.look-b .gal-intro__why{grid-column:1 / -1;}
+  .gal-intro__name,.gal-intro__role,.gal-intro__q,.gal-intro__why,.look-b .gal-intro__q,.look-b .gal-intro__why{grid-column:1 / -1;}
   .gal-intro__index,.look-b .gal-intro__index{grid-column:1 / -1;grid-row:5;justify-self:start;justify-items:start;margin-top:28px;}
   /* the five groups as one wrapped line, so the work starts sooner */
   .gal-intro__index{display:flex;flex-wrap:wrap;gap:0 16px;}
@@ -1940,7 +1766,6 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
   .gal__notebook{columns:2 140px;column-gap:21px;}
   .ex__cap{margin-top:8.75px;}
 }
-
 
 /* his notes in the gallery's white space (gallery.js, 2026-12-08): each in the cells at the end of the group it
    speaks to, or a strip under the group's work on smaller screens. Sticky notes of the paper's own colour a
