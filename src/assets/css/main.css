@@ -1724,7 +1724,7 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 .look-b .ex__link{display:flex;flex-direction:column;}
 .look-b .ex__cap{order:-1;margin:0 0 10.5px;display:block;}
 .look-b .ex__n{display:none;}
-.look-b .ex__name{font-weight:500;}
+.look-b .ex__name{font-weight:600;letter-spacing:-.005em;}
 .look-b .ex__desc{display:block;}
 .look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type){aspect-ratio:4 / 3;}
 .look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type) .ex__pic{position:absolute;inset:0;}
