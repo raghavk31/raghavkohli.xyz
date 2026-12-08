@@ -1785,7 +1785,7 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
    can be picked up */
 .gal > .mnote.is-placed{position:absolute;z-index:3;width:203px;margin:0;}
 @media (min-width:1180px){
-  .gal .mnote:has(.pin__tools){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
+  .gal .mnote:has(.pin__tools),.gal__notebook .mnote:has(.pin__tools){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
   .gal .mnote.is-dragging{cursor:grabbing;z-index:5;transform:none;box-shadow:0 7px 21px -7px rgba(28,27,24,.18);}
 }
 .gal .mnote [data-unplace]{white-space:nowrap;}

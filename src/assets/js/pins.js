@@ -373,6 +373,8 @@
     if (k === "image") return pickImages(spot);
     draft = Object.assign({ id: "draft", kind: k, body: "", images: [], style: k === "text" ? { size: 48, color: "ink" } : {}, w: DEF[k], z: maxZ() + 1 }, spot);
     // on the gallery a new note is drawn as the notes already there (paper sticky, not the black post-it)
+    // and is kept where he clicked on the gallery (gallery.js), so once saved it stays a sticky there
+    if (gallery && k === "note" && window.gallerySpot) draft.gal = window.gallerySpot(e.pageX, e.pageY);
     var el = gallery && k === "note" ? draftNote() : pinEl(draft); layer.appendChild(el); position();
     (k === "text" ? editText : editNote)(el, draft);
   }, true);
@@ -413,6 +415,7 @@
         Promise.all(picks.map(function (b) { return send("POST", "/images", b.blob, b.blob.type).then(function (j) { return j.id; }); }))
           .then(function (ids) {
             var body = { body: ta.value, images: imgs.concat(ids), anchor: p.anchor, x: p.x, y: p.y, w: p.w, z: p.z };
+            if (p === draft && p.gal) Object.assign(body, p.gal);
             return p === draft ? send("POST", "/pins", JSON.stringify(body), "application/json") : send("PUT", "/pins/" + p.id, JSON.stringify(body), "application/json");
           })
           .then(function (j) { saved(p, j); }, function (err) { msg.textContent = keyErr(err); });
