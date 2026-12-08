@@ -5,7 +5,7 @@ layout: base.njk
     mono fig label + caption BELOW the image (never overlaid). -#}
 {% macro plate(p, eager) %}
 <figure class="plate{% if p.wide %} plate--wide{% endif %}{% if p.blend %} plate--blend{% endif %}">
-  <div class="plate__img"><img src="{{ p.src }}" alt="{{ p.alt or p.cap }}"{% if p.w and p.h %} width="{{ p.w }}" height="{{ p.h }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %} /></div>
+  {%- if p.inline %}<div class="plate__img plate__svg" tabindex="0" role="group" aria-label="{{ p.fig or 'figure' }}">{{ p.inline | inlineSvg | safe }}</div><span class="plate__hint" aria-hidden="true">(scroll sideways)</span>{% else %}<div class="plate__img"><img src="{{ p.src }}" alt="{{ p.alt or (p.cap | brief(140)) }}"{% if p.w and p.h %} width="{{ p.w }}" height="{{ p.h }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy"{% endif %} /></div>{% endif %}
   {% if p.fig or p.cap %}<figcaption class="plate__cap">{% if p.fig %}<span class="n">{{ p.fig }}</span>{% endif %}{% if p.cap %}<span>{{ p.cap }}</span>{% endif %}</figcaption>{% endif %}
 </figure>
 {% endmacro %}
@@ -14,7 +14,7 @@ layout: base.njk
     becomes data-cap, the caption the lightbox shows for that photo (main.js captionFor). -#}
 {% macro strip(s) %}
 <figure class="plate{% if s.col %} strip--col{% endif %}">
-  <div class="strip">{% for it in s.items %}<div style="--ar:{{ (it.ar or (it.w / it.h)) | round(3) }}"{% if it.cap %} data-cap="{{ it.cap }}"{% endif %}><img src="{{ it.src }}" alt="{{ it.alt or it.cap or '' }}"{% if it.w and it.h %} width="{{ it.w }}" height="{{ it.h }}"{% endif %} loading="lazy" /></div>{% endfor %}</div>
+  <div class="strip">{% for it in s.items %}<div style="--ar:{{ (it.ar or (it.w / it.h)) | round(3) }}"{% if it.cap %} data-cap="{{ it.cap }}"{% endif %}><img src="{{ it.src }}" alt="{{ it.alt or (it.cap | brief(140)) or (((s.cap | brief(110)) + ' (image ' + loop.index + ' of ' + loop.length + ')') if s.cap else '') }}"{% if it.w and it.h %} width="{{ it.w }}" height="{{ it.h }}"{% endif %} loading="lazy" /></div>{% endfor %}</div>
   {% if s.fig or s.cap %}<figcaption class="plate__cap">{% if s.fig %}<span class="n">{{ s.fig }}</span>{% endif %}{% if s.cap %}<span>{{ s.cap }}</span>{% endif %}</figcaption>{% endif %}
 </figure>
 {% endmacro %}
@@ -24,7 +24,7 @@ layout: base.njk
 {% macro tiles(t) %}
 <figure class="plate">
   {%- set f = t.items[0] -%}
-  <div class="tiles{% if t.fit == 'contain' %} tiles--contain{% endif %}" style="--tar:{{ (t.ar or ((f.tw or f.w) / (f.th or f.h))) | round(3) }}{% if t.min %};--tmin:{{ t.min * 0.875 }}px{% endif %}">{% for it in t.items %}<div{% if it.cap %} data-cap="{{ it.cap }}"{% endif %}><img src="{{ it.tile or it.src }}" data-full="{{ it.src }}" data-w="{{ it.w }}" data-h="{{ it.h }}" alt="{{ it.alt or it.cap or '' }}"{% if it.tw and it.th %} width="{{ it.tw }}" height="{{ it.th }}"{% elif it.w and it.h %} width="{{ it.w }}" height="{{ it.h }}"{% endif %} loading="lazy" /></div>{% endfor %}</div>
+  <div class="tiles{% if t.fit == 'contain' %} tiles--contain{% endif %}" style="--tar:{{ (t.ar or ((f.tw or f.w) / (f.th or f.h))) | round(3) }}{% if t.min %};--tmin:{{ t.min * 0.875 }}px{% endif %}">{% for it in t.items %}<div{% if it.cap %} data-cap="{{ it.cap }}"{% endif %}><img src="{{ it.tile or it.src }}" data-full="{{ it.src }}" data-w="{{ it.w }}" data-h="{{ it.h }}" alt="{{ it.alt or (it.cap | brief(140)) or (((t.cap | brief(110)) + ' (image ' + loop.index + ' of ' + loop.length + ')') if t.cap else '') }}"{% if it.tw and it.th %} width="{{ it.tw }}" height="{{ it.th }}"{% elif it.w and it.h %} width="{{ it.w }}" height="{{ it.h }}"{% endif %} loading="lazy" /></div>{% endfor %}</div>
   {% if t.fig or t.cap %}<figcaption class="plate__cap">{% if t.fig %}<span class="n">{{ t.fig }}</span>{% endif %}{% if t.cap %}<span>{{ t.cap }}</span>{% endif %}</figcaption>{% endif %}
 </figure>
 {% endmacro %}
@@ -39,7 +39,7 @@ layout: base.njk
 {%- set l = s.items[s.items.length - 1] -%}
 <div class="chap__full stack" data-stack data-fig="{{ s.fig }}">
   <figure class="plate">
-    <div class="plate__img stack__stage" style="aspect-ratio:{{ f.w }} / {{ f.h }}">{% for it in s.items %}<img src="{{ it.src }}" alt="{{ it.alt or it.cap }}" width="{{ it.w }}" height="{{ it.h }}" loading="lazy" decoding="async" data-name="{{ it.name }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
+    <div class="plate__img stack__stage" style="aspect-ratio:{{ f.w }} / {{ f.h }}">{% for it in s.items %}<img src="{{ it.src }}" alt="{{ it.alt or (it.cap | brief(140)) }}" width="{{ it.w }}" height="{{ it.h }}" loading="lazy" decoding="async" data-name="{{ it.name }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
     <figcaption class="plate__cap" aria-live="polite"><span class="n">{{ s.fig }}</span><span class="t">{{ l.cap }}</span></figcaption>
   </figure>
   <ol class="stack__key">{% for it in s.items %}<li><a href="{{ it.src }}" data-i="{{ loop.index0 }}"><span class="k">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ it.name }}</a></li>{% endfor %}</ol>
@@ -58,7 +58,7 @@ layout: base.njk
 {%- set l = s.items[s.items.length - 1] -%}
 <div class="chap__full swap" data-swap>
   <figure class="plate swap__fig">
-    <div class="plate__img swap__stage" style="aspect-ratio:{{ f.sw }} / {{ f.sh }}">{% for it in s.items %}<img src="{{ it.src }}" alt="{{ it.alt or it.cap }}" width="{{ it.sw }}" height="{{ it.sh }}" loading="lazy" decoding="async" data-full="{{ it.full }}" data-w="{{ it.w }}" data-h="{{ it.h }}" data-fig="{{ it.fig }}" data-name="{{ it.name }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
+    <div class="plate__img swap__stage" style="aspect-ratio:{{ f.sw }} / {{ f.sh }}">{% for it in s.items %}<img src="{{ it.src }}" alt="{{ it.alt or (it.cap | brief(140)) }}" width="{{ it.sw }}" height="{{ it.sh }}" loading="lazy" decoding="async" data-full="{{ it.full }}" data-w="{{ it.w }}" data-h="{{ it.h }}" data-fig="{{ it.fig }}" data-name="{{ it.name }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
     <figcaption class="plate__cap" aria-live="polite"><span class="n">{{ l.fig }}</span><span class="t">{{ l.cap }}</span></figcaption>
   </figure>
   <div class="swap__index">
@@ -90,7 +90,7 @@ layout: base.njk
     {%- for city in c.cities %}
     <figure class="compare__city">
       <figcaption class="compare__name">{{ city.name }}</figcaption>
-      <div class="plate__img compare__stage" style="aspect-ratio:{{ c.ar }}">{% for it in city.items %}<img src="{{ it.src }}" alt="{{ it.alt or it.cap }}" width="{{ it.tw }}" height="{{ it.th }}" loading="lazy" decoding="async" data-full="{{ it.full }}" data-w="{{ it.w }}" data-h="{{ it.h }}" data-fig="{{ it.fig }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
+      <div class="plate__img compare__stage" style="aspect-ratio:{{ c.ar }}">{% for it in city.items %}<img src="{{ it.src }}" alt="{{ it.alt or (it.cap | brief(140)) }}" width="{{ it.tw }}" height="{{ it.th }}" loading="lazy" decoding="async" data-full="{{ it.full }}" data-w="{{ it.w }}" data-h="{{ it.h }}" data-fig="{{ it.fig }}" data-cap="{{ it.cap }}" />{% endfor %}</div>
     </figure>
     {%- endfor %}
   </div>
@@ -141,7 +141,7 @@ layout: base.njk
         `poster:` is the still it opens on, and what shows with reduced motion -#}
     <video src="{{ b.video or b.src }}"{% if b.poster %} poster="{{ b.poster }}"{% endif %}{% if b.w and b.h %} width="{{ b.w }}" height="{{ b.h }}"{% endif %} muted loop playsinline preload="metadata" aria-label="{{ b.alt or b.cap or '' }}"></video>
     {%- elif b.src %}
-    <img src="{{ b.src }}" alt="{{ b.alt or b.cap or '' }}"{% if b.w and b.h %} width="{{ b.w }}" height="{{ b.h }}"{% endif %} loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-missing');this.remove()" />
+    <img src="{{ b.src }}" alt="{{ b.alt or (b.cap | brief(140)) or '' }}"{% if b.w and b.h %} width="{{ b.w }}" height="{{ b.h }}"{% endif %} loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-missing');this.remove()" />
     {%- endif %}
     {% if b.fig %}<span class="frame__fig">{{ b.fig }}</span>{% endif %}
     {%- for n in (b.notes or []).slice(0, 2) %}
@@ -152,7 +152,10 @@ layout: base.njk
 </figure>
 {% endmacro %}
 
-{%- set split = story or (chapters and (open or (chapters | anyMedia))) -%}
+{#- Design review step 4 (2026-12-07): every project page uses the one chapter template below (back link,
+    the inquiry, h1, lead, facts, then a section with an h2 per chapter, figures through plate()). The
+    split story is kept, but only for a page that asks for it with `splitLayout: true`; none does. -#}
+{%- set split = splitLayout -%}
 {% if split %}
 {#- ===== the split: the story text runs down the left quarter, the media holds the right three
     quarters of the screen. One version of every project: an authored `story:` when there is one,
@@ -248,7 +251,8 @@ layout: base.njk
   {% endif %}
 </article>
 {% else %}
-{#- a project with nothing to show yet (Sama, the text-only pages) keeps the chapter page -#}
+{#- the one project page (design review step 4) -#}
+{%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) -%}
 <article class="detail">
   <a class="detail__back" href="/#work">(&larr; selected work)</a>
 
@@ -272,7 +276,21 @@ layout: base.njk
     </dl>
   </div>
 
-  {% if chapters %}
+  {% if story %}
+  {#- an authored `story:` (Koliwadas): each beat a section, its line as the h2, its words as the body,
+      its picture as the section's figure -#}
+  {% if open %}<div class="detail__open{% if open.tall %} detail__open--tall{% endif %}">{{ plate(open, true) }}</div>{% endif %}
+  {% for b in story %}
+  <section class="chap" id="beat-{{ loop.index }}">
+    <div class="chap__txt">
+      {% if b.lbl %}<span class="chap__eyebrow">{{ b.lbl }}</span>{% endif %}
+      {% if b.text %}<h2 class="chap__title">{{ b.text }}</h2>{% endif %}
+      {% if b.aside %}<div class="chap__body"><p>{{ b.aside }}</p></div>{% endif %}
+    </div>
+    {% if b.src %}<div class="chap__pl">{{ plate(b) }}</div>{% endif %}
+  </section>
+  {% endfor %}
+  {% elif chapters %}
   {#- ===== chapter layout: the argument beside its evidence =====
       Body markdown is split at `## NN name` headings; each piece joins the chapter with that
       number. Text before the first numbered heading opens the first chapter. -#}
@@ -288,7 +306,7 @@ layout: base.njk
   <section class="chap{% if c.side == 'left' %} chap--left{% endif %}{% if not hasPlates %} chap--noplates{% endif %}{% if c.narrow %} chap--narrow{% endif %}{% if c.plw %} chap--plw{% endif %}{% if not hasText %} chap--notext{% endif %}{% if c.narrow and hasText %} chap--coda{% endif %}{% if c.carousel %} chap--carousel{% endif %}{% if c.tiles or c.stack or c.swap or c.compare or (c.strip and not c.strip.col) %} chap--wide{% endif %}{% if body.length > 1400 %} chap--long{% endif %} reveal" id="ch-{{ c.n }}">
     {% if c.carousel %}
     {#- carousel chapters: eyebrow, stat row, any full-width plates, the carousel, then text | ledger -#}
-    <span class="chap__eyebrow chap__eyebrow--row"><b>({{ c.n }})</b> {{ c.name }}</span>
+    {% if c.title %}<span class="chap__eyebrow chap__eyebrow--row"><b>({{ c.n }})</b> {{ c.name }}</span>{% else %}<h2 class="chap__eyebrow chap__eyebrow--row chap__eyebrow--h"><b>({{ c.n }})</b> {{ c.name }}</h2>{% endif %}
     {% if c.stats %}
     <div class="stats">
       {% for st in c.stats.items %}<div><div class="n">{{ st.n }}</div><div class="l">({{ st.l }})</div></div>{% endfor %}
@@ -300,13 +318,13 @@ layout: base.njk
     {{ carousel(c.carousel, rows) }}
     {% endif %}
     {% if c.compare %}
-    <span class="chap__eyebrow chap__eyebrow--row"><b>({{ c.n }})</b> {{ c.name }}</span>
+    {% if c.title %}<span class="chap__eyebrow chap__eyebrow--row"><b>({{ c.n }})</b> {{ c.name }}</span>{% else %}<h2 class="chap__eyebrow chap__eyebrow--row chap__eyebrow--h"><b>({{ c.n }})</b> {{ c.name }}</h2>{% endif %}
     {% if c.title %}<h2 class="chap__title chap__title--lead">{{ c.title }}</h2>{% endif %}
     {{ compare(c.compare) }}
     {% endif %}
     {% if hasText %}
     <div class="chap__txt">
-      {% if not c.carousel and not c.compare %}<span class="chap__eyebrow"><b>({{ c.n }})</b> {{ c.name }}</span>{% endif %}
+      {% if not c.carousel and not c.compare %}{% if c.title %}<span class="chap__eyebrow"><b>({{ c.n }})</b> {{ c.name }}</span>{% else %}<h2 class="chap__eyebrow chap__eyebrow--h"><b>({{ c.n }})</b> {{ c.name }}</h2>{% endif %}{% endif %}
       {% if c.title and not c.compare %}<h2 class="chap__title">{{ c.title }}</h2>{% endif %}
       {% if body %}<div class="chap__body">{{ body | safe }}</div>{% endif %}
     </div>
@@ -333,7 +351,8 @@ layout: base.njk
   </section>
   {% endfor %}
 
-  {% if outcome %}
+  {% endif %}
+  {% if (story or chapters) and outcome %}
   <section class="detail__outcome{% if outcome.link %} detail__outcome--4{% endif %} reveal" aria-label="outcome">
     {% if outcome.built %}<div><div class="lbl">(outcome)</div><div class="val">{{ outcome.built }}</div></div>{% endif %}
     {% if outcome.recognised %}<div><div class="lbl">(recognition)</div><div class="val">{{ outcome.recognised }}</div></div>{% endif %}
@@ -341,9 +360,9 @@ layout: base.njk
     {% if outcome.link %}<div><div class="lbl">({{ outcome.link.lbl or 'published' }})</div><div class="val"><a href="{{ outcome.link.href }}"{% if outcome.link.href.startsWith('http') %} target="_blank" rel="noopener"{% endif %}>{{ outcome.link.label }} &rarr;</a></div></div>{% endif %}
   </section>
   {% endif %}
-  {% set cls = "reveal" %}{% include "cites.njk" %}
+  {% if story or chapters %}{% set cls = "reveal" %}{% include "cites.njk" %}{% endif %}
 
-  {% else %}
+  {% if not (story or chapters) %}
   {#- ===== legacy layout (pages not yet curated into chapters) ===== -#}
   {% if mediaHero %}<div class="detail__hero-media reveal"><div class="fig">({{ mediaHero }})</div></div>{% endif %}
 
@@ -401,6 +420,14 @@ layout: base.njk
   {% endif %}
   {% endif %}
 
+  {% if not next and nextp %}
+  {#- no `next:` of its own: the next project in the homepage's order, as the split story did -#}
+  <a class="detail__next" href="{{ nextp.url }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ nextp.data.title }}{% if nextp.data.desc %} · {{ nextp.data.desc }}{% endif %}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>
+  {% endif %}
   {% if next %}
   {#- `next:` is "Title · tagline": link to that project when the title names one, else back to the grid -#}
   {%- set nextnamed = collections.projects | find("title", next.split(" · ")[0]) -%}

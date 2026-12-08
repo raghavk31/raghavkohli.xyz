@@ -75,11 +75,19 @@
     });
   }
   function hasSpots() { return boxes.some(function (c) { return spots[idOf(c)]; }); }
+  // The board has two ways (the dock's (margins) and (free), <html data-board>, set in base.njk). (margins),
+  // the default since the design review (2026-12-07): the work in order, featured then the index, his notes
+  // in the margin column (margins.js). (free): his arrangement of the boxes from the worker, his notes as
+  // post-its where he pinned them, and the (arrange) tools. Only the featured cards are boxes; the index
+  // follows under the arranged ones.
+  // under 788px there is no free space: a phone always has the margins way (notes under each caption)
+  function free() { return document.documentElement.dataset.board === "free" && wide.matches; }
+  var index = grid && grid.querySelector(".index");
   function arrange() {
     if (!grid) return;
-    var on = wide.matches && (arranging || hasSpots());
+    var on = free() && wide.matches && (arranging || hasSpots());
     grid.classList.toggle("is-free", on);
-    if (!on) { boxes.forEach(function (c) { c.style.left = c.style.top = c.style.width = c.style.zIndex = ""; }); grid.style.height = ""; return; }
+    if (!on) { boxes.forEach(function (c) { c.style.left = c.style.top = c.style.width = c.style.zIndex = ""; }); grid.style.height = ""; if (index) index.style.paddingTop = ""; return; }
     var W = grid.clientWidth, bottom = 0, loose = [];
     // a box's z only orders it among the boxes (it climbs by one with every move); drawn as its rank,
     // so the stack stays under the project overlay (.pv, z-index 100) however often he rearranges
@@ -107,17 +115,25 @@
     });
     loose.forEach(function (c, i) { c.style.width = W * .3 + "px"; c.style.left = (i % 3) * W * .35 + "px"; c.style.top = bottom + 80 + Math.floor(i / 3) * W * .35 + "px"; c.style.zIndex = 1; });
     var end = 0; boxes.forEach(function (c) { end = Math.max(end, c.offsetTop + c.offsetHeight); });
-    grid.style.height = end + 40 + "px";
+    // the boxes are out of the flow: the index starts under the lowest of them
+    if (index) index.style.paddingTop = end + 80 + "px";   // padding: a margin would collapse out of the grid and carry the boxes down with it
+    else grid.style.height = end + 40 + "px";
   }
-  if (grid) {
-    // visitors on a wide screen: hold the grid back until the arrangement is known, so it does not jump
+  var asked = false;   // the arrangement is fetched the first time the board is free
+  function loadLayout() {
+    if (!grid || asked) return; asked = true;
+    // a wide screen: hold the grid back until the arrangement is known, so it does not jump
     var unwait = function () { grid.classList.remove("board-wait"); };
     if (wide.matches) { grid.classList.add("board-wait"); setTimeout(unwait, 1500); }
     fetch(api + "/layout").then(function (r) { return r.json(); }).then(function (j) {
       var L = j.layout || {}; Object.keys(L).forEach(function (k) { spots[k] = L[k]; }); adopt(); arrange(); unwait(); position();
+      if (window.layoutMargins) window.layoutMargins(0);
     }, unwait);
+  }
+  if (grid) {
+    if (free()) loadLayout();
     window.addEventListener("resize", arrange);
-    if (wide.addEventListener) wide.addEventListener("change", arrange);
+    if (wide.addEventListener) wide.addEventListener("change", function () { if (free()) loadLayout(); arrange(); render(); });
   }
 
   // ---------- where a pin sits ----------
@@ -135,12 +151,40 @@
   function kindOf(p) { return p.kind || "note"; }
   function styleOf(p) { return p.style || (p.style = {}); }
   function colour(c) { return !c ? "var(--ink)" : c.charAt(0) === "#" ? c : "var(--" + c + ")"; }
+  // his notes are margin notes now (design review 2026-12-07, margins.js): a note whose label names a project,
+  // "(solar city · false alarms)", joins that project's notes; one that names none goes to the loose column,
+  // in the order he placed them down the page. Images and texts stay where he put them.
+  var margins = document.querySelector("[data-margins]"), marginsLoose = margins && margins.querySelector("[data-margins-loose]");
+  function homeFor(p) {
+    if (!margins) return null;
+    var labels = String(p.body || "").match(/\(([^()]+)\)/g) || [];
+    for (var i = labels.length - 1; i >= 0; i--) {
+      var name = labels[i].slice(1, -1).split("·")[0].trim().toLowerCase();
+      var box = margins.querySelector('.notes[data-notes-for="' + name.replace(/"/g, '\\"') + '"]');
+      if (box) return box;
+    }
+    return marginsLoose;
+  }
+  function marginNote(p) {
+    var el = document.createElement("div");
+    el.className = "pin mnote"; el.dataset.id = p.id;
+    var bodyTop = margins.getBoundingClientRect().top + scrollY;
+    el.dataset.y = Math.max(0, Math.round(p.y * S - bodyTop));
+    el.innerHTML = (p.images || []).map(function (i) { return '<img src="' + api + "/images/" + i + '" alt="" loading="lazy" />'; }).join("") +
+      (p.body ? "<p>" + esc(p.body) + "</p>" : "") + toolsFor(p);
+    el.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", function () { if (window.layoutMargins) window.layoutMargins(); }); });
+    return el;
+  }
   function render() {
     layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (el) { el.remove(); }); });
+    if (margins) margins.querySelectorAll(".pin.mnote").forEach(function (el) { el.remove(); });
     pins.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); }).forEach(function (p) {
-      (styleOf(p).back ? under : layer).appendChild(pinEl(p));
+      var home = !free() && kindOf(p) === "note" && homeFor(p);
+      if (home) home.appendChild(marginNote(p));
+      else (styleOf(p).back ? under : layer).appendChild(pinEl(p));
     });
     position();
+    if (window.layoutMargins) window.layoutMargins(0);
   }
   function pinEl(p) { var k = kindOf(p); return k === "image" ? picture(p) : k === "text" ? words(p) : note(p); }
   function toolsFor(p) {
@@ -189,7 +233,11 @@
       var q = at(p), w = (p.w || DEF[kindOf(p)] || 220) * S;
       if (kindOf(p) !== "note") el.style.width = w + "px";
       el.style.left = Math.round(Math.min(Math.max(8, q.left), innerWidth - Math.min(w, innerWidth - 16) - 8)) + "px";
-      el.style.top = Math.round(q.top) + "px";
+      // nothing sits over the masthead: the name, the statement, the category counts and the diagram
+      // (design review 2026-12-07). A note placed there drops to just under the bar over the work.
+      var top = q.top, head = document.querySelector(".work__filterbar");
+      if (head && !styleOf(p).back) { var hb = head.getBoundingClientRect().bottom + scrollY + 14; if (top < hb) top = hb + (q.top % 140); }
+      el.style.top = Math.round(top) + "px";
       el.style.zIndex = styleOf(p).back ? 0 : 2 + (p.z || 0);
     }); });
   }
@@ -263,6 +311,15 @@
     if (e.key === "Escape" && open) { e.stopPropagation(); closeNote(); }
   }, true);
 
+  // the dock's (margins) / (free): the boxes go to his arrangement or back to the order, the notes to post-its
+  // or back to the margin
+  var ownerBoard = null;
+  document.addEventListener("boardchange", function () {
+    if (ownerBoard) ownerBoard();
+    if (free()) loadLayout();
+    arrange(); render();
+  });
+
   if (!owner) return;
 
   // ---------- the owner's tools ----------
@@ -286,6 +343,8 @@
   function tool(label, title) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pin-add"; b.textContent = label; b.title = title;
     if (grid) tools.appendChild(b); return b; }
+  arr.hidden = !free();
+  ownerBoard = function () { if (!free() && arranging) arr.click(); arr.hidden = !free(); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { startAdding(null); if (draft) cancel(); } });
   document.addEventListener("click", function (e) {
     if (!adding || e.target.closest(".pin, .pin-add")) return;
@@ -407,11 +466,11 @@
     input.click();
   }
 
-  layers.forEach(function (l) { l.addEventListener("click", function (e) {
+  layers.concat(margins ? [margins] : []).forEach(function (l) { l.addEventListener("click", function (e) {
     var a = e.target.closest("[data-edit], [data-del], [data-back]"); if (!a || a.closest(".is-editing")) return;
     e.preventDefault();
     var el = a.closest(".pin"), p = byId(el.dataset.id);
-    if ("edit" in a.dataset) return (kindOf(p) === "text" ? editText : editNote)(el, p);
+    if ("edit" in a.dataset) { var ed = (kindOf(p) === "text" ? editText : editNote)(el, p); if (window.layoutMargins) window.layoutMargins(0); return ed; }
     if ("back" in a.dataset) {
       var style = Object.assign({}, styleOf(p)); if (style.back) delete style.back; else style.back = true;
       return send("PUT", "/pins/" + p.id, JSON.stringify({ style: style }), "application/json").then(function (j) { saved(p, j); }, function (err) { alert(keyErr(err)); });

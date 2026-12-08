@@ -44,6 +44,11 @@ layout: base.njk
         <div><dt>(data)</dt><dd>world bank · nasa · open-meteo · copernicus · openstreetmap · srtm · meta hrsl · ipcc ar6</dd></div>
         <div><dt>(source)</dt><dd><a href="https://github.com/raghavk31/resilience-stack" target="_blank" rel="noopener">resilience-stack &rarr;</a></dd></div>
       </dl>
+      {#- design review step 4: the explorer's city grid as he exported it, four screenshots -#}
+      <figure class="cc-fig">
+        <div class="cc-fig__grid">{% for i in [1, 2, 3, 4] %}<img src="/assets/projects/climate-code/grid-{{ i }}.jpg" width="720" height="619" loading="lazy" decoding="async" alt="The explorer's city grid of 150 m cells, one of its layers, screenshot {{ i }} of 4." />{% endfor %}</div>
+        <figcaption class="plate__cap"><span class="n">fig.01</span><span>The explorer's city grid: 150 m cells over one city, four of its layers.</span></figcaption>
+      </figure>
       <p class="cc-ch__how">{{ C.how }} <span class="cc-ch__down" aria-hidden="true">&darr;</span></p>
     </header>
 

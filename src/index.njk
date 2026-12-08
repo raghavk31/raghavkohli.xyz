@@ -9,7 +9,7 @@ title: "Raghav Kohli · making sense of things"
     twelve columns and wraps a card that would not fit, so packing is free. The frame ratio follows
     the cover: landscape keeps its own ratio, near-square becomes 1:1, portrait becomes 4:5 with the
     image contained on the page paper: nothing is cropped (plan 2026-09-19, D8/D11). -#}
-{% macro card(p, num) %}
+{% macro card(p, num, grp, feature) %}
 {#- card: L | M | S in the frontmatter (internal: never shown); numeric weight 1|2|3 still accepted -#}
 {%- set sz = (p.data.card or '') | upper -%}
 {%- set w = 1 if sz == 'L' else (3 if sz == 'S' else (p.data.weight or 2)) -%}
@@ -18,37 +18,37 @@ title: "Raghav Kohli · making sense of things"
 {%- if r < 0.9 %}{% set car = "0.8" %}{% set contain = true %}
 {%- elif r <= 1.1 %}{% set car = "1" %}{% set contain = true %}
 {%- else %}{% set car = r | round(3) %}{% set contain = (p.data.thumbfit == 'contain') %}{% endif -%}
-<figure class="card w{{ w }}"
+<figure class="card w{{ w }}{% if feature %} card--feature{% endif %}" data-item{% if grp %} data-group="{{ grp }}"{% endif %}
         data-topics="{{ (p.data.topics or []) | join(' ') }}" data-weight="{{ w }}"
         style="--span:{{ span }};--car:{{ car }};--cpad:{{ 31.5 if w == 1 else (26.25 if w == 2 else 19.25) }}px;--cq:{{ p.data.qsize or '21px' }};">
   {#- a page that is an app of its own (Climate Code) opens as itself, not in the overlay -#}
-  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-label="{{ p.data.title }}">
-    {#- the post-it: one or two lines of story, stuck to the card's edge on hover (main.js flips it to
-        the side with room). `snippet_rot` tilts it (default 3°), `snippet_alt` takes the second paper.
-        On the phone a corner of it peeks from the card's top right all the time. -#}
-    {%- set snip = p.data | snippetOf -%}
-    {%- if snip %}
-    <div class="card__note right{% if p.data.snippet_alt or num % 3 == 2 %} alt{% endif %}" style="--r:{{ p.data.snippet_rot if p.data.snippet_rot is number else (3 if num % 2 else -2.5) }}deg">
-      <p>{{ snip }}</p>
-      <span class="note__lbl">(click to read)</span>
-    </div>
-    {%- endif %}
+  {#- the link carries the image and the title. Its name is the title alone: everything else inside it is
+      hidden from the accessibility tree, and the inquiry is its description. The note sits after the link,
+      so clicking it does not open the project and a screen reader reads it as its own text. -#}
+  {%- set cid = "c-" + (p.url | replace("/work/", "") | replace("/", "")) -%}
+  <a class="card__click" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-labelledby="{{ cid }}-t" aria-describedby="{{ cid }}-q">
     <div class="card__frame">
-      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt="{{ p.data.title }}"{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
+      {%- set figtxt = (p.data.fig or "") | replace(r/^fig\.?\s*[\d.–-]+\s*·\s*/, "") -%}
+      {% if p.data.thumb %}<img src="{{ p.data.thumb }}" alt="{{ p.data.title }}: {{ figtxt or p.data.desc }}."{% if contain %} class="contain"{% endif %} loading="lazy" onerror="this.remove()" />{% endif %}
       {#- rotating covers (scripts/prep-covers.py): pre-cropped to the frame ratio; main.js initCovers crossfades them -#}
       {% for c in p.data.covers %}<img class="card__alt{% if contain %} contain{% endif %}" src="{{ c.f }}" alt="" width="{{ c.w }}" height="{{ c.h }}" loading="lazy" data-i="{{ loop.index }}" />{% endfor %}
-      <div class="card__fig">{{ p.data.fig }}</div>
-      <div class="card__overlay">
+      <div class="card__fig" aria-hidden="true">{{ p.data.fig }}</div>
+      <div class="card__overlay" aria-hidden="true">
+        {%- if not feature %}
         <span class="card__qlabel">(the inquiry)</span>
-        <p class="card__q">{{ p.data.question }}</p>
+        <p class="card__q" id="{{ cid }}-q">{{ p.data.question }}</p>
+        {%- endif %}
         <span class="card__view">(view project &rarr;)</span>
       </div>
     </div>
     <figcaption>
-      <span class="n">{{ num }}</span>
-      <h3 class="name">{{ p.data.title }}</h3>
-      <span class="desc">{{ p.data.desc }}</span>
-      {% if p.data.live %}<span class="status">({{ p.data.status }})</span>{% endif %}
+      <span class="n" aria-hidden="true">{{ num }}</span>
+      <h3 class="name" id="{{ cid }}-t">{{ p.data.title }}</h3>
+      <span class="desc" aria-hidden="true">{{ p.data.desc }}</span>
+      {% if p.data.live or (feature and p.data.status) %}<span class="status" aria-hidden="true">({{ p.data.status }})</span>{% endif %}
+      {%- if feature %}
+      <p class="card__inq" id="{{ cid }}-q" aria-hidden="true">{{ p.data.question }}</p>
+      {%- endif %}
     </figcaption>
     {%- if p.data.covers and p.data.covers.length -%}
     <div class="card__thumbs" aria-hidden="true">
@@ -56,6 +56,13 @@ title: "Raghav Kohli · making sense of things"
     </div>
     {%- endif %}
   </a>
+  {#- his notes on this project: the card note (src/_data/notes.js) and, once pins.js has loaded, any of his
+      homepage notes whose label names it. A margin column beside the work at 1200px and up (margins.js),
+      inline under the caption below that. Never inside the link. -#}
+  {%- set snip = p.data | snippetOf -%}
+  <aside class="notes" data-notes-for="{{ p.data.title | lower }}" aria-label="notes on {{ p.data.title }}">
+    {%- if snip %}<div class="mnote"><p>{{ snip }}</p><span class="mnote__lbl">({{ p.data.title | lower }})</span></div>{% endif %}
+  </aside>
 </figure>
 {% endmacro %}
 
@@ -76,30 +83,61 @@ title: "Raghav Kohli · making sense of things"
         data-kids="{% for k in kids %}home-{{ k.url | replace('/work/', '') | replace('/', '') }}{% if not loop.last %} {% endif %}{% endfor %}"
         data-topics="{{ topics | join(' ') }}" data-weight="{{ w }}"
         style="--span:{{ span }};--car:{{ car }};--cpad:{{ 31.5 if w == 1 else (26.25 if w == 2 else 19.25) }}px;--cq:21px;">
-  <a class="card__click" href="#set-{{ s.id }}" aria-controls="set-{{ s.id }}" aria-expanded="false" aria-label="{{ title }}, {{ kids.length }} plans">
-    {%- set snote = (title | cardNote) or s.snippet -%}
-    {%- if snote %}
-    <div class="card__note right" style="--r:{{ 3 if num % 2 else -2.5 }}deg">
-      <p>{{ snote }}</p>
-      <span class="note__lbl">(click to open the set)</span>
-    </div>
-    {%- endif %}
+  <a class="card__click" href="#set-{{ s.id }}" aria-controls="set-{{ s.id }}" aria-expanded="false" aria-describedby="set-{{ s.id }}-q">
     <div class="card__frame">
-      {% for k in kids %}{% if k.data.thumb %}<img {% if not loop.first %}class="card__alt contain" data-i="{{ loop.index0 }}"{% else %}class="contain"{% endif %} src="{{ k.data.thumb }}" alt="{{ k.data.title if loop.first else '' }}" loading="lazy" />{% endif %}{% endfor %}
-      <div class="card__fig">({{ kids.length }} plans)</div>
-      <div class="card__overlay">
+      {% for k in kids %}{% if k.data.thumb %}<img {% if not loop.first %}class="card__alt contain" data-i="{{ loop.index0 }}"{% else %}class="contain"{% endif %} src="{{ k.data.thumb }}" alt="" loading="lazy" />{% endif %}{% endfor %}
+      <div class="card__fig" aria-hidden="true">({{ kids.length }} plans)</div>
+      <div class="card__overlay" aria-hidden="true">
         <span class="card__qlabel">(the inquiry)</span>
-        <p class="card__q">{{ s.question }}</p>
+        <p class="card__q" id="set-{{ s.id }}-q">{{ s.question }}</p>
         <span class="card__view" data-set-view>(open the {{ kids.length }} plans &rarr;)</span>
       </div>
     </div>
     <figcaption>
-      <span class="n">{{ num }}</span>
+      <span class="n" aria-hidden="true">{{ num }}</span>
       <h3 class="name">{{ title }}</h3>
-      <span class="desc">{{ s.desc }}{% if s.count %}<span class="set__count">({{ s.count }})</span>{% endif %}</span>
+      <span class="desc" aria-hidden="true">{{ s.desc }}{% if s.count %}<span class="set__count">({{ s.count }})</span>{% endif %}</span>
     </figcaption>
   </a>
+  {%- set snote = (title | cardNote) or s.snippet -%}
+  <aside class="notes" data-notes-for="{{ title | lower }}" aria-label="notes on {{ title }}">
+    {%- if snote %}<div class="mnote"><p>{{ snote }}</p><span class="mnote__lbl">({{ title | lower }})</span></div>{% endif %}
+  </aside>
 </figure>
+{% endmacro %}
+
+
+{#- A row of the index (design review step 3): number, title, a short descriptor (desc, and the year
+    when the period has one) and a 64px thumbnail (scripts/review/make-index-thumbs.py), linking to the
+    project the way a card does. His notes on it follow the link, as on a card. A set's row names the set
+    and links each of its plans. -#}
+{% macro row(title, num, grp, p, s, kids) %}
+{%- set d = p.data if p else kids[0].data -%}
+{%- set slug = (p.url if p else kids[0].url) | slugOf -%}
+{%- set topics = [] -%}
+{%- for k in (kids if s else [p]) %}{% for t in (k.data.topics or []) %}{% if not (t in topics) %}{% set topics = (topics.push(t), topics) %}{% endif %}{% endfor %}{% endfor -%}
+{%- set yr = d.period | yearOf if p else "" -%}
+<li class="index__row" data-item data-group="{{ grp }}" data-topics="{{ topics | join(' ') }}">
+  {%- if p %}
+  <a class="index__link" href="{{ p.url }}"{% if p.data.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-describedby="i-{{ slug }}-d">
+  {%- else %}
+  <div class="index__link">
+  {%- endif %}
+    <span class="index__n" aria-hidden="true">{{ num }}</span>
+    <span class="index__text">
+      <span class="index__title">{{ title }}</span>
+      <span class="index__desc" id="i-{{ slug }}-d"{% if p %} aria-hidden="true"{% endif %}>{{ s.desc if s else d.desc }}{% if s and s.count %} · {{ s.count }}{% endif %}{% if yr and not (yr in (d.desc or "")) %} · {{ yr }}{% endif %}</span>
+      {%- if s %}
+      <span class="index__plans">{% for k in kids %}<a href="{{ k.url }}" data-project="{{ k.url }}">({{ k.data.title | replace(" Climate Action Plan", "") | lower }})</a>{% endfor %}</span>
+      {%- endif %}
+    </span>
+    {% if d.thumb %}<img class="index__thumb" src="/assets/thumbs/{{ slug }}.jpg" alt="" width="64" height="64" loading="lazy" decoding="async" onerror="this.remove()" />{% endif %}
+  {%- if p %}</a>{% else %}</div>{% endif %}
+  {%- set note = (title | cardNote) or (s.snippet if s else (p.data | snippetOf)) -%}
+  <aside class="notes" data-notes-for="{{ title | lower }}" aria-label="notes on {{ title }}">
+    {%- if note %}<div class="mnote"><p>{{ note }}</p><span class="mnote__lbl">({{ title | lower }})</span></div>{% endif %}
+  </aside>
+</li>
 {% endmacro %}
 
 {#- A group break: a 12-column hairline with the (label) under it. Hidden while a chip filter is
@@ -117,6 +155,7 @@ title: "Raghav Kohli · making sense of things"
     {#- The masthead: his name, then what the work is for in his own words (src/_data/ecology.js),
         with the page's contents as a ledger on the right (design review 2026-09-25, D2). -#}
     <h1 class="work__name">Raghav Kohli</h1>
+    <p class="work__role">Urban designer and researcher, working on resource systems and the electricity grid. Open to roles and consulting.</p>
     <div class="work__lead">
       <div class="work__why">
         {%- for para in ecology.statement %}
@@ -127,7 +166,7 @@ title: "Raghav Kohli · making sense of things"
         {%- for g in groups %}
         {%- set c = 0 -%}
         {%- for t in g[1] %}{% set c = c + (sets[t].plans.length if sets[t] else 1) %}{% endfor %}
-        <div><dt>{{ g[0] }}</dt><dd>{{ "0" + (c | string) if c < 10 else c }}</dd></div>
+        <div><dt><button type="button" class="work__count" data-group-filter="{{ g[0] }}" aria-pressed="false">{{ g[0] }}</button></dt><dd>{{ "0" + (c | string) if c < 10 else c }}</dd></div>
         {%- endfor %}
       </dl>
     </div>
@@ -150,6 +189,7 @@ title: "Raghav Kohli · making sense of things"
     </figure>
   </div>
 
+  <div class="work__body" data-margins>
   {#- The bar over the grid: what it is, and while a branch is chosen, which one, and the way back. -#}
   <div class="work__filterbar">
     <h2 class="eyebrow">(selected work)</h2>
@@ -157,52 +197,43 @@ title: "Raghav Kohli · making sense of things"
     <button type="button" class="work__reset" data-eco-reset hidden aria-label="show all work">× all work</button>
   </div>
 
-  <!-- 12-column grid. Card width = weight (span 6 / 4 / 3); rows pack themselves. A chip filter
-       re-weights every card by its relevance to the tag and repacks (main.js). -->
+  {#- Design review step 3: the four projects of (code & systems) are featured, two to a row, each with
+      its figure, title, subtitle, status and its inquiry as the caption; the other sixteen are an index
+      below, by group, two columns on a wide screen. Every item carries data-group (the counts at the
+      top filter by it) and data-topics (the diagram filters by those): a filter lights the matches and
+      lets the rest recede, in place (main.js). -#}
+  {%- set FEATURED = groups[0][1] -%}
   <div class="work__grid" data-grid>
-    {%- set n = 0 -%}
-    {%- for g in groups %}
-    {{ brk(g[0]) }}
-    {#- rows: pack cards greedily to twelve column-units; a card that would overflow starts a new
-        row. Inside a row the cards stretch in proportion (flex-grow = span), so every row fills the
-        width and a size is read against its neighbours. main.js repacks the same way when filtering. -#}
-    {%- set fill = 0 -%}
-    {%- for title in g[1] %}
-      {%- set st = sets[title] -%}
-      {%- set p = P | find("title", title) -%}
-      {%- set sz = ((st.card if st else p.data.card) or '') | upper -%}
-      {%- set span = 6 if sz == 'L' else (3 if sz == 'S' else 4) -%}
-      {%- if loop.first %}<div class="work__row">{% elif fill + span > 12 %}</div><div class="work__row">{% set fill = 0 %}{% endif -%}
-      {%- set fill = fill + span -%}
-      {%- set n = n + 1 -%}
-      {%- if st %}
-      {%- set kids = [] -%}
-      {%- for t in st.plans %}{% set kids = (kids.push(P | find("title", t)), kids) %}{% endfor -%}
-      {{ setcard(title, st, kids, ("0" + n) if n < 10 else n) }}
-      {%- else %}
-      {{ card(p, ("0" + n) if n < 10 else n) }}
-      {%- endif %}
-      {%- if loop.last %}</div>{% endif -%}
-    {%- endfor %}
-    {%- endfor %}
-
-    {#- each set's tray: its plans as ordinary cards, numbered after the set's own (03a, 03b...). Out
-        of the rows, so the filter and the free layout never move them; sets.js lays it beside the set. -#}
-    {%- set n = 0 -%}
-    {%- for g in groups %}{% for title in g[1] %}
-    {%- set n = n + 1 -%}
-    {%- set st = sets[title] -%}
-    {%- if st %}
-    <div class="set__tray" id="set-{{ st.id }}" data-tray="{{ st.id }}" aria-label="{{ title | lower }}">
-      <div class="set__head"><span>({{ title | lower }}) one method, {{ st.plans.length }} plans</span><button type="button" class="set__close" data-set-close>(close &times;)</button></div>
-      <div class="set__grid">
-        {%- for t in st.plans %}
-        {{ card(P | find("title", t), (("0" + n) if n < 10 else n) + "abcdefgh"[loop.index0]) }}
-        {%- endfor %}
-      </div>
+    <div class="work__row work__row--feature">
+      {%- for title in FEATURED %}
+      {{ card(P | find("title", title), "0" + loop.index, groups[0][0], true) }}
+      {%- endfor %}
     </div>
-    {%- endif %}
-    {%- endfor %}{% endfor %}
+
+    <div class="index" aria-label="more work">
+    {%- set n = FEATURED.length -%}
+    {%- for g in groups %}{% if not loop.first %}
+      <div class="index__group" data-group="{{ g[0] }}">
+        <h3 class="eyebrow index__head">{{ g[0] }}</h3>
+        <ol class="index__list">
+        {%- for title in g[1] %}
+          {%- set n = n + 1 -%}
+          {%- set st = sets[title] -%}
+          {%- if st %}
+          {%- set kids = [] -%}
+          {%- for t in st.plans %}{% set kids = (kids.push(P | find("title", t)), kids) %}{% endfor -%}
+          {{ row(title, ("0" + n) if n < 10 else n, g[0], null, st, kids) }}
+          {%- else %}
+          {{ row(title, ("0" + n) if n < 10 else n, g[0], P | find("title", title), null, null) }}
+          {%- endif %}
+        {%- endfor %}
+        </ol>
+      </div>
+    {%- endif %}{% endfor %}
+    </div>
+  </div>
+  {#- his homepage notes that name no project (pins.js puts them here): the margin column's gaps -#}
+  <aside class="margins__loose" data-margins-loose aria-label="notes"></aside>
   </div>
 </section>
 
@@ -227,6 +258,7 @@ title: "Raghav Kohli · making sense of things"
       out of that understanding.
     </p>
 
+    <div class="about__cvrow">
     <button type="button" class="about__expand" aria-expanded="false" aria-controls="about-cv">
       <span>full cv</span>
       <svg class="about__chev" width="15" height="15" viewBox="0 0 24 24" fill="none"
@@ -234,6 +266,8 @@ title: "Raghav Kohli · making sense of things"
         <path d="M6 9l6 6 6-6" />
       </svg>
     </button>
+    <a class="about__cvlink" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+    </div>
 
     <div class="about__cv" id="about-cv">
       <div class="about__cv-inner">
@@ -361,8 +395,11 @@ title: "Raghav Kohli · making sense of things"
   <div class="reveal" data-reveal>
     <h2 class="eyebrow">(contact)</h2>
     <div class="contact__row">
-      <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <nav class="contact__links">
+      <div class="contact__main">
+        <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="contact__cv" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+      </div>
+      <nav class="contact__links" aria-label="elsewhere">
         {% if site.scholar %}<a href="{{ site.scholar }}">(scholar)</a>{% endif %}
         {% if site.github %}<a href="{{ site.github }}">(github)</a>{% endif %}
         {% if site.linkedin %}<a href="{{ site.linkedin }}">(linkedin)</a>{% endif %}
@@ -386,7 +423,7 @@ title: "Raghav Kohli · making sense of things"
     </div>
     <div class="pv__body">
       <span class="pv__qlabel">(the inquiry)</span>
-      <h2 class="pv__q" data-pv="question"></h2>
+      <p class="pv__q" data-pv="question"></p>
       <p class="pv__sub" data-pv="subtitle" hidden></p>
       <div class="pv__meta">
         <div><div class="lbl">(role)</div><div class="val" data-pv="role"></div></div>

@@ -13,3 +13,7 @@ _site/
 
 # third-party reference images, not ours to publish
 reference/
+
+# design review screenshots: kept on disk, not in history
+review-screenshots/**/*.png
+__pycache__/

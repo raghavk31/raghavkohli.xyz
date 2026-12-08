@@ -3,38 +3,42 @@
 (function () {
   "use strict";
 
-  /* ---------- reveal on scroll ---------- */
-  var reveals = document.querySelectorAll(".reveal, [data-reveal]");
-  if (reveals.length) {
-    if (!("IntersectionObserver" in window)) {
-      reveals.forEach(function (el) { el.classList.add("in"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-      reveals.forEach(function (el) { io.observe(el); });
-    }
-  }
-
-  /* ---------- card: put the hover post-it on whichever side has room ---------- */
-  document.querySelectorAll(".card__click").forEach(function (card) {
-    card.addEventListener("mouseenter", function () {
-      var meta = card.querySelector(".card__note");
-      if (!meta) return;
-      var r = card.getBoundingClientRect();
-      var need = 190 - 28 + 16, vw = window.innerWidth;   // note width, less the overlap, plus a margin
-      var rs = vw - r.right, ls = r.left;
-      var side = rs >= need ? "right" : (ls >= need ? "left" : (rs >= ls ? "right" : "left"));
-      meta.classList.remove("left", "right");
-      meta.classList.add(side);
-      // keep the note's foot above the frame's foot, so its overlap never reaches the strip below a
-      // short landscape card; on a short card it rides up over the top edge instead
-      var frame = card.querySelector(".card__frame");
-      if (frame && window.matchMedia("(min-width: 788px)").matches) meta.style.top = Math.max(-21, Math.min(19.25, frame.offsetHeight - meta.offsetHeight - 10.5)) + "px";
+  /* ---------- reveal on scroll (design review 2026-12-07) ----------
+     Figures only: a plate, a gallery picture, a set piece. Text is never hidden. A figure on or above
+     the first screen is left alone, so the page is never blank; one further down waits (.rv-wait) and
+     rises in when it nears the screen. Whatever the observer misses, a check 300ms after the last
+     scroll shows anything that is on screen and still waiting. Reduced motion: nothing waits. */
+  var REVEAL = ".detail .plate, .detail .g, .detail .g-row, .detail .stats, .detail__outcome";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function initReveal(root, scroller) {
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var view = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    var waiting = [];
+    Array.prototype.forEach.call(root.querySelectorAll(REVEAL), function (el) {
+      if (el.closest(".story--split") || el.parentNode.closest(".rv")) return;   // the split story stages its own frames
+      if (el.getBoundingClientRect().top < view.bottom) return;
+      el.classList.add("rv", "rv-wait");
+      waiting.push(el);
     });
-  });
+    if (!waiting.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
+    }, { root: scroller || null, rootMargin: "0px 0px 10% 0px" });
+    function show(el) { el.classList.remove("rv-wait"); io.unobserve(el); }
+    waiting.forEach(function (el) { io.observe(el); });
+    var t = null, target = scroller || window;
+    function sweep() {
+      var b = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      waiting = waiting.filter(function (el) {
+        if (!el.classList.contains("rv-wait")) return false;
+        if (el.getBoundingClientRect().top < b) { show(el); return false; }
+        return true;
+      });
+    }
+    target.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(sweep, 300); }, { passive: true });
+    setTimeout(sweep, 300);
+  }
+  initReveal(document, null);
 
   /* ---------- card: rotating covers ----------
      The frame holds the thumb plus N pre-cropped alternates (.card__alt); one is "on" at a time.
@@ -88,86 +92,21 @@
   var grid = document.querySelector("[data-grid]");
   var eco = document.querySelector("[data-eco]");
   if (grid && eco) {
-    // a set's plans live in its tray (sets.js), out of the rows: the set card stands for them here
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card")).filter(function (c) { return !c.closest(".set__tray"); });
-    // the authored structure: each group break followed by its cards, in resting order
-    var resting = [];
-    Array.prototype.forEach.call(Array.prototype.slice.call(grid.children), function (el) {
-      if (el.classList.contains("work__break")) resting.push({ brk: el, cards: [] });
-      else if (el.classList.contains("work__row")) {
-        if (!resting.length) resting.push({ brk: null, cards: [] });
-        Array.prototype.push.apply(resting[resting.length - 1].cards, Array.prototype.slice.call(el.children));
-      }
-    });
-
-    var active = null;
+    // every item of the work: the featured cards and the index rows (design review step 3). A filter no
+    // longer repacks the rows: the order is fixed (featured, then the index by group), so a filter lights
+    // the items that match and lets the rest recede where they are.
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("[data-item]"));
+    var active = null, activeGroup = null;
 
     function topicsOf(card) {
       return (card.getAttribute("data-topics") || "").split(/\s+/);
     }
 
-    function applyFilter(topic) {
-      // boxes arranged by hand (pins.js, .is-free) stay where he put them: the matches stay, the rest recede
-      if (grid.classList.contains("is-free")) {
-        grid.classList.toggle("filtering", !!topic);
-        cards.forEach(function (c) { c.classList.toggle("match", !!topic && topicsOf(c).indexOf(topic) !== -1); });
-        return;
-      }
-      // FLIP: measure, mutate, invert, play — so the reflow animates smoothly
-      var first = cards.map(function (c) { return c.getBoundingClientRect(); });
-
-      // relevance re-weights the grid: the tag's position in a card's ordered topics decides its
-      // width — first topic → two per row, a later topic → three, absent → four and receded.
-      // Without a topic every card returns to its resting weight (data-weight).
-      var SPAN = { 1: 6, 2: 4, 3: 3 };
-      function pack(list, into) {
-        // the same greedy packing as index.njk: rows of up to twelve units, cards grow by --span
-        var row = null, fill = 0;
-        list.forEach(function (c) {
-          var span = +c.style.getPropertyValue("--span") || 4;
-          if (!row || fill + span > 12) { row = document.createElement("div"); row.className = "work__row"; into.appendChild(row); fill = 0; }
-          row.appendChild(c); fill += span;
-        });
-      }
-      grid.querySelectorAll(".work__row, .work__rest").forEach(function (r) { r.remove(); });
-      if (topic) {
-        grid.classList.add("filtering");
-        var primary = [], secondary = [], rest = [];
-        cards.forEach(function (c) {
-          var k = topicsOf(c).indexOf(topic);
-          var w = k === 0 ? 1 : (k > 0 ? 2 : 3);
-          c.classList.toggle("match", k !== -1);
-          c.style.setProperty("--span", SPAN[w]);
-          (k === 0 ? primary : (k > 0 ? secondary : rest)).push(c);
-        });
-        // matches first (primary, then secondary), the rest after; the breaks stay in place, hidden
-        pack(primary.concat(secondary), grid);
-        var restWrap = document.createElement("div"); restWrap.className = "work__rest"; pack(rest, restWrap); grid.appendChild(restWrap);
-      } else {
-        grid.classList.remove("filtering");
-        cards.forEach(function (c) {
-          c.classList.remove("match");
-          c.style.setProperty("--span", SPAN[c.getAttribute("data-weight") || 2]);
-        });
-        // restore the authored structure: each break, then its cards repacked
-        resting.forEach(function (seg) { if (seg.brk) grid.appendChild(seg.brk); pack(seg.cards, grid); });
-      }
-
-      cards.forEach(function (c, i) {
-        var last = c.getBoundingClientRect();
-        var dx = first[i].left - last.left;
-        var dy = first[i].top - last.top;
-        if (!dx && !dy) return;
-        c.classList.remove("flip");
-        c.style.transform = "translate(" + dx + "px," + dy + "px)";
-      });
-      // force reflow so the inverted start position is committed
-      void grid.offsetWidth;
-      requestAnimationFrame(function () {
-        cards.forEach(function (c) {
-          c.classList.add("flip");
-          c.style.transform = "";
-        });
+    function applyFilter(topic, group) {
+      var on = !!(topic || group);
+      grid.classList.toggle("filtering", on);
+      cards.forEach(function (c) {
+        c.classList.toggle("match", topic ? topicsOf(c).indexOf(topic) !== -1 : (group ? c.getAttribute("data-group") === group : false));
       });
     }
 
@@ -178,6 +117,7 @@
     var showing = document.querySelector("[data-eco-showing]");
     var callouts = Array.prototype.slice.call(eco.querySelectorAll("[data-for]"));
     var bar = document.querySelector(".work__filterbar");
+    var groupBtns = Array.prototype.slice.call(document.querySelectorAll("[data-group-filter]"));
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // a node's callout box: stuck onto the node in whichever drawing is showing. A resource's sits
@@ -216,6 +156,8 @@
 
     function setActive(topic) {
       active = topic || null;
+      activeGroup = null;
+      groupBtns.forEach(function (g) { g.setAttribute("aria-pressed", "false"); });
       eco.classList.toggle("has-active", !!active);
       nodes.forEach(function (b) {
         var on = !!active && b.getAttribute("data-topic") === active;
@@ -269,12 +211,12 @@
         svg.querySelectorAll(".eco__node").forEach(function (n) { n.classList.toggle("lit", !!p && ts.indexOf(n.getAttribute("data-topic")) !== -1); });
       });
     }
-    function cardFor(w) { return grid.querySelector('a.card__click[href="' + w.getAttribute("href") + '"]'); }
+    function cardFor(w) { var h = w.getAttribute("href"); return grid.querySelector('a.card__click[href="' + h + '"], a.index__link[href="' + h + '"], .index__plans a[href="' + h + '"]'); }
     words.forEach(function (w) {
       function over() {
         light(null, w);
         if (active) return;
-        var c = cardFor(w), card = c && c.closest(".card");
+        var c = cardFor(w), card = c && c.closest("[data-item]");
         grid.classList.toggle("peek", !!card);
         cards.forEach(function (k) { k.classList.toggle("hint", k === card); });
       }
@@ -289,6 +231,23 @@
     });
 
     if (resetBtn) resetBtn.addEventListener("click", function () { setActive(null); });
+
+    // the counts at the top: each group's count filters the work to that group, in both the featured
+    // row and the index; again (or the reset) brings everything back
+    function setGroup(g) {
+      setActive(null);
+      activeGroup = g || null;
+      groupBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-group-filter") === activeGroup ? "true" : "false"); });
+      if (resetBtn) resetBtn.hidden = !activeGroup;
+      if (showing) { showing.hidden = !activeGroup; showing.textContent = activeGroup ? "· " + activeGroup : ""; }
+      applyFilter(null, activeGroup);
+      if (activeGroup && bar && bar.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        bar.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }
+    groupBtns.forEach(function (b) {
+      b.addEventListener("click", function () { var g = b.getAttribute("data-group-filter"); setGroup(activeGroup === g ? null : g); });
+    });
 
     // the ecology tile is the way back to everything
     eco.querySelectorAll("[data-eco-home]").forEach(function (h) {
@@ -735,16 +694,8 @@
       pageBody.hidden = false;
       if (jsonBody) jsonBody.hidden = true;
       setField("name", name);
-      // reveal-on-scroll inside the panel (the panel is the scroll container, not the window)
-      var items = clone.querySelectorAll(".reveal, [data-reveal]");
-      if ("IntersectionObserver" in window) {
-        var pio = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); pio.unobserve(e.target); } });
-        }, { root: panel, rootMargin: "0px 0px -8% 0px" });
-        items.forEach(function (el) { pio.observe(el); });
-      } else {
-        items.forEach(function (el) { el.classList.add("in"); });
-      }
+      // figures below the panel's first screen rise in as it scrolls (the panel is the scroller)
+      initReveal(clone, panel);
       if (originEl) {
         var r = originEl.getBoundingClientRect();
         panel.style.setProperty("--pv-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
@@ -760,7 +711,7 @@
       }); });
     }
 
-    document.querySelectorAll(".card__click[data-project]").forEach(function (card) {
+    document.querySelectorAll(".card__click[data-project], .index__link[data-project], .index__plans a[data-project]").forEach(function (card) {
       var url = card.getAttribute("data-project");
       // warm the cache on intent so the open feels instant
       card.addEventListener("mouseenter", function () { fetchPage(url).catch(function () {}); }, { passive: true });

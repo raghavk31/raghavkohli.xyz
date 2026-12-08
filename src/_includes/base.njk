@@ -48,7 +48,7 @@
         var ink = c.dark ? [236, 234, 227] : [28, 27, 24];
         d.style.setProperty("--line", mix(mean, ink, c.dark ? .2 : .22));
         // the quiet greys are mixed from the paper toward the ink, so they still read on a loud paper
-        d.style.setProperty("--mute", mix(mean, ink, .62)); d.style.setProperty("--faint", mix(mean, ink, .55)); d.style.setProperty("--faint-2", mix(mean, ink, .5));
+        d.style.setProperty("--mute", mix(mean, ink, .78)); d.style.setProperty("--faint", mix(mean, ink, .76)); d.style.setProperty("--faint-2", mix(mean, ink, .74));
         d.style.setProperty("--stripe", "repeating-linear-gradient(135deg," + p2 + " 0px," + p2 + " 1px," + p + " 1px," + p + " 11px)");
         if (c.stops.length > 1) d.style.setProperty("--wash", "linear-gradient(" + c.deg + "deg," + c.stops.join(",") + ")");
       }
@@ -76,10 +76,18 @@
     <meta property="og:description" content="{{ pageDesc }}" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     <meta property="og:type" content="{{ 'article' if isProject else 'website' }}" />
-    {%- if isProject and thumb %}
-    <meta property="og:image" content="{{ site.url }}{{ thumb }}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    {#- the share image (design review step 6): a project's first figure, else the concept map at 1200x630 -#}
+    {%- set shareImg = ({ open: open, story: story, chapters: chapters, thumb: thumb } | firstFigure) if isProject else "" -%}
+    <meta property="og:image" content="{{ site.url }}{{ shareImg or '/assets/og-concept-map.png' }}" />
+    {%- if not shareImg %}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The concept map: resources, the projects that work on them, and the ecology they sit in." />
     {%- endif %}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ (story_title or title) if isProject else pageTitle }}" />
+    <meta name="twitter:description" content="{{ pageDesc }}" />
+    <meta name="twitter:image" content="{{ site.url }}{{ shareImg or '/assets/og-concept-map.png' }}" />
     <link rel="icon" href="/assets/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -116,6 +124,10 @@
         pins.js the owner's tools after it; the colour modes are for everyone. -#}
     <nav class="dock" data-dock aria-label="page options">
       <span class="dock__tools" data-dock-tools></span>
+      <span class="dock__board">
+        <button type="button" data-board="margins" title="the work in order, the notes in the margin">(margins)</button>
+        <button type="button" data-board="free" title="the boxes where Raghav put them, the notes as post-its">(free)</button>
+      </span>
       <span class="dock__modes">
         <button type="button" data-mode="light">(light)</button>
         <button type="button" data-mode="dark">(dark)</button>
@@ -127,8 +139,24 @@
       function mark() { bs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === (document.documentElement.dataset.mode || "light")); }); }
       bs.forEach(function (b) { b.addEventListener("click", function () { window.setTheme(b.dataset.mode); }); });
       document.addEventListener("themechange", mark); mark();
+      // the board: (margins), the work in order with the notes beside it (the default), or (free), his own
+      // arrangement of the boxes with the notes as post-its. Kept in localStorage "board", or ?board=free.
+      // margins.js and pins.js read <html data-board> and listen for "boardchange".
+      var root = document.documentElement, q = new URLSearchParams(location.search).get("board"), saved = "";
+      try { saved = localStorage.getItem("board") || ""; } catch (e) {}
+      root.dataset.board = (q || saved) === "free" ? "free" : "margins";
+      var bb = document.querySelectorAll(".dock__board [data-board]");
+      function markBoard() { bb.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.board === root.dataset.board); }); }
+      bb.forEach(function (b) { b.addEventListener("click", function () {
+        if (root.dataset.board === b.dataset.board) return;
+        root.dataset.board = b.dataset.board;
+        try { localStorage.setItem("board", b.dataset.board); } catch (e) {}
+        markBoard(); document.dispatchEvent(new Event("boardchange"));
+      }); });
+      markBoard();
     })()</script>
     <script src="/assets/js/city.js?v={{ v }}" defer></script>
+    <script src="/assets/js/margins.js?v={{ v }}" defer></script>
     <script src="/assets/js/pins.js?v={{ v }}" data-api="{{ site.thoughtsApi }}" defer></script>
     <script src="/assets/js/sets.js?v={{ v }}" defer></script>
     {%- endif %}
