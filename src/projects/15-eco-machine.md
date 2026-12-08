@@ -81,13 +81,6 @@ chapters:
     title: A landscape that treats water and waste
     plates:
       - { src: /assets/projects/eco-machine/14.jpg, w: 1280, h: 720, fig: fig.14, cap: "The site plan, 2020. Public wetlands as the buffer against the harbour, drainage networks on site, the treatment modules under the public ground, floating modules off the edge." }
-    strip:
-      fig: fig.15–17
-      cap: "At eye level. The terraced edge, the water plaza, the canal through the wetland."
-      items:
-        - { src: /assets/projects/eco-machine/15.jpg, w: 1800, h: 1012, cap: "The terraced edge. Public ground stepping down to the wetland, the treatment modules beneath it." }
-        - { src: /assets/projects/eco-machine/16.jpg, w: 1800, h: 1012, cap: "The water plaza. A ring over the wetland cell, the harbour beyond it." }
-        - { src: /assets/projects/eco-machine/17.jpg, w: 1800, h: 1012, cap: "The canal. A drain rebuilt as a planted channel through the site." }
 outcome:
   built: "Eco-Machine, a studio proposal. Thirty hectares of Mumbai's eastern waterfront as a chain of living infrastructure: wetlands as a flood buffer, treatment and waste-to-energy underground, public programmes above, floating modules collecting the harbour's waste; designed as a module that could repeat along the edge. L3 studio, Bachelor of Urban Design, CEPT University. November 2020."
   next: "The proposal set out the processes but never sized them: how much of 7,025 tonnes a day a wetland cell could take, or how much of a 2,142 mm monsoon thirty hectares could hold. Without those numbers it remains a set of ideas, and sizing them is what I would do next."
