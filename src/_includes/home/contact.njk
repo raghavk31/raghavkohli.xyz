@@ -1,0 +1,17 @@
+<footer class="contact" id="contact" role="contentinfo">
+  <div class="reveal" data-reveal>
+    <h2 class="eyebrow">(contact)</h2>
+    <div class="contact__row">
+      <div class="contact__main">
+        <a class="contact__email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="contact__cv" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+      </div>
+      <nav class="contact__links" aria-label="elsewhere">
+        {% if site.scholar %}<a href="{{ site.scholar }}">(scholar)</a>{% endif %}
+        {% if site.github %}<a href="{{ site.github }}">(github)</a>{% endif %}
+        {% if site.linkedin %}<a href="{{ site.linkedin }}">(linkedin)</a>{% endif %}
+      </nav>
+    </div>
+    <div class="contact__fine">&copy; {{ '' | year }} &middot; a working notebook, updated as things get made.</div>
+  </div>
+</footer>

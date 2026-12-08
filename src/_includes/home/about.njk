@@ -1,0 +1,153 @@
+<section class="about" id="about">
+  <div class="reveal" data-reveal>
+    <h2 class="eyebrow">(about)</h2>
+    {#- Raghav's own words: the quote 2026-11-30, the three paragraphs 2026-12-07. -#}
+    <blockquote class="about__quote">Making sense of things.<br>Making things that make sense.</blockquote>
+
+    <p class="about__body">
+      I&rsquo;m an urban designer by training. Over the past few years, my curiosity about cities
+      and the way they function has taken me across urban design, climate policy, entrepreneurship
+      and computation.
+    </p>
+    <p class="about__body">
+      I&rsquo;m currently interested in building solutions at the physical&ndash;digital
+      intersection of resource management. Starting with clean energy and solar, this means
+      understanding and building for the electricity grid.
+    </p>
+    <p class="about__body">
+      I enjoy getting to the bottom of how things work, exploring possibilities and building things
+      out of that understanding.
+    </p>
+
+    <div class="about__cvrow">
+    <button type="button" class="about__expand" aria-expanded="false" aria-controls="about-cv">
+      <span>full cv</span>
+      <svg class="about__chev" width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </button>
+    <a class="about__cvlink" href="/assets/Raghav_Kohli_CV.pdf">(cv)</a>
+    </div>
+
+    <div class="about__cv" id="about-cv">
+      <div class="about__cv-inner">
+        <div class="cv-sec">
+          <span class="eyebrow">(experience)</span>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Research and Product Consultant &middot; Resilience AI</span><span class="cv-year">Jun&ndash;Nov 2026</span></div>
+            <ul class="cv-bullets">
+              <li>Research and product for Resilience360, a climate and disaster risk platform, across its public-sector deployments: disaster management plans for 75 Gram Panchayats in Bihar, Tamil Nadu and Uttar Pradesh (UNICEF); heatwave vulnerability mapping in Delhi and Amravati (GIZ); and 36 Gram Panchayats in Wayanad and Alappuzha, Kerala.</li>
+              <li>Ran requirements assessments with BSES distribution engineers across three Delhi divisions (Sarita Vihar, Nizamuddin, New Friends Colony) and turned gaps in network visibility into product requirements.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Co-founder &middot; Perspectives</span><span class="cv-year">Mar 2025&ndash;May 2026</span></div>
+            <ul class="cv-bullets">
+              <li>Built a network for structured small-group conversations, online and in person, across Delhi and Bengaluru: 450+ conversations with 3,500+ people, grown by word of mouth.</li>
+              <li>Designed the format, onboarding and facilitation method, and used participant feedback to make product decisions.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Project Officer, Climate and Energy &middot; ICLEI South Asia</span><span class="cv-year">2023&ndash;2024</span></div>
+            <ul class="cv-bullets">
+              <li>Co-authored urban loss and damage strategies for Ahmedabad and Surat, presented in April 2024 to a high-level committee with the Union Minister of Housing and Urban Affairs; wrote Loss and Damage policy briefs for international climate negotiations.</li>
+              <li>Estimated missing resource indicators for Langkawi using census data, comparative city datasets and linear regression; contributed to Green City Action Plans for Penang, Langkawi, Kota Bharu and Kuching.</li>
+              <li>Prepared climate resilience action plans, GHG inventories and climate risk assessments for 10+ South Asian cities.</li>
+              <li>Led the Urban95 child-friendly cities assessment in Udaipur, turning fieldwork with children and caregivers into spatial design recommendations.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Climate Fellow &middot; National Institute of Urban Affairs, MoHUA</span><span class="cv-year">2022</span></div>
+            <ul class="cv-bullets">
+              <li>Co-authored <em>State of Cities</em>, a national report on climate action across 15 Indian cities published by MoHUA; led its sectoral emissions analysis, visualisation and storytelling.</li>
+              <li>Built a Nature-based Solutions toolkit of community-scale interventions adopted by urban local bodies; contributed to the Compendium of Good Climate Practices.</li>
+              <li>Helped organise the G20 Urban-20 India Forum, U20 Pathways and the National Youth Conclave, and helped build India Climate Dialogues, an expert series on urban decarbonisation.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Urban Design Consultant &middot; CCBA Designs</span><span class="cv-year">2021</span></div>
+            <ul class="cv-bullets">
+              <li>Drew station layouts and a station-area massing study for Pune Metro Line 3.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-sec">
+          <span class="eyebrow">(independent research)</span>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role"><a href="/work/solar-city/">Solar City</a> &middot; rooftop photovoltaic mapping, Vijayawada</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>Hand-counted every rooftop PV installation across 1,053 cells of 40 m in Singh Nagar, Vijayawada (63 installations, 30 solar water heaters), after a random sample of 283 roofs held only 2 with solar.</li>
+              <li>Ran two open PV detection models unchanged: none found more than 43% of installations (best F1 0.39), most false alarms were dark concrete roofs, and they found at most 12% of small systems. A small model trained on the site roughly doubled F1 (0.66 to 0.73 over five seeds) and found half the small systems. The models also found installations my own census had missed, so I am now studying detection uncertainty and what it means for distribution-network planning.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role"><a href="/work/feedback-city/">Feedback City</a> &middot; neighbourhood-scale coordination</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>Simulated a 600-flat housing society over a summer month in 15-minute steps (assumed data): coordinating EV charging, pumps and AC easing cut the worst peak from 123% to 109% of contract demand, with savings mostly from diesel and penalties.</li>
+              <li>Ran the same month through a signed, hash-chained ledger with residents who break promises; found that rule design (who gets suspended, whose sensors are trusted) mattered as much as the record.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role"><a href="/work/permutation-city/">Permutation City</a> &middot; generative urban design</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>A design sandbox combining McHarg-style environmental layers with evolutionary multi-objective optimisation (NSGA-II), so designers can compare climate-informed options and their trade-offs.</li>
+              <li>Validated its heat proxy against Landsat land surface temperature: agreement was weak at two Mumbai sites and negative (r = &minus;0.10) at Wadaj, Ahmedabad, which I document as a limitation.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role"><a href="/work/climate-code/">Climate Code India</a> &middot; open climate data tools</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>Built 16 public climate and energy data tools, one a day, in Python and Streamlit, each paired with a written analysis; they now run together as one explorer, from the country down to a 150 m city grid and a single building.</li>
+            </ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Sama &middot; distributed energy coordination (concept)</span><span class="cv-year">2026</span></div>
+            <ul class="cv-bullets">
+              <li>Peer-to-peer electricity exchange among prosumers, reframed after BSES fieldwork to put grid visibility first.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-sec">
+          <span class="eyebrow">(education)</span>
+          <div class="cv-item">
+            <div class="cv-head"><span class="cv-role">Bachelor of Urban Design &middot; CEPT University, Ahmedabad</span><span class="cv-year">2017&ndash;2022</span></div>
+            <ul class="cv-bullets">
+              <li>Thesis: <em>Reverse Effect</em>, a semester of fieldwork in Worli Koliwada, Mumbai, reading the fishing village&rsquo;s commons as a model for the city.</li>
+              <li>CEPT Student Excellence Award (studio: <em>Living Heritage</em>, 2019), a community co-design process with residents.</li>
+              <li>Relevant studios: Generative Design Techniques; Water Urbanism.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cv-sec">
+          <span class="eyebrow">(publications &amp; reports)</span>
+          <div class="cv-line"><span class="cv-key">2024</span><span class="cv-val"><em>Loss and damage resilience, planning and response strategy for Indian cities: Ahmedabad and Surat</em>, ICLEI South Asia. Co-author.</span></div>
+          <div class="cv-line"><span class="cv-key">2024</span><span class="cv-val">Green City Action Plans for Penang, Langkawi, Kota Bharu and Kuching, ICLEI. Contributor.</span></div>
+          <div class="cv-line"><span class="cv-key">2023</span><span class="cv-val"><em>State of Cities: Towards Low Carbon and Resilient Pathways</em>, NIUA and MoHUA. Co-author.</span></div>
+          <div class="cv-line"><span class="cv-key">2023</span><span class="cv-val"><em>Nature-based Solutions Toolkit for Urban Local Bodies</em>, NIUA. Contributor.</span></div>
+          <div class="cv-line"><span class="cv-key">2023</span><span class="cv-val"><em>Compendium of Good Climate Practices</em>, NIUA. Contributor.</span></div>
+          <div class="cv-line"><span class="cv-key">iclei</span><span class="cv-val">Climate Resilient City Action Plans for Ahmedabad, Surat and Vadodara (CapaCITIES) &middot; Urban Greening Policy for Ahmedabad, ICLEI South Asia.</span></div>
+        </div>
+
+        <div class="cv-sec">
+          <span class="eyebrow">(skills)</span>
+          <div class="cv-line"><span class="cv-key">quantitative</span><span class="cv-val">linear and logistic regression &middot; gradient descent &middot; regularisation and bias-variance &middot; PCA &middot; k-means clustering &middot; indicator development &middot; GHG inventories &middot; emissions analysis &middot; climate risk assessment</span></div>
+          <div class="cv-line"><span class="cv-key">geospatial &amp; ml</span><span class="cv-val">ArcGIS &middot; remote sensing &middot; aerial and satellite imagery &middot; computer vision model evaluation &middot; spatial sampling</span></div>
+          <div class="cv-line"><span class="cv-key">computational design</span><span class="cv-val">evolutionary multi-objective optimisation &middot; Rhino &middot; Grasshopper &middot; parametric and generative design</span></div>
+          <div class="cv-line"><span class="cv-key">programming &amp; tools</span><span class="cv-val">Python &middot; R &middot; Streamlit &middot; Flask &middot; GitHub &middot; Tableau &middot; Figma &middot; Adobe Creative Suite</span></div>
+          <div class="cv-line"><span class="cv-key">qualitative</span><span class="cv-val">ethnographic fieldwork &middot; participatory design &middot; survey design &middot; policy writing</span></div>
+        </div>
+
+        <div class="cv-sec">
+          <span class="eyebrow">(additional)</span>
+          <div class="cv-line"><span class="cv-key">courses</span><span class="cv-val">IBM Data Science Professional Certificate &middot; Esri, GIS for Climate Action &middot; TU Delft, circular systems &middot; Stanford GSB interpersonal dynamics intensive (T-Group) &middot; CS229 Machine Learning, Stanford lectures (self-study) &middot; earthen construction course, 2017</span></div>
+          <div class="cv-line"><span class="cv-key">engagement</span><span class="cv-val">Representative, G20 Urban-20 India Forum, 2023 &middot; Founder, Urban Informal Talk Series &middot; University of Pennsylvania computational design workshop</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

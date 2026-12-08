@@ -24,6 +24,11 @@
   if (!api) return;
   var key = ""; try { key = localStorage.getItem("thoughts-key") || ""; } catch (e) {}
   var owner = !!key, pins = [], wide = window.matchMedia("(min-width: 788px)");
+  // the homepage gallery (2026-12-08): his notes are not loose on the page there but placed in the white
+  // space of the group each speaks to (gallery.js); the projects keep the gallery's grid, so there are no
+  // boxes to arrange and no (free) board
+  var gallery = !!document.querySelector("[data-gallery]");
+  function postits() { return free() && !gallery; }
   // two layers: the front one over the page; the back one under its content (and over the city)
   var layer = document.createElement("div"), under = document.createElement("div");
   layer.className = "pins"; under.className = "pins pins--back";
@@ -157,6 +162,7 @@
   var margins = document.querySelector("[data-margins]"), marginsLoose = margins && margins.querySelector("[data-margins-loose]");
   function homeFor(p) {
     if (!margins) return null;
+    if (gallery) return marginsLoose;   // gallery.js sorts them into their groups
     var labels = String(p.body || "").match(/\(([^()]+)\)/g) || [];
     for (var i = labels.length - 1; i >= 0; i--) {
       var name = labels[i].slice(1, -1).split("·")[0].trim().toLowerCase();
@@ -179,7 +185,7 @@
     layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (el) { el.remove(); }); });
     if (margins) margins.querySelectorAll(".pin.mnote").forEach(function (el) { el.remove(); });
     pins.slice().sort(function (a, b) { return (a.z || 0) - (b.z || 0); }).forEach(function (p) {
-      var home = !free() && kindOf(p) === "note" && homeFor(p);
+      var home = !postits() && kindOf(p) === "note" && homeFor(p);
       if (home) home.appendChild(marginNote(p));
       else (styleOf(p).back ? under : layer).appendChild(pinEl(p));
     });
@@ -343,8 +349,8 @@
   function tool(label, title) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pin-add"; b.textContent = label; b.title = title;
     if (grid) tools.appendChild(b); return b; }
-  arr.hidden = !free();
-  ownerBoard = function () { if (!free() && arranging) arr.click(); arr.hidden = !free(); };
+  arr.hidden = !free() || gallery;
+  ownerBoard = function () { if (!free() && arranging) arr.click(); arr.hidden = !free() || gallery; };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { startAdding(null); if (draft) cancel(); } });
   document.addEventListener("click", function (e) {
     if (!adding || e.target.closest(".pin, .pin-add")) return;

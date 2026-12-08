@@ -1,0 +1,62 @@
+<!-- Project detail. Zooms open from the clicked card (progressive enhancement;
+     the card's href still deep-links to /work/<slug>/ when JS is off) -->
+<div class="pv" id="pv" aria-hidden="true">
+  <div class="pv__backdrop" data-pv-close></div>
+  <div class="pv__panel" role="dialog" aria-modal="true" aria-label="Project detail">
+    <div class="pv__bar">
+      <button type="button" class="pv__nav pv__back" data-pv-close>(&larr; selected work)</button>
+      {#- a story's bar: its one-line (meta) on the left, (close) esc on the right -#}
+      <span class="pv__barmeta" data-pv="meta"></span>
+      <span class="pv__barname" data-pv="name"></span>
+      <button type="button" class="pv__nav pv__close" data-pv-close>(close)<span class="pv__esc"> esc</span></button>
+    </div>
+    <div class="pv__body">
+      <span class="pv__qlabel">(the inquiry)</span>
+      <p class="pv__q" data-pv="question"></p>
+      <p class="pv__sub" data-pv="subtitle" hidden></p>
+      <div class="pv__meta">
+        <div><div class="lbl">(role)</div><div class="val" data-pv="role"></div></div>
+        <div><div class="lbl">(period)</div><div class="val" data-pv="period"></div></div>
+        <div><div class="lbl">(context)</div><div class="val" data-pv="context"></div></div>
+        <div><div class="lbl">(status)</div><div class="val" data-pv="status"></div></div>
+      </div>
+      <p class="pv__lead" data-pv="lead"></p>
+      <div class="pv__hero"><div class="fig" data-pv="mediaHero"></div></div>
+      <div class="pv__pair" data-pv-pair></div>
+      <div class="gallery pv__gallery" data-pv-gallery hidden></div>
+      <div class="pv__methodwrap" data-pv-methodwrap>
+        <span class="eyebrow">(method)</span>
+        <div class="pv__method" data-pv-method></div>
+      </div>
+      <a class="pv__next" href="#work" data-pv-close>
+        <span class="eyebrow">(next)</span>
+        <span class="pv__nextname" data-pv="next"></span>
+        <span class="pv__arrow">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script id="pvdata" type="application/json">
+{
+{%- for p in collections.projects %}
+  {{ p.url | dump | safe }}: {
+    "name": {{ p.data.title | dump | safe }},
+    "app": {{ (p.data.layout == "climate-code.njk") | dump | safe }},
+    "question": {{ p.data.question | dump | safe }},
+    "subtitle": {{ (p.data.subtitle or "") | dump | safe }},
+    "gallery": {{ (p.data.gallery or []) | dump | safe }},
+    "role": {{ p.data.role | dump | safe }},
+    "period": {{ p.data.period | dump | safe }},
+    "context": {{ p.data.context | dump | safe }},
+    "status": {{ p.data.status | dump | safe }},
+    "live": {{ (p.data.live or false) | dump | safe }},
+    "lead": {{ (p.data.lead or "") | dump | safe }},
+    "mediaHero": {{ (p.data.mediaHero or "") | dump | safe }},
+    "mediaPair": {{ (p.data.mediaPair or []) | dump | safe }},
+    "method": {{ (p.data.method or []) | dump | safe }},
+    "next": {{ (p.data.next or "") | dump | safe }}
+  }{% if not loop.last %},{% endif %}
+{%- endfor %}
+}
+</script>

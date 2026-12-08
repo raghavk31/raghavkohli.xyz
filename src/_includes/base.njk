@@ -120,14 +120,10 @@
     <script src="/assets/js/story.js?v={{ v }}" defer></script>
     <script src="/assets/js/main.js?v={{ v }}" defer></script>
     {%- if page.url == "/" %}
-    {#- the dock: the page's own controls at the foot of the screen. city.js puts the city's name first,
-        pins.js the owner's tools after it; the colour modes are for everyone. -#}
+    {#- the dock: the page's own controls at the foot of the screen. pins.js puts the owner's tools
+        first; the colour modes are for everyone. -#}
     <nav class="dock" data-dock aria-label="page options">
       <span class="dock__tools" data-dock-tools></span>
-      <span class="dock__board" hidden>
-        <button type="button" data-board="margins" title="the work in order, the notes in the margin">(margins)</button>
-        <button type="button" data-board="free" title="the boxes where Raghav put them, the notes as post-its">(free)</button>
-      </span>
       <span class="dock__modes">
         <button type="button" data-mode="light">(light)</button>
         <button type="button" data-mode="dark">(dark)</button>
@@ -139,28 +135,9 @@
       function mark() { bs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === (document.documentElement.dataset.mode || "light")); }); }
       bs.forEach(function (b) { b.addEventListener("click", function () { window.setTheme(b.dataset.mode); }); });
       document.addEventListener("themechange", mark); mark();
-      // the board: (margins), the work in order with the notes beside it (the default), or (free), his own
-      // arrangement of the boxes with the notes as post-its. Kept in localStorage "board", or ?board=free.
-      // margins.js and pins.js read <html data-board> and listen for "boardchange". Only with the owner key
-      // (localStorage "thoughts-key"): visitors always get (margins) and never see the switch.
-      var root = document.documentElement, q = new URLSearchParams(location.search).get("board"), saved = "", owner = false;
-      try { saved = localStorage.getItem("board") || ""; owner = !!localStorage.getItem("thoughts-key"); } catch (e) {}
-      root.dataset.board = owner && (q || saved) === "free" ? "free" : "margins";
-      if (owner) document.querySelector(".dock__board").hidden = false;
-      var bb = document.querySelectorAll(".dock__board [data-board]");
-      function markBoard() { bb.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.board === root.dataset.board); }); }
-      bb.forEach(function (b) { b.addEventListener("click", function () {
-        if (root.dataset.board === b.dataset.board) return;
-        root.dataset.board = b.dataset.board;
-        try { localStorage.setItem("board", b.dataset.board); } catch (e) {}
-        markBoard(); document.dispatchEvent(new Event("boardchange"));
-      }); });
-      markBoard();
     })()</script>
-    <script src="/assets/js/city.js?v={{ v }}" defer></script>
-    <script src="/assets/js/margins.js?v={{ v }}" defer></script>
+    <script src="/assets/js/gallery.js?v={{ v }}" defer></script>
     <script src="/assets/js/pins.js?v={{ v }}" data-api="{{ site.thoughtsApi }}" defer></script>
-    <script src="/assets/js/sets.js?v={{ v }}" defer></script>
     {%- endif %}
   </body>
 </html>

@@ -185,6 +185,9 @@ module.exports = function (eleventyConfig) {
   });
 
   // The slug of a project url ("/work/solar-city/" → "solar-city")
+  // the homepage gallery steps through a project's covers (gallery.js): only those whose crop is on disk, so a
+  // cover listed but never made (scripts/prep-covers.py) is skipped rather than asked for and missing
+  eleventyConfig.addFilter("onDisk", (urls) => (urls || []).filter((u) => require("fs").existsSync(require("path").join(__dirname, "src", u))));
   eleventyConfig.addFilter("slugOf", (url) => String(url || "").replace(/^\/work\//, "").replace(/\/$/, ""));
 
   // Fixed decimals that keep their trailing zero ("1.60"), unlike `round`
