@@ -89,6 +89,22 @@
     }
     if (!moved(n) && back) { if (back.nextSibling && back.nextSibling.nodeType === 3) back.nextSibling.remove(); back.remove(); }
   }
+  // a point on the gallery (px from its top-left) -> where a note there is kept: the group whose label is the
+  // last one above it, and x, y in thousandths of the grid's width from that label
+  function spotAt(left, top) {
+    var W = gallery.clientWidth;
+    var labs = Array.prototype.slice.call(gallery.querySelectorAll(".gal__label[data-label]"));
+    var lab = labs.filter(function (l) { return l.offsetTop <= top + 7; }).pop() || labs[0];
+    var g = lab.getAttribute("data-label");
+    return { anchor: "gal:" + g.slice(1, -1), x: Math.round(left / W * U * 10) / 10, y: Math.round((top - lab.offsetTop) / W * U * 10) / 10 };
+  }
+  // a new note (pins.js): kept where he clicked on the gallery, as a moved note is, so it is a sticky there
+  // from the start and not a loose one in the notebook
+  window.gallerySpot = function (pageX, pageY) {
+    var g = gallery.getBoundingClientRect(), W = gallery.clientWidth;
+    var left = Math.max(0, Math.min(W - 203, pageX - (g.left + scrollX))), top = Math.max(0, pageY - (g.top + scrollY));
+    return spotAt(left, top);
+  };
   function save(n, f) {
     return window.pinPlace(n.dataset.id, f).then(function (pin) {
       n.dataset.anchor = pin.anchor; n.dataset.gx = pin.x; n.dataset.gy = pin.y; layout();
@@ -99,7 +115,8 @@
     e.preventDefault(); e.stopPropagation();
     save(a.closest(".mnote"), { anchor: "top" });
   }, true);
-  gallery.addEventListener("pointerdown", function (e) {
+  // from the gallery, or from the notebook under it (a note saved before it knew where it was), onto the gallery
+  body.addEventListener("pointerdown", function (e) {
     var n = e.target.closest(".mnote");
     if (!n || !window.pinPlace || !wide.matches || e.button !== 0) return;
     if (e.target.closest("a, button, textarea, input, label, .grip") || n.classList.contains("is-editing")) return;
@@ -126,17 +143,13 @@
       if (!going) return;
       n.dataset.dragged = "1"; setTimeout(function () { delete n.dataset.dragged; }, 80);
       // the group it now belongs to: the last label above where it was dropped
-      var top = parseFloat(n.style.top), left = parseFloat(n.style.left), W = gallery.clientWidth;
-      var labs = Array.prototype.slice.call(gallery.querySelectorAll(".gal__label[data-label]"));
-      var lab = labs.filter(function (l) { return l.offsetTop <= top + 7; }).pop() || labs[0];
-      var g = lab.getAttribute("data-label");
-      save(n, { anchor: "gal:" + g.slice(1, -1), x: Math.round(left / W * U * 10) / 10, y: Math.round((top - lab.offsetTop) / W * U * 10) / 10 });
+      save(n, spotAt(parseFloat(n.style.left), parseFloat(n.style.top)));
     }
     n.setPointerCapture(e.pointerId);
     n.addEventListener("pointermove", move); n.addEventListener("pointerup", up); n.addEventListener("pointercancel", up);
   });
   // the click a drag ends with is not a click on the note
-  gallery.addEventListener("click", function (e) {
+  body.addEventListener("click", function (e) {
     var n = e.target.closest(".mnote"); if (n && n.dataset.dragged) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 
