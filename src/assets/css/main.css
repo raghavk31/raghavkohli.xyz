@@ -1634,7 +1634,7 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(-
 .gal__rbtn:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px;}
 
 /* ---- the grid ---- */
-.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:21px;row-gap:var(--row);align-items:start;}
+.gal{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:21px;row-gap:var(--row);align-items:start;}
 .gal__label{grid-column:1 / -1;margin-top:calc(var(--sec) - var(--row));margin-bottom:calc(21px - var(--row));}
 .gal__label:first-child{margin-top:0;}
 .look-b .gal__label{padding-top:10.5px;border-top:1px solid var(--line);}
@@ -1724,7 +1724,7 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 .look-b .ex__link{display:flex;flex-direction:column;}
 .look-b .ex__cap{order:-1;margin:0 0 10.5px;display:block;}
 .look-b .ex__n{display:none;}
-.look-b .ex__name{font-weight:400;}
+.look-b .ex__name{font-weight:500;}
 .look-b .ex__desc{display:block;}
 .look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type){aspect-ratio:4 / 3;}
 .look-b .ex__frame:not(.ex__frame--row):not(.ex__frame--type) .ex__pic{position:absolute;inset:0;}
@@ -1770,9 +1770,9 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 /* his notes in the gallery's white space (gallery.js, 2026-12-08): each in the cells at the end of the group it
    speaks to, or a strip under the group's work on smaller screens. Sticky notes of the paper's own colour a
    shade deeper, so they sit in the page rather than on it; every other one a little across its cell. */
-.gal__slot .mnote,.gal__strip .mnote{position:relative;width:min(100%,203px);max-width:none;padding:12.25px 14px 14px;
+.gal__slot .mnote,.gal__strip .mnote,.gal > .mnote{position:relative;width:min(100%,203px);max-width:none;padding:12.25px 14px 14px;
   background:var(--paper-2);color:var(--ink-2);box-shadow:0 1px 2px rgba(28,27,24,.05);transform:rotate(-.5deg);}
-.gal__slot .mnote:nth-child(even),.gal__strip .mnote:nth-child(even){margin-left:auto;transform:rotate(.6deg);
+.gal__slot .mnote:nth-child(even),.gal__strip .mnote:nth-child(even),.gal > .mnote.is-placed:nth-child(even){margin-left:auto;transform:rotate(.6deg);
   background:color-mix(in srgb, var(--paper-2), var(--ink) 3%);}
 .gal__strip .mnote:nth-child(even){margin-left:0;}
 .gal__slot .mnote + .mnote{margin-top:14px;}
@@ -1781,3 +1781,18 @@ html:not([data-mode="dark"]):not([data-mode="random"]) .ex__frame img{mix-blend-
 :root[data-theme="dark"] .gal__slot .mnote,:root[data-theme="dark"] .gal__strip .mnote{box-shadow:none;}
 @media (max-width:717px){ .gal__strip .mnote{width:calc(50% - 10.5px);} }
 @media (prefers-reduced-motion:reduce){ .gal__slot .mnote,.gal__strip .mnote{transform:none;} }
+/* a note he has moved sits where he dropped it (gallery.js); with the owner key, on a wide screen, any note
+   can be picked up */
+.gal > .mnote.is-placed{position:absolute;z-index:3;width:203px;margin:0;}
+@media (min-width:1180px){
+  .gal .mnote:has(.pin__tools){cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;}
+  .gal .mnote.is-dragging{cursor:grabbing;z-index:5;transform:none;box-shadow:0 7px 21px -7px rgba(28,27,24,.18);}
+}
+.gal .mnote [data-unplace]{white-space:nowrap;}
+
+/* his highlights, on any page (marks.js): a highlighter's stroke, not a box */
+mark.hl{background:rgba(250,214,90,.42);color:inherit;padding:0 .06em;margin:0 -.06em;border-radius:1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+:root[data-theme="dark"] mark.hl{background:rgba(250,214,90,.24);}
+.marks-ui{position:absolute;z-index:60;}
+.marks-ui button{font:400 var(--fs-cap)/1 var(--nh);letter-spacing:.02em;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:5px 8px;cursor:pointer;}
+.marks-ui button:hover{border-color:var(--ink);}

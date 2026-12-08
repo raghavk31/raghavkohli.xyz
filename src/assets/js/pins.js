@@ -176,6 +176,9 @@
     el.className = "pin mnote"; el.dataset.id = p.id;
     var bodyTop = margins.getBoundingClientRect().top + scrollY;
     el.dataset.y = Math.max(0, Math.round(p.y * S - bodyTop));
+    // where he put it on the homepage gallery, if he has moved it there (gallery.js): "gal:<group>", and
+    // x, y in thousandths of the grid's width from the group's label
+    el.dataset.anchor = p.anchor || "top"; el.dataset.gx = p.x; el.dataset.gy = p.y;
     el.innerHTML = (p.images || []).map(function (i) { return '<img src="' + api + "/images/" + i + '" alt="" loading="lazy" />'; }).join("") +
       (p.body ? "<p>" + esc(p.body) + "</p>" : "") + toolsFor(p);
     el.querySelectorAll("img").forEach(function (im) { im.addEventListener("load", function () { if (window.layoutMargins) window.layoutMargins(); }); });
@@ -327,6 +330,15 @@
   });
 
   if (!owner) return;
+
+  // the homepage gallery moves a note (gallery.js): it saves where he dropped it as anchor, x and y
+  window.pinPlace = function (id, f) {
+    var p = byId(id); if (!p) return Promise.reject(new Error("no such note"));
+    var old = { anchor: p.anchor, x: p.x, y: p.y };
+    Object.assign(p, f);
+    return send("PUT", "/pins/" + id, JSON.stringify(f), "application/json")
+      .then(function (j) { pins[pins.indexOf(p)] = j.pin; return j.pin; }, function (err) { Object.assign(p, old); throw new Error(keyErr(err)); });
+  };
 
   // ---------- the owner's tools ----------
   var tools = document.querySelector("[data-dock-tools]") || document.body, draft = null, adding = null;

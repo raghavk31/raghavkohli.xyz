@@ -52,3 +52,14 @@ CREATE TABLE IF NOT EXISTS ai_usage (
   n    INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS ai_usage_day ON ai_usage (day);
+
+-- his highlights on the site's pages (marks.js; migrations/0006-marks.sql)
+CREATE TABLE IF NOT EXISTS marks (
+  id       TEXT PRIMARY KEY,
+  page     TEXT NOT NULL,
+  quote    TEXT NOT NULL,
+  prefix   TEXT,
+  suffix   TEXT,
+  created  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS marks_page ON marks (page);
