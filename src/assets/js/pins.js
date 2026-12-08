@@ -343,7 +343,7 @@
   // ---------- the owner's tools ----------
   var tools = document.querySelector("[data-dock-tools]") || document.body, draft = null, adding = null;
   var adds = {};
-  [["note", "(+ note)", "a black post-it"], ["image", "(+ image)", "a png, a picture or a symbol, as it is"], ["text", "(+ text)", "words at your size and colour"]].forEach(function (a) {
+  [["note", "(+ note)", gallery ? "a sticky note" : "a black post-it"], ["image", "(+ image)", "a png, a picture or a symbol, as it is"], ["text", "(+ text)", "words at your size and colour"]].forEach(function (a) {
     var b = document.createElement("button"); b.type = "button"; b.className = "pin-add"; b.textContent = a[1];
     b.title = a[2] + ": click, then click a spot on the page";
     b.addEventListener("click", function (e) { e.stopPropagation(); startAdding(adding === a[0] ? null : a[0]); });
@@ -372,9 +372,11 @@
     var spot = place(e.pageX, e.pageY);
     if (k === "image") return pickImages(spot);
     draft = Object.assign({ id: "draft", kind: k, body: "", images: [], style: k === "text" ? { size: 48, color: "ink" } : {}, w: DEF[k], z: maxZ() + 1 }, spot);
-    var el = pinEl(draft); layer.appendChild(el); position();
+    // on the gallery a new note is drawn as the notes already there (paper sticky, not the black post-it)
+    var el = gallery && k === "note" ? draftNote() : pinEl(draft); layer.appendChild(el); position();
     (k === "text" ? editText : editNote)(el, draft);
   }, true);
+  function draftNote() { var el = document.createElement("div"); el.className = "pin mnote is-draft"; el.dataset.id = "draft"; return el; }
   function maxZ() { return pins.reduce(function (m, p) { return Math.max(m, p.z || 0); }, 0); }
   function cancel() { var el = layer.querySelector('[data-id="draft"]'); if (el) el.remove(); draft = null; }
   function saved(p, j) { if (p === draft) { draft = null; pins.push(j.pin); } else pins[pins.indexOf(p)] = j.pin; render(); }
