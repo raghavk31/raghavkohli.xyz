@@ -26,7 +26,7 @@ def settle(page):
     y = 0
     while y < h:
         page.evaluate(f"window.scrollTo(0, {y})")
-        time.sleep(0.12)
+        time.sleep(0.4)   # the reveal shows a figure 300ms after scrolling stops
         y += 600
         h = page.evaluate("document.documentElement.scrollHeight")
     page.evaluate("window.scrollTo(0, 0)")

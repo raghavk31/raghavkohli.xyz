@@ -70,7 +70,7 @@ function defs(list) {
 function nodeOpen(item, kind) {
   const n = count[item.id] || 0;
   return `<g class="eco__node eco__node--${kind}${item.lead ? " eco__node--lead" : ""}" data-topic="${item.id}" role="button" tabindex="0" aria-pressed="false" ` +
-         `aria-label="${esc(item.label)}: ${n} ${n === 1 ? "project" : "projects"}"${item.note ? ` data-note="${esc(item.note)}"` : ""}>`;
+         `aria-label="${esc(item.label)} ${n < 10 ? "0" + n : n} ${n === 1 ? "project" : "projects"}"${item.note ? ` data-note="${esc(item.note)}"` : ""}>`;
 }
 
 // a label set on its wire: a paper chip (no outline) hides the wire under the words; it fills on

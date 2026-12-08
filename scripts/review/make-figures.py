@@ -67,9 +67,10 @@ def census(src):
     X = lambda e: 20 + (e - x0) * s
     Y = lambda n: 20 + (y1 - n) * s
     b = []
-    for c in cells:
-        b.append(f'<rect x="{X(float(c["core_minx"])):.1f}" y="{Y(float(c["core_maxy"])):.1f}" width="{40 * s:.1f}" height="{40 * s:.1f}" '
-                 f'style="fill:none;stroke:var(--line);stroke-width:1"/>')
+    # every cell as one path (a square each), so 1,053 cells stay a few kilobytes
+    cw = f"{40 * s:.1f}"
+    d = "".join(f'M{X(float(c["core_minx"])):.1f} {Y(float(c["core_maxy"])):.1f}h{cw}v{cw}h-{cw}z' for c in cells)
+    b.append(f'<path d="{d}" style="fill:none;stroke:var(--line);stroke-width:1"/>')
     for e, n in pts:
         b.append(f'<circle cx="{X(e):.1f}" cy="{Y(n):.1f}" r="3" style="{INK}"/>')
     # a 200 m scale bar, bottom left

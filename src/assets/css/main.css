@@ -1740,3 +1740,6 @@ a.index__link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .dock{position:static;justify-content:flex-end;flex-wrap:wrap;padding:0 var(--gutter) 28px;margin:0;}
   .dock button,.dock .city-pick{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;}
 }
+/* the counts are buttons now (step 3): 24px tall at least, so a finger or a pointer finds each one */
+.work__count{min-height:24px;padding:3px 0;}
+.work__index{gap:2px;}
