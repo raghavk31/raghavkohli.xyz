@@ -4,7 +4,7 @@
 //   kind     project | set (several plans as one exhibit) | type (no picture yet: the question, set in type)
 //   title    the project's `title` (src/projects/*.md) or the set's (src/_data/sets.js)
 //   imgs     keys of src/_data/homeImages.json (scripts/make-home-images.py makes them). Several = a row of them.
-//   info     the line under its name: place · years · kind of work, in that order, every time. Years run open
+//   info     the line under its name: place · years · kind of work, in that order (a part may be left out). Years run open
 //            ("2026–") while the work goes on; the kind keeps the facts straight (Feedback City is a
 //            simulation, not a deployment). From each project's desc, period, role and status.
 //   group    a section row: the group's (label), the same groups as src/_data/groups.js
@@ -19,7 +19,7 @@ const P = (title, imgs, info) => ({ kind: "project", title, imgs, info });
 
 const items = [
   { group: "(code & systems)" },
-  P("Feedback City", ["feedback-city"], ["Delhi NCR", "2026–", "Simulation"]),          // [confirm] place: the lead says "around Delhi"
+  P("Feedback City", ["feedback-city"], ["2026–", "Simulation"]),                       // no place for now (his call)
   P("Solar City", ["solar-city-1", "solar-city-2", "solar-city-3"], ["Vijayawada", "2026–", "Research"]),
   P("Permutation City", ["permutation-city"], ["Five Indian sites", "2026–", "Computation"]),
   P("Climate Code", ["climate-code"], ["World, city, household", "2026", "Tools"]),     // [confirm] place

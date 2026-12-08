@@ -119,6 +119,8 @@
 
     <script src="/assets/js/story.js?v={{ v }}" defer></script>
     <script src="/assets/js/main.js?v={{ v }}" defer></script>
+    {#- his highlights (marks.js): off until the worker has /marks (migrations/0006-marks.sql + wrangler deploy); then:
+    <script src="/assets/js/marks.js?v={{ v }}" data-api="{{ site.thoughtsApi }}" defer></script> #}
     {%- if page.url == "/" %}
     {#- the dock: the page's own controls at the foot of the screen. pins.js puts the owner's tools
         first; the colour modes are for everyone. -#}

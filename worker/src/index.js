@@ -54,7 +54,7 @@ export default {
     // Climate Code's population grid: Meta's HRSL, read a window at a time (hrsl.js)
     if (url.pathname.startsWith("/hrsl/")) return hrsl(req, url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-    const m = url.pathname.match(/^\/(thoughts|layout|images|pins)(?:\/([A-Za-z0-9_-]+))?\/?$/);
+    const m = url.pathname.match(/^\/(thoughts|layout|images|pins|marks)(?:\/([A-Za-z0-9_-]+))?\/?$/);
     if (!m) return json({ error: "not found" }, 404);
     const route = m[1], id = m[2];
 
@@ -158,6 +158,33 @@ export default {
         "INSERT INTO layout (id, x, y, w, z, updated) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET x = excluded.x, y = excluded.y, w = excluded.w, z = excluded.z, updated = excluded.updated"
       ).bind(id, pos.x, pos.y, pos.w, pos.z, Date.now()).run();
       return json({ layout: pos });
+    }
+
+    /* ---------- marks: his highlights on the site's pages (marks.js) ---------- */
+    // GET /marks?page=/work/solar-city/ for everyone; POST and DELETE /marks/<id> with the owner key
+    if (route === "marks" && req.method === "GET" && !id) {
+      const page = cleanPage(url.searchParams.get("page"));
+      if (!page) return json({ marks: [] });
+      const { results } = await env.DB.prepare("SELECT id, page, quote, prefix, suffix, created FROM marks WHERE page = ? ORDER BY created").bind(page).all();
+      return json({ marks: results });
+    }
+    if (route === "marks" && (req.method === "POST" && !id || req.method === "DELETE" && id)) {
+      if (!ownerHeader()) return json({ error: "no" }, 403);
+      if (req.method === "DELETE") {
+        const r = await env.DB.prepare("DELETE FROM marks WHERE id = ?").bind(id).run();
+        return json({ deleted: r.meta.changes > 0 });
+      }
+      let data;
+      try { data = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+      const flat = (v, max) => String(v || "").replace(/\s+/g, " ").slice(0, max);
+      const mark = {
+        id: newId(), page: cleanPage(data.page), quote: flat(data.quote, 2000).trim(),
+        prefix: flat(data.prefix, 64) || null, suffix: flat(data.suffix, 64) || null, created: Date.now(),
+      };
+      if (!mark.page || !mark.quote) return json({ error: "nothing to highlight" }, 400);
+      await env.DB.prepare("INSERT INTO marks (id, page, quote, prefix, suffix, created) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(mark.id, mark.page, mark.quote, mark.prefix, mark.suffix, mark.created).run();
+      return json({ mark }, 201);
     }
 
     /* ---------- pins: notes on the homepage's empty spaces ---------- */
@@ -285,6 +312,12 @@ function pinStyle(s) {
 }
 
 
+
+// a page of the site, as its path: /, /thoughts/, /work/solar-city/
+function cleanPage(v) {
+  const p = String(v || "").split(/[?#]/)[0].slice(0, 200);
+  return /^\/[a-z0-9/_-]*$/i.test(p) ? p : null;
+}
 
 function newId() {
   // time-sortable, URL-safe: base36 time + 8 random chars

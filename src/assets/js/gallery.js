@@ -3,7 +3,10 @@
    homeGallery.noteGroups ([data-note-groups]), else by a label in it naming a group or a project, else it
    stays in the notebook. On a wide screen a group's notes share out over the white cells the look leaves
    at the group's end ([data-slot][data-group]); narrower, or where a look has no such cells, they sit in a
-   strip under the group's work. pins.js calls window.layoutMargins() whenever it re-renders them. */
+   strip under the group's work. pins.js calls window.layoutMargins() whenever it re-renders them.
+   He can move a note (with the owner key, on a wide screen): dragged, it stays where he dropped it, kept
+   as "gal:<group>" and x, y in thousandths of the grid's width from that group's label, so it holds its
+   place beside the work at any width; narrower it joins that group's strip. (back to its group) undoes it. */
 (function () {
   "use strict";
   var body = document.querySelector("[data-margins]");
@@ -14,7 +17,11 @@
   var map = {}; try { map = JSON.parse((body.querySelector("[data-note-groups]") || {}).textContent || "{}"); } catch (e) {}
   var groups = Array.prototype.slice.call(gallery.querySelectorAll("[data-label]")).map(function (h) { return h.getAttribute("data-label"); });
 
+  var U = 1000;
+  function moved(n) { return /^gal:/.test(n.dataset.anchor || ""); }
+  function labelOf(g) { return gallery.querySelector('.gal__label[data-label="' + g.replace(/"/g, '\\"') + '"]'); }
   function groupOf(n) {
+    if (moved(n)) { var g = "(" + n.dataset.anchor.slice(4) + ")"; if (labelOf(g)) return g; }
     if (map[n.dataset.id]) return map[n.dataset.id];
     var labels = (n.textContent || "").toLowerCase().match(/\(([^()]+)\)/g) || [];
     for (var i = 0; i < labels.length; i++) {
@@ -35,12 +42,24 @@
   function layout() {
     if (!book) return;
     // everything back to the notebook first, in the order he placed them down the page
-    gallery.querySelectorAll("[data-slot] > .mnote, .gal__strip > .mnote").forEach(function (n) { book.appendChild(n); });
+    gallery.querySelectorAll("[data-slot] > .mnote, .gal__strip > .mnote, .gal > .mnote").forEach(function (n) {
+      n.classList.remove("is-placed"); n.style.left = n.style.top = ""; book.appendChild(n); });
     gallery.querySelectorAll(".gal__strip").forEach(function (s) { s.remove(); });
     var notes = Array.prototype.slice.call(book.querySelectorAll(":scope > .mnote"));
     notes.sort(function (a, b) { return (+a.dataset.y || 0) - (+b.dataset.y || 0); });
-    var by = {};
-    notes.forEach(function (n) { var g = groupOf(n); if (g) (by[g] = by[g] || []).push(n); else book.appendChild(n); });
+    var by = {}, W = gallery.clientWidth;
+    notes.forEach(function (n) {
+      var g = groupOf(n);
+      // a note he moved, on a wide screen: where he dropped it
+      if (g && moved(n) && wide.matches) {
+        var lab = labelOf(g);
+        n.classList.add("is-placed");
+        n.style.left = (+n.dataset.gx || 0) * W / U + "px";
+        n.style.top = lab.offsetTop + (+n.dataset.gy || 0) * W / U + "px";
+        gallery.appendChild(n); return;
+      }
+      if (g) (by[g] = by[g] || []).push(n); else book.appendChild(n);
+    });
     Object.keys(by).forEach(function (g) {
       var cells = wide.matches ? Array.prototype.slice.call(gallery.querySelectorAll('[data-slot][data-group="' + g.replace(/"/g, '\\"') + '"]')) : [];
       if (cells.length) {
@@ -57,7 +76,69 @@
     });
     gallery.querySelectorAll("[data-slot]").forEach(function (s) { s.classList.toggle("has-notes", !!s.querySelector(".mnote")); });
     book.classList.toggle("is-empty", !book.querySelector(":scope > .mnote"));
+    if (window.pinPlace) gallery.querySelectorAll(".mnote").forEach(ownerTools);
   }
+
+  // ---------- his hand: drag a note anywhere on the gallery (owner only, wide screens) ----------
+  function ownerTools(n) {
+    var tools = n.querySelector(".pin__tools");
+    var back = n.querySelector("[data-unplace]");
+    if (moved(n) && tools && !back) {
+      back = document.createElement("a"); back.href = "#"; back.setAttribute("data-unplace", ""); back.textContent = "(back to its group)";
+      tools.insertBefore(back, tools.firstChild); tools.insertBefore(document.createTextNode(" "), back.nextSibling);
+    }
+    if (!moved(n) && back) { if (back.nextSibling && back.nextSibling.nodeType === 3) back.nextSibling.remove(); back.remove(); }
+  }
+  function save(n, f) {
+    return window.pinPlace(n.dataset.id, f).then(function (pin) {
+      n.dataset.anchor = pin.anchor; n.dataset.gx = pin.x; n.dataset.gy = pin.y; layout();
+    }, function (err) { alert("could not move it: " + err.message); layout(); });
+  }
+  gallery.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-unplace]"); if (!a || !window.pinPlace) return;
+    e.preventDefault(); e.stopPropagation();
+    save(a.closest(".mnote"), { anchor: "top" });
+  }, true);
+  gallery.addEventListener("pointerdown", function (e) {
+    var n = e.target.closest(".mnote");
+    if (!n || !window.pinPlace || !wide.matches || e.button !== 0) return;
+    if (e.target.closest("a, button, textarea, input, label, .grip") || n.classList.contains("is-editing")) return;
+    var g0 = gallery.getBoundingClientRect(), r = n.getBoundingClientRect();
+    var ox = r.left - g0.left, oy = r.top - g0.top, sx = e.clientX, sy = e.clientY, going = false;
+    function move(ev) {
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!going) {
+        if (Math.hypot(dx, dy) < 4) return;
+        going = true;
+        // out of its cell or strip and onto the gallery, where it is now
+        n.classList.add("is-placed", "is-dragging"); gallery.appendChild(n);
+        n.style.left = ox + "px"; n.style.top = oy + "px";
+      }
+      var g = gallery.getBoundingClientRect(), W = gallery.clientWidth, pitch = (W + 21) / 12;
+      var left = ox + dx + (g0.left - g.left), top = oy + dy + (g0.top - g.top);
+      // its left edge comes to a column when it is near one (alt lets go)
+      if (!ev.altKey) { var c = Math.round(left / pitch) * pitch; if (Math.abs(c - left) < 12) left = c; }
+      n.style.left = left + "px"; n.style.top = top + "px";
+    }
+    function up() {
+      n.removeEventListener("pointermove", move); n.removeEventListener("pointerup", up); n.removeEventListener("pointercancel", up);
+      n.classList.remove("is-dragging");
+      if (!going) return;
+      n.dataset.dragged = "1"; setTimeout(function () { delete n.dataset.dragged; }, 80);
+      // the group it now belongs to: the last label above where it was dropped
+      var top = parseFloat(n.style.top), left = parseFloat(n.style.left), W = gallery.clientWidth;
+      var labs = Array.prototype.slice.call(gallery.querySelectorAll(".gal__label[data-label]"));
+      var lab = labs.filter(function (l) { return l.offsetTop <= top + 7; }).pop() || labs[0];
+      var g = lab.getAttribute("data-label");
+      save(n, { anchor: "gal:" + g.slice(1, -1), x: Math.round(left / W * U * 10) / 10, y: Math.round((top - lab.offsetTop) / W * U * 10) / 10 });
+    }
+    n.setPointerCapture(e.pointerId);
+    n.addEventListener("pointermove", move); n.addEventListener("pointerup", up); n.addEventListener("pointercancel", up);
+  });
+  // the click a drag ends with is not a click on the note
+  gallery.addEventListener("click", function (e) {
+    var n = e.target.closest(".mnote"); if (n && n.dataset.dragged) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   var t = null;
   window.layoutMargins = function (ms) { clearTimeout(t); t = setTimeout(layout, ms == null ? 60 : ms); };
