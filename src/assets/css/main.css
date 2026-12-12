@@ -50,7 +50,7 @@
   --fs-body:16px;     /* body */
   --fs-lead:20px;     /* project titles, section heads on project pages, lead text */
   --fs-h1:36px;       /* page headings, the contact email */
-  --fs-display:52px;  /* a project page's question */
+  --fs-display:46px;  /* a project page's question */
   --lh-body:1.5;
   --lh-cap:1.4;
 }
@@ -589,7 +589,7 @@ body.note-open{overflow:hidden;}
   max-width:980px;margin:0 auto;padding:clamp(42px,8vw,96.25px) var(--gutter) clamp(78.75px,12vw,131.25px);}
 .detail__back{font-weight:500;display:inline-block;margin-bottom:clamp(35px,6vw,56px);font-family:var(--mono);font-size:var(--t-mono);letter-spacing:.04em;color:var(--mute);font-variant-numeric:tabular-nums;}
 .detail__qlabel{font-weight:500;display:block;font-family:var(--mono);font-size:var(--t-mono);letter-spacing:.04em;color:var(--faint-2);font-variant-numeric:tabular-nums;}
-.detail__q{font-family:var(--serif);font-weight:400;font-size:var(--t-serif);line-height:1.16;letter-spacing:-0.01em;color:var(--ink);margin:22.75px 0 0;max-width:15em;}
+.detail__q{font-family:var(--serif);font-weight:300;font-size:var(--t-serif);line-height:1.16;letter-spacing:-0.01em;color:var(--ink);margin:22.75px 0 0;max-width:15em;}
 /* the head: deck + lead on the left, the project's facts right-aligned against the content edge.
    Same register as the homepage masthead's .work__index, which is where this pattern comes from. */
 .detail__head{display:flex;align-items:flex-start;justify-content:space-between;
@@ -1663,7 +1663,7 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(-
 /* the caption: a number and the name, what it is only where it matters */
 .ex__cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;margin-top:10.5px;line-height:1.35;}
 .ex__n{font-size:var(--fs-cap);color:var(--mute);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
-.ex__name{font-size:var(--fs-sm);font-weight:500;letter-spacing:-.005em;color:var(--ink);}
+.ex__name{font-size:15.75px;font-weight:600;letter-spacing:-.005em;color:var(--ink);}
 .ex__desc{flex-basis:100%;font-size:var(--fs-cap);color:var(--mute);}
 .ex__desc{display:none;}
 
