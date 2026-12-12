@@ -7,10 +7,10 @@ topics: [energy]
 card: M
 qsize: 19.25px
 fig: 1,053 cells · 63 installations
-role: research · census · python
+role: Research · Census · Python
 period: 2026, ongoing
-context: singh nagar · vijayawada · 1.52 sq km · drone imagery
-status: rung one done · write-up in draft
+context: Singh Nagar · Vijayawada · 1.52 sq km · Drone imagery
+status: Rung one done · Write-up in draft
 live: true
 date: 2026-11-27
 # Covers drawn by scripts/make-research-covers.py from the public cell-level census, so no single

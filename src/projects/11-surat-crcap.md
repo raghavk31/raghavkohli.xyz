@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.26 · every hazard against every fragile system
-role: co-author · sector strategies · book design
+role: Co-author · Sector strategies · Book design
 period: 2024–2025
-context: surat · c40 cities · iclei south asia
-status: published · june 2025
+context: Surat · C40 Cities · ICLEI South Asia
+status: Published · June 2025
 live: false
 date: 2025-06-01
 card: L

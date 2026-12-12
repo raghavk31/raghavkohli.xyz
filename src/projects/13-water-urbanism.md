@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21px
 fig: fig.01 · rajgir across the centuries
-role: urban design studio · gis analysis · masterplan
-period: 2021 · one semester
-context: rajgir · nalanda · bihar · cept L3 studio
-status: studio
+role: Urban design studio · GIS analysis · Masterplan
+period: 2021 · One semester
+context: Rajgir · Nalanda · Bihar · CEPT L3 studio
+status: Studio
 live: false
 date: 2021-12-01
 card: L

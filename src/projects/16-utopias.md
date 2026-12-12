@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21px
 fig: fig.01 · the clusters, in model
-role: urban design studio · housing · model
-period: 2019 · one semester
-context: maan darwaza · surat · cept L2 studio
-status: studio
+role: Urban design studio · Housing · Model
+period: 2019 · One semester
+context: Maan Darwaza · Surat · CEPT L2 studio
+status: Studio
 live: false
 date: 2019-05-01
 card: M

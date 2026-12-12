@@ -43,7 +43,7 @@
   {{ p.url | dump | safe }}: {
     "name": {{ p.data.title | dump | safe }},
     "app": {{ (p.data.layout == "climate-code.njk") | dump | safe }},
-    "question": {{ p.data.question | dump | safe }},
+    "question": {{ (p.data.story_title or p.data.question) | dump | safe }},
     "subtitle": {{ (p.data.subtitle or "") | dump | safe }},
     "gallery": {{ (p.data.gallery or []) | dump | safe }},
     "role": {{ p.data.role | dump | safe }},

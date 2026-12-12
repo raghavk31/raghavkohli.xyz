@@ -8,10 +8,10 @@ size: lg
 offset: off-70
 qsize: 22.75px
 fig: one feeder, and the two prices on it
-role: research · systems design · python
+role: Research · Systems design · Python
 period: 2026, on hold
-context: rooftop solar · urban indian prosumers · india energy stack
-status: on hold · module built, not piloted
+context: Rooftop solar · Urban Indian prosumers · India Energy Stack
+status: On hold · Module built, not piloted
 live: false
 date: 2026-06-01
 card: L

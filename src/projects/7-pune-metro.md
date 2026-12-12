@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.01 · a typical station, in section
-role: intern · station drawings · massing study · presentation
-period: january–july 2021 · internship
-context: pune metro line 3 · ccba designs · christopher benninger
-status: office work
+role: Intern · Station drawings · Massing study · Presentation
+period: January–July 2021 · Internship
+context: Pune Metro Line 3 · CCBA Designs · Christopher Benninger
+status: Office work
 live: false
 date: 2021-07-19
 card: S

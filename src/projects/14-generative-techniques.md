@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21px
 fig: fig.1 · density as a rule
-role: computational urban design · grasshopper · evolutionary search
-period: 2020 · one semester
-context: sabarmati · north ahmedabad · cept L2 studio
-status: studio
+role: Computational urban design · Grasshopper · Evolutionary search
+period: 2020 · One semester
+context: Sabarmati · North Ahmedabad · CEPT L2 studio
+status: Studio
 live: false
 date: 2020-05-01
 card: M

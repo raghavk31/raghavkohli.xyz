@@ -1312,14 +1312,7 @@
     wall.addEventListener("click", function (e) {
       if (swallowClick) { swallowClick = false; e.preventDefault(); return; }
       if (e.target.closest("a")) return;
-      var img = e.target.closest(".thought__imgs img");
-      if (img) {
-        // the note's images in the lightbox
-        var art0 = img.closest(".thought"), all = Array.prototype.slice.call(art0.querySelectorAll(".thought__imgs img"));
-        var t = art0.querySelector(".thought__title"), title = t ? t.textContent : "";
-        openLightbox(all.map(function (im, i) { return { src: im.src, alt: title || "image " + (i + 1), n: "", t: title }; }), all.indexOf(img), img);
-        return;
-      }
+      // a click anywhere on a note, its pictures included, opens the note (not the picture)
       var art = e.target.closest(".thought"); if (!art || art.classList.contains("is-editing")) return;
       zoom(art);
     });

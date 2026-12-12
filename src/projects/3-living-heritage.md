@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21.88px
 fig: fig.01 · the village, whole · ambli
-role: embedded fieldwork · participatory systems mapping
+role: Embedded fieldwork · Participatory systems mapping
 period: 2019–2020
-context: ambli · ahmedabad · 14 communities
-status: excellence award
+context: Ambli · Ahmedabad · 14 communities
+status: Excellence award
 live: false
 date: 2020-05-01
 card: L

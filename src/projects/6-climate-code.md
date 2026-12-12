@@ -7,10 +7,10 @@ topics: [energy, buildings, mobility, water, food, waste, air]
 card: L
 qsize: 16.62px
 fig: fig.05 · sixteen tools, one map
-role: research, design, code
+role: Research, design, code
 period: 2026
-context: climate data · global, from the country to a 150 m city grid to the household
-status: live
+context: Climate data · Global, from the country to a 150 m city grid to the household
+status: Live
 live: true
 date: 2026-05-15
 thumb: /assets/projects/climate-code.jpg

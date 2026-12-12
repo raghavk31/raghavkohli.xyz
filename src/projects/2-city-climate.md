@@ -7,10 +7,10 @@ size: wide
 offset: off-130
 qsize: 21.88px
 fig: fig.04 · city-scale carbon accounting · iclei–niua
-role: research
+role: Research
 period: 2022–2024
-context: iclei–niua · indian cities
-status: completed
+context: ICLEI–NIUA · Indian cities
+status: Completed
 live: false
 date: 2024-01-01
 thumb: /assets/projects/climate.jpg

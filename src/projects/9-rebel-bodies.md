@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21px
 fig: fig.01 · life in boxes
-role: narrative cartography · performance · design
+role: Narrative cartography · Performance · Design
 period: 2018 · 14 weeks
-context: bhadra fort precinct · ahmedabad · cept L2 studio
-status: studio
+context: Bhadra Fort precinct · Ahmedabad · CEPT L2 studio
+status: Studio
 live: false
 date: 2018-12-01
 card: M
