@@ -7,10 +7,10 @@ topics: [energy, economy]
 card: L
 qsize: 19.25px
 fig: one society · 600 flats · a simulated month
-role: research · simulation · python
+role: Research · Simulation · Python
 period: 2026, ongoing
-context: a reference gated society in the ncr · simulated, assumed data
-status: exploratory · simulation only
+context: A reference gated society in the NCR · Simulated, assumed data
+status: Exploratory · Simulation only
 live: true
 date: 2026-10-13
 # Cover drawn by scripts/make-research-covers.py from outputs/summary.csv of the society simulation.

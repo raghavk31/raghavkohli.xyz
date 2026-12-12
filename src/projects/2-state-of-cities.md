@@ -8,10 +8,10 @@ size: wide
 offset: ""
 qsize: 14.88px
 fig: fig.01 · cities at crossroads, drawn · niua
-role: co-author · data · design
+role: Co-author · Data · Design
 period: 2023
-context: niua · c-cube · fifteen indian cities
-status: published
+context: NIUA · C-Cube · Fifteen Indian cities
+status: Published
 live: false
 date: 2023-07-01
 card: L

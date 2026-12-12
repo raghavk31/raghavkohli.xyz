@@ -8,10 +8,10 @@ size: lg
 offset: ""
 qsize: 21px
 fig: fig.05 · one generated plan, bengaluru
-role: research · computational design · code
+role: Research · Computational design · Code
 period: 2026, ongoing
-context: five indian sites · bengaluru's tank cascade as the demo
-status: live · ongoing
+context: Five Indian sites · Bengaluru's tank cascade as the demo
+status: Live · Ongoing
 live: true
 # The repo's first commit is 15 October 2026; the earlier version of the story (/classic) is older.
 date: 2026-10-15

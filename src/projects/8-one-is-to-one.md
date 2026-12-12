@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.01 · the tower, drawn
-role: student builder · drawing and site
+role: Student builder · Drawing and site
 period: 2018
-context: cept campus · ahmedabad · five materials
-status: built
+context: CEPT campus · Ahmedabad · Five materials
+status: Built
 live: false
 date: 2018-04-01
 card: S

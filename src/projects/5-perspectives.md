@@ -11,10 +11,10 @@ topics: [education]
 card: M
 qsize: 21px
 fig: 250+ circles · 1,000+ people
-role: co-founder · participatory systems design
-period: mar 2025 to apr 2026
-context: 250+ circles · delhi · bangalore
-status: wound down
+role: Co-founder · Participatory systems design
+period: Mar 2025 to Apr 2026
+context: 250+ circles · Delhi · Bangalore
+status: Wound down
 live: false
 date: 2025-06-01
 # No cover yet. Drop picks into images/_picks/perspectives/ (00 = thumb), run prep-images.py and

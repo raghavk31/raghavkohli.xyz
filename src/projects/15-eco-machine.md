@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 21px
 fig: fig.01 · the eco-machine
-role: research · systems design · urban design
-period: 2020 · one semester
-context: eastern waterfront · mumbai · cept L3 studio
-status: studio
+role: Research · Systems design · Urban design
+period: 2020 · One semester
+context: Eastern waterfront · Mumbai · CEPT L3 studio
+status: Studio
 live: false
 date: 2020-11-15
 card: M

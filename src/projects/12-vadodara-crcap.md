@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.35 · the sector goals, drawn
-role: co-author · sector strategies · book design
+role: Co-author · Sector strategies · Book design
 period: 2023–2024
-context: vadodara · capacities · iclei south asia
-status: published · august 2024
+context: Vadodara · CapaCITIES · ICLEI South Asia
+status: Published · August 2024
 live: false
 date: 2024-08-01
 card: L

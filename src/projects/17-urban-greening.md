@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.16 · heritage trees
-role: book design · illustration · maps and infographics, studio commons
+role: Book design · Illustration · Maps and infographics, Studio Commons
 period: 2024–2025
-context: amdavad municipal corporation · iclei south asia · studio commons
-status: policy document · 2025
+context: Amdavad Municipal Corporation · ICLEI South Asia · Studio Commons
+status: Policy document · 2025
 live: false
 date: 2025-02-19
 card: M

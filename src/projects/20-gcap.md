@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.11 · langkawi · land use 2022
-role: co-author · gis analysis · ghg inventory · sector diagrams · book design
+role: Co-author · GIS analysis · GHG inventory · Sector diagrams · Book design
 period: 2023–2024
-context: iclei south asia · imt-gt jbc malaysia · four local governments
-status: published · 2024
+context: ICLEI South Asia · IMT-GT JBC Malaysia · Four local governments
+status: Published · 2024
 live: false
 date: 2024-05-02
 card: M

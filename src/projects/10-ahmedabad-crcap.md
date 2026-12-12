@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.17 · feel-like temperature, may 2021
-role: co-author · sector strategies · book design
+role: Co-author · Sector strategies · Book design
 period: 2022–2023
-context: ahmedabad · capacities · iclei south asia
-status: published · july 2023
+context: Ahmedabad · CapaCITIES · ICLEI South Asia
+status: Published · July 2023
 live: false
 date: 2023-07-01
 card: L

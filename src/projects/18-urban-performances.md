@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.08 · the screen
-role: performance · set-up · mapping · documentation
-period: 2018 · three performances
-context: khadia · bhadra plaza · manek chowk · ahmedabad
-status: performance
+role: Performance · Set-up · Mapping · Documentation
+period: 2018 · Three performances
+context: Khadia · Bhadra Plaza · Manek Chowk · Ahmedabad
+status: Performance
 live: false
 date: 2018-10-01
 card: S

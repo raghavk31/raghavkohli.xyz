@@ -1,6 +1,6 @@
 ---
 title: Koliwadas
-subtitle: "Reverse Effect, my undergraduate thesis: the commons of Worli Koliwada, one of Mumbai's oldest fishing villages, read through its everyday practices."
+subtitle: "My undergraduate thesis: the commons of Worli Koliwada, one of Mumbai's oldest fishing villages, read through its everyday practices."
 question: Understanding the commons through a fishing village in Mumbai.
 desc: worli · open source urbanism
 topics: [water, food, economy]
@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.15 · worli tip, the commons drawn
-role: directed research · fieldwork · cartography · strategy
-period: 2022 · spring semester
-context: worli koliwada · mumbai · cept undergraduate thesis
-status: thesis
+role: Directed research · Fieldwork · Cartography · Strategy
+period: 2022 · Spring semester
+context: Worli Koliwada · Mumbai · CEPT undergraduate thesis
+status: Thesis
 live: false
 date: 2022-05-16
 card: M
@@ -19,11 +19,6 @@ meta: "(koliwadas) · cept thesis · worli, mumbai · 2022"
 story_title: "Reverse Effekt"
 story:
   - lbl: "(opening) a day at the tip"
-    fig: fig.01
-    src: /assets/projects/koliwadas/01.jpg
-    w: 1800
-    h: 1179
-    cap: "A day at the Worli tip. 4 am the boats go out; sorting, cleaning, drying and selling through the morning; net repair, the market, play, and the boats back by evening."
     text: "One open space, used through the whole day."
     aside: "At four in the morning the boats leave the Worli tip. Through the day the same ground is used for sorting, cleaning, drying and selling fish, then for net repair, the market and play, until the boats come back in the evening. Rather than asking how the village should be fitted into the city, I wanted to ask what the city could learn from it."
     notes:

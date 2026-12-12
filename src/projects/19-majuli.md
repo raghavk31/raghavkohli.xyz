@@ -8,10 +8,10 @@ size: md
 offset: ""
 qsize: 19.25px
 fig: fig.01 · a homestead, in axonometric
-role: winter school · fieldwork · measured drawing
-period: december 2017 · two weeks
-context: garmur · majuli island · assam · cept winter school
-status: documentation
+role: Winter school · Fieldwork · Measured drawing
+period: December 2017 · Two weeks
+context: Garmur · Majuli Island · Assam · CEPT winter school
+status: Documentation
 live: false
 date: 2017-12-27
 card: S
