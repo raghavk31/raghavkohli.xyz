@@ -1255,10 +1255,11 @@
      it. The owner key, typed once via (key) and kept in localStorage,
      marks posts as Raghav's and opens the board for editing — the worker checks it, the page only
      remembers it.
-     The board is a free canvas on desktop: a note that has been placed (worker: /layout/<id>) sits at
-     its own x/y/width; every other note packs itself into the free space, newest first, top-left.
-     With the key a note drags, scales from its corner (the type scales with the width), comes to the
-     front when touched, and can be unpinned back into the flow; the composer takes images, which are
+     The board is a grid on desktop (board-grid.js): the notes in order, newest posts first, each one or
+     two columns wide in the highest hole it fits, so nothing overlaps and no gap is left open. With the
+     key a note drags to a new place in the order and the rest make way, and its corner makes it one or
+     two columns wide (the type scales with the width); the order is kept by the worker
+     (/layout/<id>, z = rank). The composer takes images, which are
      downscaled here before they go up. Under 820px the notes keep the CSS-columns flow. */
   function initWall() {
     var wall = document.querySelector("[data-wall]");
@@ -1272,8 +1273,8 @@
       var d = new Date(ms);
       return d.getDate() + " " + d.toLocaleString("en-GB", { month: "long" }).toLowerCase() + " " + d.getFullYear();
     };
-    var NOTE_W = 217, GAP = 35, MIN_W = 140, MAX_W = 630;   // the flow width (matches .board columns), the gap, the scale limits
-    var layout = {}, maxZ = 0;                                // id -> {x, y, w, z}, from the worker
+    var NOTE_W = 217;                                        // the flow width (matches .board columns); a note is one or two of them
+    var layout = {};                                          // id -> {x, y, w, z}, from the worker; z is the note's rank
     var notes = {};                                           // id -> the thought as the worker has it
     var free = window.matchMedia("(min-width: 718px)");      // the free canvas; below it, columns
     var idOf = function (art) { return art.dataset.id; };
@@ -1300,7 +1301,6 @@
       if (!key) return;
       var html = "";
       if (art.classList.contains("thought--live")) html += '<a class="thought__del" href="#" data-edit>(edit)</a><a class="thought__del" href="#" data-del>(delete)</a>';
-      if (layout[idOf(art)]) html += '<a class="thought__del" href="#" data-unpin>(unpin)</a>';
       art.insertAdjacentHTML("beforeend", '<span class="thought__tools">' + html + '</span><span class="thought__grip" data-grip aria-hidden="true"></span>');
     }
     // a note shows its first lines; one that runs longer opens in place on a click (a link still works)
@@ -1414,88 +1414,104 @@
         // layouts are stored at the site's first size; the site is drawn at 87.5% of it since 2026-10-11
         layout = {}; var J = j.layout || {};
         Object.keys(J).forEach(function (id) { var L = J[id]; layout[id] = { x: L.x * .875, y: L.y * .875, w: L.w * .875, z: L.z }; });
-        Object.keys(layout).forEach(function (id) { maxZ = Math.max(maxZ, layout[id].z || 0); });
         (j.thoughts || []).forEach(function (t) { if (!wall.querySelector('[data-id="' + t.id + '"]')) place(render(t)); else notes[t.id] = t; });
         wall.querySelectorAll(".thought").forEach(tools);
-        relayout(); announce();
+        readOrder(); relayout(); persist(); announce();
       }).catch(function () { relayout(); });
     }
 
-    /* the board: pinned notes at their spot, the rest packed into the free space */
+    /* the board is a grid (board-grid.js): every note in order, each in the highest hole it fits,
+       one or two columns wide. Nothing overlaps and nothing is left open that a note could fill. With
+       the key a note drags to a new place in the order, and its corner makes it one or two columns
+       wide. The board packs again as it goes. The order is kept as ranks (layout z). */
+    var G = window.BoardGrid;
     var zoomFor = function (w) { return Math.sqrt(w / NOTE_W); };
     function size(art, w) { art.style.width = w + "px"; art.style.setProperty("--zoom", zoomFor(w).toFixed(3)); }
-    function freeY(x, w, h, placed) {
-      // the highest y at which a w×h box at x clears every placed rect, GAP included
-      var y = 0, hits = placed.filter(function (r) { return r.x < x + w + GAP && x < r.x + r.w + GAP; }), moved = true;
-      while (moved) {
-        moved = false;
-        for (var i = 0; i < hits.length; i++) {
-          var r = hits[i];
-          if (r.y < y + h + GAP && y < r.y + r.h + GAP) { y = r.y + r.h + GAP; moved = true; }
-        }
-      }
-      return y;
+    var order = [];                                           // ids, first to last
+    var spans = {};                                           // id -> 1 or 2, while it differs from the saved width
+    function spanOf(id, n) { return spans[id] || (layout[id] ? G.span(layout[id].w, n) : 1); }
+    function arts() { return Array.prototype.slice.call(wall.querySelectorAll(".thought")); }
+    // the order from what is saved, keeping any note on the page that the order does not hold yet
+    function readOrder() {
+      order = G.orderOf(arts().map(function (a) { var id = idOf(a); return { id: id, created: Number(a.dataset.created) || 0, L: layout[id] || null }; }));
+    }
+    function liveOrder() {
+      var here = {}, list = arts(); list.forEach(function (a) { here[idOf(a)] = a; });
+      order = order.filter(function (id) { return here[id]; });
+      var missing = list.filter(function (a) { return order.indexOf(idOf(a)) < 0; })
+        .sort(function (a, b) { return Number(b.dataset.created) - Number(a.dataset.created); }).map(idOf);
+      order = missing.concat(order);                          // a new note lands first, top left
+      return here;
     }
     var raf = 0;
     function schedule() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; relayout(); }); }
     function relayout() {
-      if (drag && drag.moved) return; // the note in hand settles first; onUp lays out again
-      var notes = Array.prototype.slice.call(wall.querySelectorAll(".thought"));
-      if (!free.matches) {
+      var list = arts();
+      if (!free.matches || !G) {
         wall.classList.remove("board--free", "is-laid"); wall.style.height = "";
-        notes.forEach(function (art) { art.style.cssText = ""; art.classList.remove("is-pinned"); });
+        list.forEach(function (art) { if (!art.classList.contains("is-zoomed")) art.style.cssText = ""; });
         return;
       }
       wall.classList.add("board--free");
-      var W = wall.clientWidth, placed = [], bottom = 0;
-      notes.forEach(function (art) {
+      observe();
+      var here = liveOrder(), W = wall.clientWidth, n = G.cols(W);
+      var items = order.map(function (id) {
+        var art = here[id], s = Math.min(spanOf(id, n), n);
+        if (art.classList.contains("is-zoomed")) return { id: id, s: s, h: art._h || 200 }; // keeps its hole while open
+        size(art, G.width(s)); clip(art);                     // clipped or not at the width it will have
+        return { id: id, s: s, h: (art._h = art.offsetHeight) };
+      });
+      var packed = G.pack(items, W);
+      order.forEach(function (id) {
+        var art = here[id], p = packed.spots[id];
         if (art.classList.contains("is-zoomed")) return;
-        var L = layout[idOf(art)];
-        if (!L) { art.classList.remove("is-pinned"); art.style.zIndex = ""; if (art !== (drag && drag.art)) size(art, NOTE_W); return; }
-        var w = Math.min(L.w, W); size(art, w);
-        var x = Math.max(0, Math.min(L.x, W - w)), y = Math.max(0, L.y);
-        art.style.left = x + "px"; art.style.top = y + "px"; art.style.zIndex = L.z || 1;
-        art.classList.add("is-pinned");
-        var h = art.offsetHeight; placed.push({ x: x, y: y, w: w, h: h }); bottom = Math.max(bottom, y + h);
+        art.style.zIndex = "";
+        if (drag && drag.moved && drag.art === art && drag.mode === "move") return; // in hand: the pointer has it
+        art.style.left = p.x + "px"; art.style.top = p.y + "px";
       });
-      var cols = Math.max(1, Math.floor((W + GAP) / (NOTE_W + GAP))), colX = [];
-      for (var i = 0; i < cols; i++) colX.push(i * (NOTE_W + GAP));
-      notes.forEach(function (art) {
-        if (layout[idOf(art)] || art.classList.contains("is-zoomed")) return;
-        var h = art.offsetHeight, best = null;
-        colX.forEach(function (x) { var y = freeY(x, NOTE_W, h, placed); if (!best || y < best.y - 0.5) best = { x: x, y: y }; });
-        art.style.left = best.x + "px"; art.style.top = best.y + "px";
-        placed.push({ x: best.x, y: best.y, w: NOTE_W, h: h }); bottom = Math.max(bottom, best.y + h);
-      });
-      wall.style.height = (bottom + 24) + "px";
+      wall.style.height = (packed.height + 24) + "px";
       // moves ease from the second layout on; a note that has just arrived takes its spot without easing
-      requestAnimationFrame(function () { wall.classList.add("is-laid"); notes.forEach(function (art) { art.classList.remove("is-arriving"); }); });
+      requestAnimationFrame(function () { wall.classList.add("is-laid"); list.forEach(function (art) { art.classList.remove("is-arriving"); }); });
     }
     free.addEventListener ? free.addEventListener("change", schedule) : free.addListener(schedule);
     window.addEventListener("resize", schedule);
+    // a note that grows or shrinks after it was packed (a font arriving, an image, its tools) packs again
+    var watch = window.ResizeObserver && new ResizeObserver(function (list) {
+      if (list.some(function (en) { var a = en.target; return !a.classList.contains("is-zoomed") && Math.abs(a.offsetHeight - (a._h || 0)) > 1; })) schedule();
+    });
+    function observe() { if (watch) arts().forEach(function (a) { if (!a._seen) { a._seen = 1; watch.observe(a); } }); }
     relayout();
 
-    /* moving and scaling, with the key */
+    /* keeping the order, with the key: the ranks (and widths) that changed, nothing else */
+    function persist() {
+      if (!key || !G || !free.matches) return;
+      liveOrder();
+      var cur = {}; order.forEach(function (id) { if (layout[id]) cur[id] = layout[id].z; });
+      var R = G.ranks(order, cur), n = G.cols(wall.clientWidth), changed = [];
+      order.forEach(function (id) {
+        var art = wall.querySelector('[data-id="' + id + '"]'), L = layout[id];
+        var w = G.width(spanOf(id, n));
+        var x = art ? art.offsetLeft : 0, y = art ? art.offsetTop : 0;
+        if (!L || L.z !== R[id] || Math.abs(L.w - w) > 1) changed.push(id);
+        layout[id] = { x: x, y: y, w: w, z: R[id] };
+      });
+      spans = {};
+      Promise.all(changed.map(function (id) {
+        var L = layout[id];
+        return fetch(api + "/layout/" + id, { method: "PUT", headers: { "Content-Type": "application/json", "X-Owner-Key": key }, body: JSON.stringify({ x: L.x / .875, y: L.y / .875, w: L.w / .875, z: L.z }) })
+          .then(function (r) { if (!r.ok) throw 0; });
+      })).catch(function () { if (msg) msg.textContent = "the new order did not save"; });
+    }
+
+    /* moving (to a new place in the order) and scaling (one or two columns), with the key */
     var drag = null;
-    function savePos(id) {
-      var L = layout[id];
-      fetch(api + "/layout/" + id, { method: "PUT", headers: { "Content-Type": "application/json", "X-Owner-Key": key }, body: JSON.stringify({ x: L.x / .875, y: L.y / .875, w: L.w / .875, z: L.z }) })
-        .then(function (r) { if (!r.ok) throw 0; })
-        .catch(function () { if (msg) msg.textContent = "that move did not save"; });
-    }
-    function pin(art) {
-      var id = idOf(art), L = layout[id] || {};
-      layout[id] = { x: parseFloat(art.style.left) || 0, y: parseFloat(art.style.top) || 0, w: art.offsetWidth, z: L.z || ++maxZ };
-      tools(art);
-      savePos(id);
-    }
     wall.addEventListener("pointerdown", function (e) {
-      if (!key || !free.matches || e.button !== 0) return;
+      if (!key || !free.matches || !G || e.button !== 0) return;
       var art = e.target.closest(".thought");
       if (!art || e.target.closest("a") || art.classList.contains("is-zoomed") || art.classList.contains("is-editing")) return;
       e.preventDefault(); // no text selection or image drag while a note is in hand
       drag = { art: art, id: idOf(art), mode: e.target.closest("[data-grip]") ? "scale" : "move", sx: e.clientX, sy: e.clientY,
-               ox: parseFloat(art.style.left) || 0, oy: parseFloat(art.style.top) || 0, ow: art.offsetWidth, moved: false, ptr: e.pointerId };
+               ox: art.offsetLeft, oy: art.offsetTop, ow: art.offsetWidth, moved: false, ptr: e.pointerId, over: null, start: order.slice() };
       document.addEventListener("pointermove", onMove);
       document.addEventListener("pointerup", onUp);
       document.addEventListener("pointercancel", onUp);
@@ -1507,24 +1523,25 @@
         if (Math.hypot(dx, dy) < 4) return;
         drag.moved = true;
         drag.art.classList.add("is-dragging");
-        drag.art.style.zIndex = maxZ + 1;
       }
       var W = wall.clientWidth;
       if (drag.mode === "move") {
-        // anywhere on the board, and the board is the page inside its gutter: a note stays whole
-        // and inside it, and downward is open — the board grows to whatever it is given
-        var w = drag.art.offsetWidth, nx = Math.max(0, Math.min(drag.ox + dx, W - w)), ny = Math.max(0, drag.oy + dy);
-        // on the grid unless Alt is held: the left edge to a column, the top level with a neighbour
-        if (G && !e.altKey) { var sn = G.snapMove(nx, ny, w, drag.art.offsetHeight, W, others(drag.art)); nx = sn.x; ny = sn.y; }
-        drag.art.style.left = nx + "px";
-        drag.art.style.top = ny + "px";
+        var w = drag.art.offsetWidth;
+        drag.art.style.left = Math.max(0, Math.min(drag.ox + dx, W - w)) + "px";
+        drag.art.style.top = Math.max(0, drag.oy + dy) + "px";
+        // the note under the pointer: the one in hand takes its place, and the rest make way
+        var r = wall.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, over = null;
+        arts().forEach(function (a) {
+          if (a === drag.art || a.classList.contains("is-zoomed")) return;
+          var x = parseFloat(a.style.left) || 0, y = parseFloat(a.style.top) || 0;
+          if (px >= x && px <= x + a.offsetWidth && py >= y && py <= y + a.offsetHeight) over = idOf(a);
+        });
+        if (over && over !== drag.over) { order = G.moveTo(order, drag.id, over); schedule(); }
+        drag.over = over;
       } else {
-        var nw = Math.max(MIN_W, Math.min(drag.ow + dx, MAX_W, W - drag.ox));
-        // whole columns (one or two) unless Alt is held
-        if (G && !e.altKey) nw = Math.min(G.width(G.span(nw, G.cols(W))), W - drag.ox);
-        size(drag.art, nw);
+        var s = G.span(Math.max(NOTE_W, drag.ow + dx), G.cols(W));
+        if (s !== spanOf(drag.id, G.cols(W))) { spans[drag.id] = s; schedule(); }
       }
-      guides(!e.altKey);
     }
     function onUp(e) {
       if (!drag || e.pointerId !== drag.ptr) return;
@@ -1533,96 +1550,12 @@
       document.removeEventListener("pointercancel", onUp);
       var d = drag; drag = null;
       d.art.classList.remove("is-dragging");
-      guides(false);
       if (!d.moved) return;
       swallowClick = true; setTimeout(function () { swallowClick = false; }, 0);
-      if (d.mode === "move" || !layout[d.id]) layout[d.id] = { x: 0, y: 0, w: 0, z: ++maxZ };
-      pin(d.art);
       clip(d.art);
-      relayout();
+      relayout();                                             // the note in hand settles into its hole
+      persist();
     }
-    wall.addEventListener("click", function (e) {
-      var a = e.target.closest("[data-unpin]"); if (!a) return;
-      e.preventDefault();
-      var art = a.closest(".thought"), id = idOf(art);
-      delete layout[id]; tools(art); relayout();
-      fetch(api + "/layout/" + id, { method: "DELETE", headers: { "X-Owner-Key": key } }).catch(function () {});
-    });
-
-    /* the grid (board-grid.js): (tidy) puts every note on it, a drag snaps to it, Alt lets go of it */
-    var G = window.BoardGrid, guideEl = null;
-    function others(art) {
-      return Array.prototype.slice.call(wall.querySelectorAll(".thought")).filter(function (o) { return o !== art && !o.classList.contains("is-zoomed"); })
-        .map(function (o) { return { x: o.offsetLeft, y: o.offsetTop, w: o.offsetWidth, h: o.offsetHeight }; });
-    }
-    function guides(on) {
-      if (!G) return;
-      if (!guideEl) {
-        guideEl = document.createElement("div"); guideEl.className = "board__guides"; guideEl.setAttribute("aria-hidden", "true");
-        guideEl.style.setProperty("--cw", G.NOTE_W + "px"); guideEl.style.setProperty("--pitch", G.PITCH + "px");
-        wall.appendChild(guideEl);
-      }
-      guideEl.classList.toggle("on", !!on);
-    }
-    var bar = document.querySelector("[data-board-tools]");
-    var tidyBtn = bar && bar.querySelector("[data-tidy]"), undoBtn = bar && bar.querySelector("[data-untidy]");
-    var UNDO = "thoughts-tidy-undo";
-    function owned() { return Object.keys(layout).filter(function (id) { return !/^home-/.test(id); }); } // home-* are the homepage's boxes
-    function putAll(ids) {
-      return Promise.all(ids.map(function (id) {
-        var L = layout[id];
-        return fetch(api + "/layout/" + id, { method: "PUT", headers: { "Content-Type": "application/json", "X-Owner-Key": key }, body: JSON.stringify({ x: L.x / .875, y: L.y / .875, w: L.w / .875, z: L.z }) })
-          .then(function (r) { if (!r.ok) throw 0; });
-      }));
-    }
-    function delAll(ids) {
-      return Promise.all(ids.map(function (id) { return fetch(api + "/layout/" + id, { method: "DELETE", headers: { "X-Owner-Key": key } }); }));
-    }
-    function showTools() {
-      if (!bar) return;
-      bar.hidden = !key || !G;
-      var saved = null; try { saved = localStorage.getItem(UNDO); } catch (e) {}
-      if (undoBtn) undoBtn.hidden = !saved;
-    }
-    if (tidyBtn) tidyBtn.addEventListener("click", function () {
-      if (!G || !free.matches || !confirm("put every note on the grid?")) return;
-      if (zoomed) closeZoom();
-      var arts = Array.prototype.slice.call(wall.querySelectorAll(".thought")), W = wall.clientWidth, n = G.cols(W);
-      var onPage = {}; arts.forEach(function (a) { onPage[idOf(a)] = 1; });
-      // what it was, for (undo tidy): this board's notes only
-      var before = {}; owned().forEach(function (id) { if (onPage[id]) before[id] = layout[id]; });
-      try { localStorage.setItem(UNDO, JSON.stringify({ layout: before, ids: Object.keys(onPage) })); } catch (e) {}
-      // each note at its new width first, so its height is the one it will have
-      var items = arts.map(function (a) {
-        var placed = !!layout[idOf(a)], it = { id: idOf(a), x: a.offsetLeft, y: a.offsetTop, h: a.offsetHeight, placed: placed };
-        it.s = G.span(placed ? a.offsetWidth : G.NOTE_W, n);
-        size(a, G.width(it.s)); return it;
-      });
-      items.forEach(function (it, i) { it.h = arts[i].offsetHeight; });
-      var spots = G.grid(items, W).spots;
-      items.forEach(function (it) { var L = layout[it.id]; layout[it.id] = { x: spots[it.id].x, y: spots[it.id].y, w: spots[it.id].w, z: (L && L.z) || ++maxZ }; });
-      // a placement left by a note that is gone (never the homepage's)
-      var stale = owned().filter(function (id) { return !onPage[id]; });
-      stale.forEach(function (id) { delete layout[id]; });
-      arts.forEach(function (a) { tools(a); clip(a); });
-      relayout(); showTools();
-      Promise.all([putAll(Object.keys(spots)), delAll(stale)])
-        .then(function () { if (msg) msg.textContent = ""; })
-        .catch(function () { alert("the grid did not save — (undo tidy) or try again"); });
-    });
-    if (undoBtn) undoBtn.addEventListener("click", function () {
-      var u = null; try { u = JSON.parse(localStorage.getItem(UNDO) || "null"); } catch (e) {}
-      if (!u) return showTools();
-      var back = [], gone = [];
-      u.ids.forEach(function (id) { if (u.layout[id]) { layout[id] = u.layout[id]; back.push(id); } else if (layout[id]) { delete layout[id]; gone.push(id); } });
-      wall.querySelectorAll(".thought").forEach(function (a) { tools(a); if (!layout[idOf(a)]) size(a, NOTE_W); clip(a); });
-      relayout();
-      Promise.all([putAll(back), delAll(gone)]).then(function () {
-        try { localStorage.removeItem(UNDO); } catch (e) {}
-        showTools();
-      }).catch(function () { alert("the undo did not save — try again"); });
-    });
-    showTools();
 
     /* the composer */
     var picks = [];  // {blob, url} — images chosen, downscaled, not yet posted
@@ -1681,7 +1614,7 @@
           .then(function (res) {
             form.classList.remove("is-busy");
             if (!res.ok) { msg.textContent = res.j.error || "that did not go through"; return; }
-            var art = render(res.j.thought); place(art); art.classList.add("in"); relayout(); announce();
+            var art = render(res.j.thought); place(art); art.classList.add("in"); relayout(); persist(); announce();
             form.body.value = ""; form.title.value = ""; msg.textContent = "posted.";
             picks.forEach(function (p) { URL.revokeObjectURL(p.url); }); picks = []; showPicks();
           })
@@ -1773,7 +1706,7 @@
       if (form) form.hidden = !key;
       if (!key) { picks.forEach(function (p) { URL.revokeObjectURL(p.url); }); picks = []; showPicks(); }
       wall.querySelectorAll(".thought").forEach(tools);
-      showTools();
+      persist();
     }
     applyKey();
     if (keyLink) {

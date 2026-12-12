@@ -59,3 +59,19 @@ and the 0.875 scale on stored layouts (positions are still saved at the old size
   each note's own column left 20 sparse rows on his staggered layout, so rows fill across instead.
 - `mubp7zoajsv3zi` is a live note, not stale; there were no stale rows. The cleanup stays in for later.
 - Code: `src/assets/js/board-grid.js` (pure, tested in `tests/board-grid.test.js`), wired in main.js initWall.
+
+## Replaced the same day: the grid is the board (no (tidy), no undo)
+
+He asked for no (tidy)/(undo tidy) buttons. Instead the board is always the grid: the notes reorder
+when one is dragged or resized, nothing overlaps, and empty space is filled by notes.
+
+- `board-grid.js pack()`: the notes in order, each one or two columns wide, each in the highest hole it
+  fits (leftmost on a tie). That is a dense masonry: rows no longer line up, so no holes stay open.
+- Order: notes never placed come first, newest first (a post lands top-left), then by rank, kept in
+  the worker's `layout.z` as RANK0 (1e8) + rank. A z far below RANK0 is an old stacking number, and
+  those notes are read in the order they sit (top, then left). With the key, the first load saves ranks.
+- Drag: the note in hand follows the pointer, and over another note it takes that note's place in the
+  order (`moveTo`). The board repacks live. On drop it settles into its hole, and only changed ranks
+  are saved (`ranks()` keeps the longest increasing run).
+- Grip: one or two columns, repacking live.
+- (unpin) and free x/y placement are gone. A ResizeObserver repacks when a note's height changes.
