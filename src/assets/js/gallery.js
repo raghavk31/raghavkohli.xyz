@@ -102,7 +102,8 @@
   // from the start and not a loose one in the notebook
   window.gallerySpot = function (pageX, pageY) {
     var g = gallery.getBoundingClientRect(), W = gallery.clientWidth;
-    var left = Math.max(0, Math.min(W - 203, pageX - (g.left + scrollX))), top = Math.max(0, pageY - (g.top + scrollY));
+    // above the gallery too, in the top of the page (2026-12-12): it is kept from the first group's label
+    var left = Math.max(0, Math.min(W - 203, pageX - (g.left + scrollX))), top = Math.max(-(g.top + scrollY), pageY - (g.top + scrollY));
     return spotAt(left, top);
   };
   function save(n, f) {
