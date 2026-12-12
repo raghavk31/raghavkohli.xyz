@@ -489,6 +489,18 @@ body.note-open{overflow:hidden;}
 /* the free board (main.js relayout, desktop only): every note sits at its own left/top; a placed note keeps
    its width and its type scales with it (--zoom = sqrt(width / 248)). Moves ease once the first layout is down. */
 .board--free{position:relative;columns:auto;padding:0;}
+/* the owner's (tidy): above the board, gone with it when the graph shows, and on phones (no free board) */
+.board__tools{display:flex;justify-content:flex-end;gap:1.1em;margin:clamp(14px,2vw,21px) 0 0;font-family:var(--mono);font-size:var(--t-small);}
+.board__tools[hidden],.board__tools:has(+ .board[hidden]){display:none;}
+.board__tools button{background:none;border:0;padding:6px 0;color:var(--faint);cursor:pointer;}
+.board__tools button:hover,.board__tools button:focus-visible{color:var(--ink);}
+.board__tools button[hidden]{display:none;}
+@media (max-width:717px){.board__tools{display:none;}}
+/* the columns a note snaps to, while one is in hand (Alt lets go of them) */
+.board__guides{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity var(--dur-fast) ease;
+  --gl:color-mix(in srgb, var(--accent) 30%, transparent);
+  background:repeating-linear-gradient(90deg,var(--gl) 0 1px,transparent 1px calc(var(--cw) - 1px),var(--gl) calc(var(--cw) - 1px) var(--cw),transparent var(--cw) var(--pitch));}
+.board__guides.on{opacity:1;}
 .board--free .thought:not(.is-zoomed){position:absolute;display:block;margin:0;box-sizing:border-box;}
 .board--free .thought{display:block;box-sizing:border-box;
   padding:calc(21px * var(--zoom,1)) calc(19.25px * var(--zoom,1)) calc(15.75px * var(--zoom,1));}

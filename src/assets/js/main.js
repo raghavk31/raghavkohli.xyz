@@ -1513,12 +1513,18 @@
       if (drag.mode === "move") {
         // anywhere on the board, and the board is the page inside its gutter: a note stays whole
         // and inside it, and downward is open — the board grows to whatever it is given
-        var w = drag.art.offsetWidth;
-        drag.art.style.left = Math.max(0, Math.min(drag.ox + dx, W - w)) + "px";
-        drag.art.style.top = Math.max(0, drag.oy + dy) + "px";
+        var w = drag.art.offsetWidth, nx = Math.max(0, Math.min(drag.ox + dx, W - w)), ny = Math.max(0, drag.oy + dy);
+        // on the grid unless Alt is held: the left edge to a column, the top level with a neighbour
+        if (G && !e.altKey) { var sn = G.snapMove(nx, ny, w, drag.art.offsetHeight, W, others(drag.art)); nx = sn.x; ny = sn.y; }
+        drag.art.style.left = nx + "px";
+        drag.art.style.top = ny + "px";
       } else {
-        size(drag.art, Math.max(MIN_W, Math.min(drag.ow + dx, MAX_W, W - drag.ox)));
+        var nw = Math.max(MIN_W, Math.min(drag.ow + dx, MAX_W, W - drag.ox));
+        // whole columns (one or two) unless Alt is held
+        if (G && !e.altKey) nw = Math.min(G.width(G.span(nw, G.cols(W))), W - drag.ox);
+        size(drag.art, nw);
       }
+      guides(!e.altKey);
     }
     function onUp(e) {
       if (!drag || e.pointerId !== drag.ptr) return;
@@ -1527,6 +1533,7 @@
       document.removeEventListener("pointercancel", onUp);
       var d = drag; drag = null;
       d.art.classList.remove("is-dragging");
+      guides(false);
       if (!d.moved) return;
       swallowClick = true; setTimeout(function () { swallowClick = false; }, 0);
       if (d.mode === "move" || !layout[d.id]) layout[d.id] = { x: 0, y: 0, w: 0, z: ++maxZ };
@@ -1541,6 +1548,81 @@
       delete layout[id]; tools(art); relayout();
       fetch(api + "/layout/" + id, { method: "DELETE", headers: { "X-Owner-Key": key } }).catch(function () {});
     });
+
+    /* the grid (board-grid.js): (tidy) puts every note on it, a drag snaps to it, Alt lets go of it */
+    var G = window.BoardGrid, guideEl = null;
+    function others(art) {
+      return Array.prototype.slice.call(wall.querySelectorAll(".thought")).filter(function (o) { return o !== art && !o.classList.contains("is-zoomed"); })
+        .map(function (o) { return { x: o.offsetLeft, y: o.offsetTop, w: o.offsetWidth, h: o.offsetHeight }; });
+    }
+    function guides(on) {
+      if (!G) return;
+      if (!guideEl) {
+        guideEl = document.createElement("div"); guideEl.className = "board__guides"; guideEl.setAttribute("aria-hidden", "true");
+        guideEl.style.setProperty("--cw", G.NOTE_W + "px"); guideEl.style.setProperty("--pitch", G.PITCH + "px");
+        wall.appendChild(guideEl);
+      }
+      guideEl.classList.toggle("on", !!on);
+    }
+    var bar = document.querySelector("[data-board-tools]");
+    var tidyBtn = bar && bar.querySelector("[data-tidy]"), undoBtn = bar && bar.querySelector("[data-untidy]");
+    var UNDO = "thoughts-tidy-undo";
+    function owned() { return Object.keys(layout).filter(function (id) { return !/^home-/.test(id); }); } // home-* are the homepage's boxes
+    function putAll(ids) {
+      return Promise.all(ids.map(function (id) {
+        var L = layout[id];
+        return fetch(api + "/layout/" + id, { method: "PUT", headers: { "Content-Type": "application/json", "X-Owner-Key": key }, body: JSON.stringify({ x: L.x / .875, y: L.y / .875, w: L.w / .875, z: L.z }) })
+          .then(function (r) { if (!r.ok) throw 0; });
+      }));
+    }
+    function delAll(ids) {
+      return Promise.all(ids.map(function (id) { return fetch(api + "/layout/" + id, { method: "DELETE", headers: { "X-Owner-Key": key } }); }));
+    }
+    function showTools() {
+      if (!bar) return;
+      bar.hidden = !key || !G;
+      var saved = null; try { saved = localStorage.getItem(UNDO); } catch (e) {}
+      if (undoBtn) undoBtn.hidden = !saved;
+    }
+    if (tidyBtn) tidyBtn.addEventListener("click", function () {
+      if (!G || !free.matches || !confirm("put every note on the grid?")) return;
+      if (zoomed) closeZoom();
+      var arts = Array.prototype.slice.call(wall.querySelectorAll(".thought")), W = wall.clientWidth, n = G.cols(W);
+      var onPage = {}; arts.forEach(function (a) { onPage[idOf(a)] = 1; });
+      // what it was, for (undo tidy): this board's notes only
+      var before = {}; owned().forEach(function (id) { if (onPage[id]) before[id] = layout[id]; });
+      try { localStorage.setItem(UNDO, JSON.stringify({ layout: before, ids: Object.keys(onPage) })); } catch (e) {}
+      // each note at its new width first, so its height is the one it will have
+      var items = arts.map(function (a) {
+        var placed = !!layout[idOf(a)], it = { id: idOf(a), x: a.offsetLeft, y: a.offsetTop, h: a.offsetHeight, placed: placed };
+        it.s = G.span(placed ? a.offsetWidth : G.NOTE_W, n);
+        size(a, G.width(it.s)); return it;
+      });
+      items.forEach(function (it, i) { it.h = arts[i].offsetHeight; });
+      var spots = G.grid(items, W).spots;
+      items.forEach(function (it) { var L = layout[it.id]; layout[it.id] = { x: spots[it.id].x, y: spots[it.id].y, w: spots[it.id].w, z: (L && L.z) || ++maxZ }; });
+      // a placement left by a note that is gone (never the homepage's)
+      var stale = owned().filter(function (id) { return !onPage[id]; });
+      stale.forEach(function (id) { delete layout[id]; });
+      arts.forEach(function (a) { tools(a); clip(a); });
+      relayout(); showTools();
+      Promise.all([putAll(Object.keys(spots)), delAll(stale)])
+        .then(function () { if (msg) msg.textContent = ""; })
+        .catch(function () { alert("the grid did not save — (undo tidy) or try again"); });
+    });
+    if (undoBtn) undoBtn.addEventListener("click", function () {
+      var u = null; try { u = JSON.parse(localStorage.getItem(UNDO) || "null"); } catch (e) {}
+      if (!u) return showTools();
+      var back = [], gone = [];
+      u.ids.forEach(function (id) { if (u.layout[id]) { layout[id] = u.layout[id]; back.push(id); } else if (layout[id]) { delete layout[id]; gone.push(id); } });
+      wall.querySelectorAll(".thought").forEach(function (a) { tools(a); if (!layout[idOf(a)]) size(a, NOTE_W); clip(a); });
+      relayout();
+      Promise.all([putAll(back), delAll(gone)]).then(function () {
+        try { localStorage.removeItem(UNDO); } catch (e) {}
+        showTools();
+      }).catch(function () { alert("the undo did not save — try again"); });
+    });
+    showTools();
 
     /* the composer */
     var picks = [];  // {blob, url} — images chosen, downscaled, not yet posted
@@ -1691,6 +1773,7 @@
       if (form) form.hidden = !key;
       if (!key) { picks.forEach(function (p) { URL.revokeObjectURL(p.url); }); picks = []; showPicks(); }
       wall.querySelectorAll(".thought").forEach(tools);
+      showTools();
     }
     applyKey();
     if (keyLink) {
