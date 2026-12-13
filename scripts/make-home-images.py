@@ -24,6 +24,7 @@ WIDTHS = (640, 1280)
 
 # key: (source under src/assets/projects, box or None). Its alt text is in ALT below.
 PICKS = {
+    "resilience-ai":          ("resilience-ai/00.jpg", (0, .3, 1, 1)),   # sky cut: the water and the crop fill the card            # floodwater in a field by the Ghaghara, Bahraich, 18 Aug 2026
     "feedback-city":          ("feedback-city/00.jpg", None),            # the only figure: peak demand, simulated
     "solar-city-1":           ("solar-city/detect-1.jpg", None),         # detections he checked by hand: panels
     "solar-city-2":           ("solar-city/detect-2.jpg", None),
@@ -53,6 +54,7 @@ PICKS = {
 
 # what each picture shows, for its alt text (kept to what is visible; the link is named by the title)
 ALT = {
+    'resilience-ai': 'Young crop standing in floodwater in a field by the Ghaghara, Bahraich, the wide river beyond under a grey sky',
     'feedback-city': "Bar chart: the worst peak of a simulated summer month, as a share of the society's contract demand, under four ways of running it",
     'solar-city-1': 'An aerial view of a roof in Singh Nagar, Vijayawada, with a detection circled: it was a panel',
     'solar-city-2': 'Another roof from above, a detection circled: a panel',

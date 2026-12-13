@@ -1,0 +1,35 @@
+{#- fig.37 · from research to product. Rows are resilienceAi.product keep / fix / build; columns the eight uses
+    (resilienceAi.usecases). A dot where the row's uc lists the use. Readable as a table without script;
+    RA_REG.matrix makes rows and use headers choosable and fills the detail line. -#}
+{%- set P = resilienceAi.product -%}
+{%- set U = resilienceAi.usecases -%}
+<div class="rab-mx__wrap">
+<table class="rab-mx">
+  <caption class="rab-sr">Product actions from the field study, grouped keep, fix and build, against the eight uses they serve.</caption>
+  <thead>
+    <tr>
+      <th scope="col" class="rab-mx__c0"><span class="t">(action)</span><span class="u">(use)</span></th>
+      {%- for u in U %}
+      <th scope="col" class="rab-mx__uh"><button type="button" data-col="{{ u.n }}" title="{{ u.n }}. {{ u.t }}" aria-label="use {{ u.n }}: {{ u.t }}">{{ u.n }}</button></th>
+      {%- endfor %}
+    </tr>
+  </thead>
+  {%- for g in [["keep", P.keep], ["fix", P.fix], ["build", P.build]] %}
+  <tbody class="rab-mx__g is-{{ g[0] }}">
+    <tr class="rab-mx__gh"><th scope="rowgroup" colspan="{{ U.length + 1 }}">({{ g[0] }}) {{ g[1].length }}</th></tr>
+    {%- for r in g[1] %}
+    <tr data-r="{{ g[0] }}-{{ loop.index0 }}">
+      <th scope="row"><button type="button" data-row="{{ g[0] }}-{{ loop.index0 }}">{{ r.t }}</button></th>
+      {%- for u in U %}
+      <td data-c="{{ u.n }}">{% if u.n in r.uc %}<span class="rab-mx__dot"></span><span class="rab-sr">serves use {{ u.n }}</span>{% endif %}</td>
+      {%- endfor %}
+    </tr>
+    {%- endfor %}
+  </tbody>
+  {%- endfor %}
+</table>
+</div>
+<ol class="rab-mx__uses" aria-label="the eight uses, in order of priority">
+  {%- for u in U %}<li value="{{ u.n }}">{{ u.t }}</li>{% endfor %}
+</ol>
+<div class="rab-mx__detail" data-detail aria-live="polite"><p class="rab-mx__hint">(choose an action or a use)</p></div>

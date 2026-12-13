@@ -1,0 +1,71 @@
+{#- fig.15 · what the water reaches. Nodes and links are resilienceAi.water; the positions below override its x, y (five
+    columns, boxes 150 wide) so no label overlaps, and the labels are broken by hand. Box = [x, y, lines]. -#}
+{%- set W = resilienceAi.water -%}
+{%- set BW = 150 -%}
+{%- set L = {
+  nepal:   [20, 60, ["release upstream,", "from Nepal"]],
+  rain:    [20, 160, ["monsoon rain"]],
+  away:    [20, 425, ["working-age men", "earning away"]],
+  croc:    [222, 20, ["crocodiles at", "the water"]],
+  river:   [222, 110, ["the Ghaghara rises"]],
+  lanes:   [222, 280, ["unpaved lanes", "turn to mud"]],
+  home:    [222, 420, ["who is at home:", "old people, women,", "children"]],
+  school:  [222, 560, ["school, about two", "months a year"]],
+  fields:  [424, 40, ["standing crop", "under water"]],
+  houses:  [424, 160, ["kuccha houses at", "the water's edge"]],
+  cattle:  [424, 280, ["cattle and goats"]],
+  pumps:   [424, 400, ["hand pumps"]],
+  income:  [626, 40, ["the year's income"]],
+  lekhpal: [626, 160, ["loss reported to", "the Lekhpal"]],
+  loan:    [626, 280, ["the loan for", "the animal"]],
+  health:  [626, 400, ["illness after", "the water"]],
+  relief:  [828, 160, ["relief, often not"]],
+  funds:   [828, 420, ["money for works,", "about two years", "later"]]
+} -%}
+{%- set KIND = { water: "water", land: "land", money: "money", people: "people", office: "an office" } -%}
+<div class="ra-scroll">
+<svg class="ra-svg rab-water" viewBox="0 0 1000 630" role="group" aria-labelledby="rab-water-t">
+  <title id="rab-water-t">What the water reaches. Release upstream from Nepal and the monsoon rain raise the Ghaghara. The river puts standing crop under water, which is the year's income; it reaches kuccha houses at the water's edge, cattle and goats, whose loans remain, and hand pumps, followed by illness; it turns unpaved lanes to mud, which matters for who is at home, old people, women and children, while working-age men earn away; school runs about two months a year; and there are crocodiles at the water. Losses of crop and houses are reported to the Lekhpal; relief often does not follow, and money for works arrives about two years later.</title>
+  <defs>
+    <marker id="rab-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--mute)"/></marker>
+    <marker id="rab-ahw" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ra-water)"/></marker>
+  </defs>
+  <g class="rab-wls">
+  {%- for l in W.links %}{% for a in W.nodes %}{% if a.id == l[0] %}{% for b in W.nodes %}{% if b.id == l[1] %}
+    {%- set p = L[a.id] %}{% set q = L[b.id] %}
+    {%- set pH = p[2].length * 15 + 10 %}{% set qH = q[2].length * 15 + 10 %}
+    {%- if p[0] == q[0] %}
+      {%- set ax = p[0] + BW / 2 %}{% set bx = ax %}
+      {%- if q[1] > p[1] %}{% set ay = p[1] + pH %}{% set by = q[1] %}{% else %}{% set ay = p[1] %}{% set by = q[1] + qH %}{% endif %}
+      {%- set my = (ay + by) / 2 %}
+      {%- set d = "M" + ax + "," + ay + " C" + ax + "," + my + " " + bx + "," + my + " " + bx + "," + by %}
+    {%- else %}
+      {%- if q[0] > p[0] %}{% set ax = p[0] + BW %}{% set bx = q[0] %}{% else %}{% set ax = p[0] %}{% set bx = q[0] + BW %}{% endif %}
+      {%- set ay = p[1] + pH / 2 %}{% set by = q[1] + qH / 2 %}
+      {%- set mx = (ax + bx) / 2 %}
+      {%- set d = "M" + ax + "," + ay + " C" + mx + "," + ay + " " + mx + "," + by + " " + bx + "," + by %}
+    {%- endif %}
+    <g class="rab-wl{% if a.k == 'water' %} is-water{% endif %}{% if a.k == 'office' or b.k == 'office' %} is-office{% endif %}" data-f="{{ a.id }}" data-t="{{ b.id }}">
+      <path d="{{ d }}" class="rab-wl__hit"/>
+      <path d="{{ d }}" class="rab-wl__p" marker-end="url(#{{ 'rab-ahw' if a.k == 'water' else 'rab-ah' }})"/>
+      <text x="{{ ((ax + bx) / 2) | round(1) }}" y="{{ ((ay + by) / 2 - 5) | round(1) }}" text-anchor="middle" class="rab-wl__src">{{ l[2] }}</text>
+    </g>
+  {%- endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+  </g>
+  {%- for n in W.nodes %}{% set p = L[n.id] %}
+  <g class="rab-wn is-{{ n.k }}" data-node="{{ n.id }}" tabindex="0" role="button" aria-label="{{ n.t }} ({{ KIND[n.k] }})">
+    <rect x="{{ p[0] }}" y="{{ p[1] }}" width="{{ BW }}" height="{{ p[2].length * 15 + 10 }}" class="rab-wn__box"/>
+    <rect x="{{ p[0] + 8 }}" y="{{ p[1] + 9 }}" width="7" height="7" class="rab-wn__k"/>
+    <text x="{{ p[0] + 22 }}" y="{{ p[1] + 17 }}">{% for ln in p[2] %}<tspan x="{{ p[0] + 22 }}"{% if not loop.first %} dy="15"{% endif %}>{{ ln }}</tspan>{% endfor %}</text>
+  </g>
+  {%- endfor %}
+  <g class="rab-water__key" transform="translate(424 580)">
+    {%- for k in [["water", "water"], ["land", "land and what is on it"], ["money", "money"], ["people", "people"], ["office", "an office"]] %}
+    {%- set kx = [0, 70, 222, 290, 362][loop.index0] %}
+    <g class="is-{{ k[0] }}"><rect x="{{ kx }}" y="-8" width="7" height="7" class="rab-wn__k"/><text x="{{ kx + 12 }}" y="0" class="t-cap">{{ k[1] }}</text></g>
+    {%- endfor %}
+    <line x1="0" x2="30" y1="18" y2="18" class="rab-wl__p rab-key-dash"/><text x="38" y="22" class="t-cap">a line through an office</text>
+  </g>
+</svg>
+</div>
+<p class="rab-water__info" data-info aria-live="polite">(hover or tap a box to follow its lines)</p>

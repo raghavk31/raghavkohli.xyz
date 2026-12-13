@@ -1,0 +1,77 @@
+{#- fig.41 (my reading): from the network on the ground to a decision, as a table of layers. Each dataset carries
+    what the requests say about it (numbers = bsesFeedback.json items) and the questions that depend on it.
+    Mark: a = available · v = incomplete or to validate · h = held by the utility, not in the platform · n = not at that grain.
+    Which questions depend on which dataset is my reading. Counts in the foot, checked by hand against the rows:
+      q1 (data)   imagery a, terrain v, waterlogging v, register v, GPS v, network v, feeders h, SDO h      → a1 v5 h2 n0
+      q2 (causes) imagery a, terrain v, weather a, waterlogging v, register v, connected load h            → a2 v3 h1 n0
+      q3 (actions) imagery a, terrain v, weather a, waterlogging v, register v, GPS v, network v,
+                   feeders h, SCADA h, SDO h                                                               → a2 v5 h3 n0
+      q4 (invest) imagery a, terrain v, weather a, register v, network v, feeders h, SCADA h,
+                  connected load h, SDO h, vacant land n                                                   → a2 v3 h4 n1 -#}
+{%- set Q = ["1", "2", "3", "4"] -%}
+{%- set DS = [
+  { t: "Satellite imagery and building footprints", s: "a", st: "available", r: "", q: "1234" },
+  { t: "Terrain and land use", s: "v", st: "available, accuracy questioned", r: "30", q: "1234" },
+  { t: "Weather, rainfall history, land surface temperature", s: "a", st: "available; heatwave days before 2026 were missing", r: "41", q: "234" },
+  { t: "Waterlogging records", s: "v", st: "incomplete", r: "24 · 34", q: "123" },
+  { t: "Asset register: substations, grid and EHV stations", s: "v", st: "incomplete", r: "25 · 29 · 31 · 38", q: "1234" },
+  { t: "Asset GPS positions", s: "v", st: "to validate against the utility's", r: "32", q: "13" },
+  { t: "Network lines", s: "v", st: "underground to be added later", r: "33", q: "134" },
+  { t: "Feeders and load", s: "h", st: "held by the utility", r: "7", q: "134" },
+  { t: "SCADA live loading", s: "h", st: "held by the utility", r: "6", q: "34" },
+  { t: "Connected load", s: "h", st: "held by the utility", r: "2", q: "24" },
+  { t: "SDO, zone and pocket boundaries", s: "h", st: "held by the utility", r: "13", q: "134" },
+  { t: "Vacant land at about 1,000 m²", s: "n", st: "not at that grain", r: "8", q: "4" }
+] -%}
+<div class="rd-info">
+  <p class="rd-info__tag">(my reading)</p>
+  <div class="ra-scroll">
+  <table class="rd-info__t">
+    <caption class="rd-vh">Layers from the network on the ground to decisions, the datasets between them, and the questions that depend on each.</caption>
+    <thead>
+      <tr>
+        <th scope="col">(layer)</th><th scope="col">(what it holds)</th><th scope="col">(in the platform)</th><th scope="col">(requests)</th>
+        <th scope="col" class="rd-info__q"><span>1</span>data</th><th scope="col" class="rd-info__q"><span>2</span>causes</th><th scope="col" class="rd-info__q"><span>3</span>actions</th><th scope="col" class="rd-info__q"><span>4</span>invest</th>
+      </tr>
+    </thead>
+    <tbody class="rd-info__L">
+      <tr><th scope="row" rowspan="1">(the network on the ground)</th><td colspan="3">EHV stations, grid substations, 11 kV feeders, transformers, lines above and below ground, connections</td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"></td></tr>
+    </tbody>
+    <tbody class="rd-info__L">
+      <tr><th scope="row">(what is observed)</th><td colspan="3">from orbit, from the weather record, from reports on the ground, and in the utility's own records</td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"></td></tr>
+    </tbody>
+    <tbody class="rd-info__L rd-info__ds">
+      {%- for d in DS %}
+      <tr class="is-{{ d.s }}">
+        {%- if loop.first %}<th scope="row" rowspan="{{ DS | length }}">(datasets)</th>{% endif %}
+        <td>{{ d.t }}</td>
+        <td><span class="rd-mk rd-mk--{{ d.s }}" aria-hidden="true"></span>{{ d.st }}</td>
+        <td class="rd-info__r">{% if d.r %}#{{ d.r | replace(" · ", " · #") }}{% endif %}</td>
+        {%- for q in Q %}<td class="rd-info__c">{% if q in d.q %}<span class="rd-mk rd-mk--{{ d.s }}" role="img" aria-label="question {{ q }} depends on it"></span>{% endif %}</td>{% endfor %}
+      </tr>
+      {%- endfor %}
+    </tbody>
+    <tbody class="rd-info__L">
+      <tr><th scope="row" rowspan="3">(the platform's intelligence)</th><td colspan="3">risk</td><td class="rd-info__c"></td><td class="rd-info__c"><span class="rd-mk rd-mk--q" role="img" aria-label="question 2"></span></td><td class="rd-info__c"></td><td class="rd-info__c"></td></tr>
+      <tr><td colspan="3">causes</td><td class="rd-info__c"></td><td class="rd-info__c"><span class="rd-mk rd-mk--q" role="img" aria-label="question 2"></span></td><td class="rd-info__c"></td><td class="rd-info__c"></td></tr>
+      <tr><td colspan="3">actions</td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"><span class="rd-mk rd-mk--q" role="img" aria-label="question 3"></span></td><td class="rd-info__c"></td></tr>
+    </tbody>
+    <tbody class="rd-info__L">
+      <tr><th scope="row" rowspan="2">(decisions)</th><td colspan="3">maintain · protect</td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"><span class="rd-mk rd-mk--q" role="img" aria-label="question 3"></span></td><td class="rd-info__c"></td></tr>
+      <tr><td colspan="3">invest</td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"></td><td class="rd-info__c"><span class="rd-mk rd-mk--q" role="img" aria-label="question 4"></span></td></tr>
+    </tbody>
+    <tfoot>
+      <tr class="rd-info__gap"><th scope="row" colspan="4">(datasets it needs that the platform did not hold)</th><td class="rd-info__c">2</td><td class="rd-info__c">1</td><td class="rd-info__c">3</td><td class="rd-info__c">5</td></tr>
+      <tr><th scope="row" colspan="4">(datasets it needs that were incomplete or to validate)</th><td class="rd-info__c">5</td><td class="rd-info__c">3</td><td class="rd-info__c">5</td><td class="rd-info__c">3</td></tr>
+      <tr><th scope="row" colspan="4">(datasets it needs, in all)</th><td class="rd-info__c">8</td><td class="rd-info__c">6</td><td class="rd-info__c">10</td><td class="rd-info__c">10</td></tr>
+    </tfoot>
+  </table>
+  </div>
+  <p class="rd-info__key" aria-label="key">
+    <span><span class="rd-mk rd-mk--a" aria-hidden="true"></span>available</span>
+    <span><span class="rd-mk rd-mk--v" aria-hidden="true"></span>incomplete or to validate</span>
+    <span><span class="rd-mk rd-mk--h" aria-hidden="true"></span>held by the utility, not in the platform</span>
+    <span><span class="rd-mk rd-mk--n" aria-hidden="true"></span>not at that grain</span>
+    <span><span class="rd-mk rd-mk--q" aria-hidden="true"></span>where the question is answered</span>
+  </p>
+</div>

@@ -25,6 +25,8 @@ module.exports = [
   { project: "Eco-Machine", card: true, t: "nature doesn't seem to distinguish between waste management and resource production." },
   { project: "Solar City", card: true, t: "how do we manage what we cannot see?" },
   { project: "Feedback City", card: true, t: "what if a city could observe, evaluate and adapt its own functioning?" },
+  // from his Resilience AI brief, 2026-12-14
+  { project: "Resilience AI", card: true, t: "they didn't call it climate. they called it water." },
   { project: "Perspectives", card: true, t: "we started with conversations and tried building a social network around them." },
 
   // The other margin notes became homepage sticky notes (pins, ids mn01-mn24 in D1) on 2026-12-07,
