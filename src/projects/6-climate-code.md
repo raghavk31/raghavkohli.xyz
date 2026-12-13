@@ -21,6 +21,7 @@ covers:
   - { t: /assets/projects/climate-code/c2.jpg, f: /assets/projects/climate-code/c2-f.jpg, w: 1200, h: 630 }
   - { t: /assets/projects/climate-code/c3.jpg, f: /assets/projects/climate-code/c3-f.jpg, w: 1200, h: 630 }
   - { t: /assets/projects/climate-code/c4.jpg, f: /assets/projects/climate-code/c4-f.jpg, w: 1200, h: 630 }
+  - { t: /assets/projects/climate-code/c5.jpg, f: /assets/projects/climate-code/c5-f.jpg, w: 1200, h: 630 }
 lead: "Sixteen small tools, built one a day, each making one public climate or energy dataset readable. I later put them together as one explorer that moves from countries to a single city, read as a grid of 150 m cells, and then to one building. Most of its numbers are modelled or estimated, and each chapter says which."
 next: Pune Metro · transit legibility
 cites:

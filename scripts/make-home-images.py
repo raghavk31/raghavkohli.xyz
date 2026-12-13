@@ -29,7 +29,7 @@ PICKS = {
     "solar-city-2":           ("solar-city/detect-2.jpg", None),
     "solar-city-3":           ("solar-city/detect-3.jpg", None),
     "permutation-city":       ("permutation-city/00.jpg", None),         # one generated plan, Bengaluru
-    "climate-code":           ("climate-code/01.jpg", None),             # the 150 m city grid
+    "climate-code":           ("climate-code/01.jpg", None),             # the 150 m city grid: buildings, Bengaluru
     "plans-ahmedabad":        ("ahmedabad-crcap/00.jpg", None),          # feel-like temperature, May 2021
     "plans-vadodara":         ("vadodara-crcap/15.jpg", (0.5, 0, 1, 1)), # the map page of a spread
     "plans-surat":            ("surat-crcap/00.jpg", None),
@@ -57,7 +57,7 @@ ALT = {
     'solar-city-2': 'Another roof from above, a detection circled: a panel',
     'solar-city-3': 'A third roof from above, a detection circled: a panel',
     'permutation-city': 'One generated plan for the Bengaluru site: blocks, open ground and water',
-    'climate-code': 'A city drawn as a 150 m grid, each cell shaded blue by its value',
+    'climate-code': 'Central Bengaluru drawn as a 150 m grid, each cell shaded blue by its floor area, with the main roads and rail over it',
     'plans-ahmedabad': 'Ahmedabad: feel-like temperature by ward, May 2021',
     'plans-vadodara': 'Vadodara: flood-prone areas mapped ward by ward',
     'plans-surat': 'Surat: every hazard against every fragile system, by zone',
