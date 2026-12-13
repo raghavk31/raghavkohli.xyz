@@ -20,7 +20,7 @@ thumbw: 1200
 thumbh: 800
 covers:
   - { t: /assets/projects/feedback-city/c1.jpg, f: /assets/projects/feedback-city/c1-f.jpg, w: 1200, h: 800 }
-lead: "Many housing societies around Delhi buy electricity in bulk through a single meter and distribute it to the flats themselves. In effect each one is already a small private grid, and its residents' association already sets the rules inside it. That made it a good place to start asking a bigger question: what would it take for the things in a neighbourhood (pumps, cars, batteries, air conditioners, rooftop solar) to coordinate with each other under rules that the residents agree on, and to keep adjusting? So far this is a set of simulations on assumed data, not a field project."
+lead: "Many housing societies around Delhi buy electricity in bulk through a single meter and distribute it to the flats themselves. In effect each one is already a small private grid, and its residents' association already sets the rules inside it. That made it a good place to start asking a bigger question: what would it take for the things in a neighbourhood (pumps, cars, batteries, air conditioners, rooftop solar) to coordinate with each other under rules that the residents agree on, and to keep adjusting? So far this is simulation on assumed data, plus decision experiments on one observed site; it is not a field project."
 chapters:
   - n: "00"
     name: the society
@@ -46,8 +46,8 @@ chapters:
     title: What this does not show
     side: left
 outcome:
-  built: "A system map of a reference society (600 flats, 1,500 kVA contract demand, 200 kWp of rooftop solar); a simulation of a summer month in 15-minute steps under four scenarios; a signed, hash-chained ledger run over the same month with residents who do not always keep their promises; and two early decision experiments that use the Solar City census."
-  next: "Everything so far runs on assumed data. Before going further I need real load profiles from a society, a check of the Solar City inputs against a fixed snapshot, and a way to model deterrence, which the ledger results suggest is where most of its value would be."
+  built: "A system map of a reference society (600 flats, 1,500 kVA contract demand, 200 kWp of rooftop solar); a simulation of a summer month in 15-minute steps under four scenarios; a signed, hash-chained ledger run over the same month with residents who do not always keep their promises; and early decision experiments on the Solar City census, whose observation method was later corrected."
+  next: "The society work runs on assumed data. Before going further I need real load profiles from a society, and a way to model deterrence, which the ledger results suggest is where most of its value would be."
 ---
 ## 00 the society
 
@@ -128,22 +128,25 @@ deterrence yet.
 ## 04 observing
 
 The newest strand goes back to observation. A coordinator can only act on what it can see, and the
-Solar City census showed how much a detection model misses. Using the public cell-level labels, I set
-up a small decision experiment: if a pilot could only visit a few 160 m blocks, chosen by counting the
-installations a model had detected, how much would the model's actual misses cost, compared with a
-complete inventory or with misses scattered at random?
+Solar City census showed how much a detection model misses. So I set up a small decision experiment
+on that one site: if a pilot could only visit a few 160 m blocks, chosen from what a model had
+detected, does it matter where the model's misses fall, and not only how many there are?
 
-At five blocks, a complete inventory leads to about 23 installations, the model's actual detections
-to about 17, and the same number of misses scattered at random to about 18. At three blocks the
-actual misses did slightly better than random ones, so the pattern isn't simple. These are early and provisional: the inputs were transcribed by hand and
-don't yet match the original count exactly, and the search area is a rectangle rather than the true
-survey footprint. I am treating them as a way of setting up the question, not as a result.
+An earlier version of this page gave provisional numbers from a first run whose inputs were
+transcribed by hand. Later experiments corrected how the system's observations are built: some runs
+had drawn on the census itself rather than on the detector alone. I have taken the early numbers off
+this page until the corrected results are written up.
 
 ## 05 limitations
 
 All of this is simulation, on a reference society I described from typical numbers, not from one I
-have measured. None of it has been tried with residents. The findings are about how the system behaves
-under my assumptions, and should be read that way.
+have measured, and on one observed site with one detector. None of it has been tried with residents.
+The findings are about how the system behaves under my assumptions, and should be read that way.
+
+I set the research direction and the questions, and the interpretation is mine; the Solar City census
+is my own data. The code, the simulations and the experiments were implemented with AI coding
+assistants, and the later results were checked by a separate AI agent within the same workflow. None
+of it has been peer reviewed or replicated outside that workflow.
 
 What I find myself thinking about most is less the technology and more the rules: how small a unit of
 governance can be, who decides what counts as better performance, and whether incentives can change
