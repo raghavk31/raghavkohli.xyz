@@ -14,8 +14,8 @@ gallery: true
 {#- one picture: its box is reserved by width/height, the smaller file serves most screens -#}
 {% macro pic(k, s, eager) %}
 {%- set im = homeImages[k] -%}
-<img src="/assets/home/{{ k }}-640.jpg"
-     {%- if im.widths.length > 1 %} srcset="{% for w in im.widths %}/assets/home/{{ k }}-{{ w }}.jpg {{ im.real[loop.index0] }}w{% if not loop.last %}, {% endif %}{% endfor %}"
+<img src="/assets/home/{{ k }}-640.jpg?v={{ im.v }}"
+     {%- if im.widths.length > 1 %} srcset="{% for w in im.widths %}/assets/home/{{ k }}-{{ w }}.jpg?v={{ im.v }} {{ im.real[loop.index0] }}w{% if not loop.last %}, {% endif %}{% endfor %}"
      sizes="(min-width: 1180px) {{ (s * 98) | round }}px, (min-width: 718px) 66vw, 100vw"{% endif %}
      width="{{ im.w }}" height="{{ im.h }}" alt="{{ im.alt }}"
      {%- if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" />

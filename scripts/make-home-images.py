@@ -11,6 +11,7 @@ Nothing is drawn or generated: a pick is resized, and at most windowed to a box 
 (`box` = left, top, right, bottom as fractions) when the figure sits on half of a two-page spread.
 To change a project's picture, change its line here, run this, and commit the new files.
 """
+import hashlib
 import json
 from pathlib import Path
 
@@ -95,7 +96,9 @@ def main():
             t = im if tw >= w else im.resize((tw, round(h * tw / w)), Image.LANCZOS)
             t.save(OUT / f"{key}-{tw}.jpg", quality=82, optimize=True, progressive=True)
             made.append([tw, min(tw, w)])
-        sizes[key] = {"w": w, "h": h, "src": rel, "widths": [m[0] for m in made], "real": [m[1] for m in made], "alt": ALT[key]}
+        sizes[key] = {"w": w, "h": h, "src": rel, "widths": [m[0] for m in made], "real": [m[1] for m in made], "alt": ALT[key],
+                     # a fingerprint of the source, put on the URL so a changed picture is never served from a browser's cache
+                     "v": hashlib.md5((SRC / rel).read_bytes() + repr(box).encode()).hexdigest()[:8]}
         print(key, w, h, [m[0] for m in made])
     DATA.write_text(json.dumps(sizes, indent=1) + "\n", encoding="utf-8")
 
