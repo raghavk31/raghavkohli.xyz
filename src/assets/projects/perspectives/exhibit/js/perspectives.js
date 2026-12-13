@@ -347,10 +347,15 @@ function plate2(){
   const s=$("#p2");
   s.innerHTML=`<div class="w">${head("(ii)","h-II","Designing human interaction","Every evening followed the same plan. Every question got its own map.")}
     <div class="sec"><p class="lab">(a map for every question) grouped by shape, afterwards · <b>hover</b> for its question</p><div class="fld" id="fld"></div></div>
-    <div class="sec fb" id="fb" aria-labelledby="fb-h"></div>
     <p class="src">(sources) the framework pages, 2025–26 · maps drawn with the framework tool we built for Dots, 2026 · grouping by shape is our reading, made afterwards · host names are removed.</p></div>`;
   s.addEventListener("click",e=>{const b=e.target.closest(".sp>button"); if(b&&b.closest("#fld")){openFieldSeq(+b.dataset.i);}});
-  fields(); builder();
+  fields();
+}
+function epilogue(){
+  let s=$("#make"); if(!s){s=document.createElement("section"); s.id="make"; s.className="pl"; s.setAttribute("aria-labelledby","h-E"); const c=$("#credit"); c?c.before(s):$("main",ROOT).append(s);}
+  s.innerHTML=`<div class="w">${head("(epilogue)","h-E","Make a conversation framework","Optional. The way we drew a map for a question, as a sketch you can make here.")}
+    <div class="sec fb" id="fb" aria-label="Make a conversation framework"></div></div>`;
+  builder();
 }
 let FLD=[];
 function fieldItems(){
@@ -389,6 +394,7 @@ function pack(items,W,h0,lab){
 }
 
 const FB={step:0,t:"",why:"",a:"",b:"",dims:[],core:"",shape:null,rel:null,ov:{}};
+const FBDEMO={t:"Balancing Work and Life",why:"the two keep trading places",a:"work",b:"life",dims:["focus time","work friends","good breaks","people who matter"],core:"ease",shape:"G2"};
 const FREL=[["PART","side by side",["G7","G4","G2","G3"]],["OPPOSE","against each other",["G2"]],["ORDER","one after another",["G5","G6","G3","G7","G4","G2"]],["NEST","one inside another",["G4"]],["CROSS","across two questions",["G1","G2"]],["COMPOSE","adding up",["G8"]]];
 const FSH=[["G2","two poles"],["G3","a range"],["G1","two axes"],["G6","a sequence"],["G5","a cycle"],["G4","rings"],["G7","tiles"],["G8","an equation"]];
 const FSTEP=[
@@ -410,8 +416,7 @@ function fbSuggest(){
 }
 function builder(){
   const el=$("#fb"); if(!el)return;
-  el.innerHTML=`<div class="fb-h"><p class="lab" id="fb-h">(a framework of your own) <b>the way we drew a map for a question</b>, as a sketch you can make here</p></div>
-    <div class="fb-g"><div class="fb-q" aria-live="polite"></div><div class="fb-d"><svg class="fb-s" viewBox="0 0 760 540" role="img" aria-label="Your framework, drawn as you answer"></svg><div class="fb-plan"></div></div></div>
+  el.innerHTML=`<div class="fb-g"><div class="fb-q" aria-live="polite"></div><div class="fb-d"><svg class="fb-s" viewBox="0 0 760 540" role="img" aria-label="Your framework, drawn as you answer"></svg><div class="fb-plan"></div></div></div>
     <p class="mono fb-n">a guided version of the framework tool we built for Dots. there, a language model wrote the questions and drew the map; here, simple rules draw it, in your browser. nothing you type is stored or sent.</p>`;
   fbQ(); fbDraw();
   el.addEventListener("input",e=>{const i=e.target.closest("[data-k]"); if(!i)return; const k=i.dataset.k;
@@ -420,7 +425,7 @@ function builder(){
     if(i.dataset.k==="newdim"){const v=i.value.trim(); if(v&&FB.dims.length<6){FB.dims.push(v); i.value=""; fbQ(true); fbDraw();} else if(!v) fbNext(); return;}
     fbNext();});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-act]"); if(!b)return; const a=b.dataset.act;
-    if(a==="next")fbNext(); else if(a==="ex"){FB.t=b.dataset.v; fbNext();} else if(a==="rel"){FB.rel=FB.rel===b.dataset.r?null:b.dataset.r; fbQ();}
+    if(a==="next")fbNext(); else if(a==="demo"){Object.assign(FB,FBDEMO,{dims:[...FBDEMO.dims],ov:{},rel:null,step:6}); fbQ(); fbDraw(); fbPlan();} else if(a==="ex"){FB.t=b.dataset.v; fbNext();} else if(a==="rel"){FB.rel=FB.rel===b.dataset.r?null:b.dataset.r; fbQ();}
     else if(a==="shape"){FB.shape=b.dataset.g; FB.ov={}; if(FB.step<6)FB.step=6; fbQ(); fbDraw(); fbPlan();}
     else if(a==="rmdim"){FB.dims.splice(+b.dataset.j,1); fbQ(); fbDraw(); if(FB.step>=6)fbPlan();}
     else if(a==="again"){Object.assign(FB,{step:0,t:"",why:"",a:"",b:"",dims:[],core:"",shape:null,rel:null,ov:{}}); fbQ(); fbDraw(); $(".fb-plan").innerHTML=""; $(".fb-q input").focus();}
@@ -434,7 +439,7 @@ function fbQ(keepFocus){
   const inp=(k,v,ph,extra="")=>`<input data-k="${k}" value="${esc(v)}" placeholder="${esc(ph||"")}" autocomplete="off" spellcheck="false" aria-label="${esc(ph||k)}" ${extra}>`;
   const EX=["Growing Roots in a City of Strangers","Emotional Dependency","Balancing Work and Life","Is forgiveness for them, or for you?"].filter(t=>Q.some(q=>q.t===t)).slice(0,3);
   q.innerHTML=FSTEP.slice(0,FB.step+1).map((st,i)=>{const cur=i===FB.step; let body="";
-    if(st.k==="t") body=inp("t",FB.t,st.ph)+(cur&&!FB.t?`<p class="mono fb-ex">or one of ours: ${EX.map(t=>`<button data-act="ex" data-v="${esc(t)}">${esc(t)}</button>`).join(" · ")}</p>`:"");
+    if(st.k==="t") body=inp("t",FB.t,st.ph)+(cur&&!FB.t?`<p class="mono fb-ex">or one of ours: ${EX.map(t=>`<button data-act="ex" data-v="${esc(t)}">${esc(t)}</button>`).join(" · ")}<br>or <button data-act="demo">see one drawn, start to finish</button></p>`:"");
     else if(st.k==="why") body=inp("why",FB.why,st.ph);
     else if(st.k==="ab") body=`<div class="fb-ab">${inp("a",FB.a,"one pull")}<span aria-hidden="true">↔</span>${inp("b",FB.b,"the other")}</div>`;
     else if(st.k==="dims") body=`<div class="fb-dims">${FB.dims.map((d,j)=>`<span class="fb-dim" style="--c:${TOOL.pal[j%8]}">${inp("dim",d,"",`data-j="${j}" size="${Math.max(4,d.length)}"`)}<button data-act="rmdim" data-j="${j}" aria-label="Remove ${esc(d)}">×</button></span>`).join("")}${FB.dims.length<6?inp("newdim","",FB.dims.length?"another":st.ph):""}</div>`;
@@ -442,7 +447,7 @@ function fbQ(keepFocus){
     else if(st.k==="shape") body=`<p class="mono fb-rel" role="group" aria-label="How the parts stand to one another">its parts stand ${FREL.map(r=>`<button data-act="rel" data-r="${r[0]}" aria-pressed="${FB.rel===r[0]}" class="${FB.rel===r[0]?"on":""}">${r[1]}</button>`).join(" · ")}</p><div class="fb-sh" role="group" aria-label="Shapes">${FSH.map(([g,n])=>`<button data-act="shape" data-g="${g}" class="${FB.shape===g?"on":""}${sug&&sug.g===g?" sg":""}${rel&&rel[2].includes(g)?" hd":""}" aria-pressed="${FB.shape===g}"><svg viewBox="0 0 44 44" aria-hidden="true">${GG[g]}</svg><span>${n}</span></button>`).join("")}</div>
       ${rel?`<p class="mono fb-why">in the maps we drew, parts that stand ${rel[1]} took ${rel[2].length>1?"these shapes":"this shape"}: ${rel[2].map(g=>FSH.find(f=>f[0]===g)[1]).join(", ")}. our reading of them, made afterwards.</p>`:sug?`<p class="mono fb-why">suggested: ${FSH.find(f=>f[0]===sug.g)[1]}, because ${esc(sug.why)}. any shape will hold it.</p>`:""}`;
     return `<div class="fb-st${cur?" cur":""}"><p class="fb-qq"><span class="no">${k2(i+1)}</span>${esc(st.q)}</p>${body}${cur&&st.k!=="shape"?`<p class="mono fb-go"><button data-act="next">${st.opt&&!(st.k==="ab"?FB.a||FB.b:st.k==="dims"?FB.dims.length:FB[st.k])?"(skip)":"(next) ↵"}</button></p>`:""}</div>`;}).join("")
-    +(FB.step>=6?`<p class="mono fb-end"><button data-act="keep">(keep this drawing)</button> <button data-act="again">(begin again)</button><br>drag any part to move it</p>`:"");
+    +(FB.step>=6?`<p class="mono fb-end"><button data-act="keep">(keep this drawing)</button> <button data-act="again">(begin again)</button><br>drag any part to move it · every answer above can still be changed</p>`:"");
   if(keepFocus){const n=$("[data-k=newdim]",q); if(n)n.focus();}
 }
 const wrapT=(t,n)=>{const w=String(t).trim().split(/\s+/), L=[]; let c=""; w.forEach(x=>{if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()}); if(c)L.push(c); return L.slice(0,4);};
@@ -543,7 +548,7 @@ function openTW(id){const t=(S12.tool||[]).find(x=>x.id===id); if(t) lightbox(tw
 function openAF(k){const a=AF.fw.find(f=>f.k===k); if(a) lightbox(afSrc(k),`${a.t} · drawn by software in the Dots app, ${dshort(a.d)}: the plan on the left, the question's own drawing on the right`);}
 
 const T0="2025-03-08", T1="2026-05-12";
-const WT={"2025-11":.8,"2025-12":.75,"2026-01":2.1,"2026-02":2.1,"2026-03":1.9,"2026-04":2,"2026-05":.45};
+const WT={"2025-11":1.5,"2025-12":1.5,"2026-01":2.1,"2026-02":2.1,"2026-03":1.9,"2026-04":2,"2026-05":.45};
 const PH=[
  {id:"delhi",a:"2025-03-08",b:"2025-06-06",place:"Delhi",what:"circles in living rooms"},
  {id:"blr",a:"2025-06-07",b:"2025-11-09",place:"Bangalore",what:"circles in other people's homes · squares · spheres"},
@@ -583,7 +588,7 @@ function plate3(){
     <div class="mini" aria-hidden="true"></div>
     <div class="sky-wrap"><div class="sky-sc"><div class="sky" aria-label="Fourteen months on one time axis. Photographs above; questions, posters and maps below; then the Dots programme, the system and the experiments."></div></div></div>
     <div class="sky-more"><button class="lnk2" data-panel="app">(how the Dots app worked)</button><button class="lnk2" data-panel="prog">(the Dots programme, January – March 2026)</button>${WH?"":`<button class="lnk2" data-panel="photos">(all photographs)</button>`}<button class="lnk2" data-panel="ill">(illustrations made with our poster generator: not records)</button></div>
-    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · each map is joined to the date of its question · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
+    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · in each period the photographs stand in order of date, and the magnifier gives each one's day · maps: a mark for each at the date of its question, a few drawn · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
   sky();
   s.addEventListener("click",e=>{const x=e.target.closest("[data-x]"); if(x){openX(x.dataset.x,x);return}
     const dd=e.target.closest("[data-day]"); if(dd){openProg(dd.dataset.day,dd);return}
@@ -621,34 +626,33 @@ function sky(){
   const bucket=d=>Math.floor(x(d)/BW), NB=Math.ceil(W/BW)+2;
   let html="", svg="", HB=0;
   const R0="2026-01-01", R1="2026-03-15", HH=narrow?8:Math.max(8,Math.min(10.5,W/140)), progH=(22-10)*HH;
-  const base=new Array(NB).fill(0); if(DP.ev.length) for(let b=bucket(R0)-2;b<=bucket(R1);b++)base[b]=progH+64;
+  const acts=ACT.filter(([,re])=>DP.ev.some(e=>re.test(e.ti))).map(([k])=>k), cpl=Math.max(20,Math.floor((x(R1)-x(R0)-8)/6.1));
+  const legL=Math.ceil(57/cpl)+Math.ceil(acts.join(" · ").length/cpl), legH=legL*13.5+16, progB=DP.ev.length?progH+14+legH+10:0;
   SKY=[]; GRP={};
-  const PBW=BW*2, PW=PBW-3, PHh=Math.round(PW*.7), PC=narrow?9:12;
-  const pb=d=>Math.floor(x(d)/PBW), NPB=Math.ceil(W/PBW)+2, pbase=b=>Math.max(base[Math.floor(b*PBW/BW)]||0,base[Math.floor(((b+1)*PBW-1)/BW)]||0);
   const all=skyItems(); all.forEach(p=>skyReg({...p,full:p.src,m:M(p.src),th:T(p.src)}));
-  const stack=new Array(NPB).fill(0), over=new Array(NPB).fill(0), ups=[];
-  SKY.forEach(p=>{const b=pb(p.d||p.dx); if(stack[b]>=PC){over[b]++;return} ups.push({p,b,n:++stack[b]});});
-  const LW=narrow?150:Math.min(230,W*.15), LH=Math.round(LW*.66), leads=[];
-  PH.forEach(h=>{const by={}; SKY.forEach(p=>{if(p.k==="ph"&&!p.vid&&p.d&&inPh(p.d,h))(by[p.d]=by[p.d]||[]).push(p)}); const best=Object.values(by).sort((a,b)=>b.length-a.length)[0]; if(best)leads.push({h,p:best[0]});});
-  const Ytop=70+LH+22, need=Math.max(6*(PHh+3),...stack.map((n,b)=>n*(PHh+3)+pbase(b)+(over[b]?14:0))), Y0=Ytop+need+8;
+  const FLDS=[["2025-03-08","2025-06-06",0,0],["2025-06-07","2025-11-09",0,0],["2025-11-10","2025-12-31",DP.ev.length?44:0,0],[R0,R1,0,progB],["2026-03-16",T1,0,0]];
+  const FH=narrow?330:Math.max(300,Math.min(430,W*.3)), GP=3, Ytop=58, tiles=[]; let need=progB;
+  FLDS.forEach(([a,b,padR,bs])=>{const its=SKY.filter(p=>{const d=p.d||p.dx; return d>=a&&d<=b;}).sort((p,q)=>(p.d||p.dx)<(q.d||q.dx)?-1:(p.d||p.dx)>(q.d||q.dx)?1:0), N=its.length; if(!N)return;
+    const xa=x(a)+(a===T0?0:7), xb=x(b)-7-padR, fw=Math.max(40,xb-xa), h=Math.max(80,FH-bs);
+    const WM=narrow?66:86; let cols=1, w=WM;
+    for(cols=1;cols<=N;cols++){w=Math.min(WM,(fw-GP*(cols-1))/cols); if(Math.ceil(N/cols)*(w*.7+GP)<=h||w<=22)break;}
+    const th=w*.7; let i=0;
+    for(let c=0;c<cols;c++){const n=Math.floor((c+1)*N/cols)-Math.floor(c*N/cols); for(let r=0;r<n;r++)tiles.push({p:its[i++],L:xa+c*(w+GP),up:bs+(r+1)*(th+GP),w,h:th}); need=Math.max(need,bs+n*(th+GP));}});
+  const Y0=Ytop+need+10;
   const tile=(p,L,Tp,w,h,cls="")=>`<button class="th ph${p.vid?" vid":""}${cls}" style="left:${L.toFixed(1)}px;top:${Tp.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" ${p.d?`data-d="${p.d}"`:""} data-s="${p.ix}" aria-label="${p.vid?"Video":"Photograph"}, ${esc(p.cap)}"><img src="${p.th}" alt="" loading="lazy"></button>`;
-  ups.forEach(({p,b,n})=>{html+=tile(p,b*PBW+1.5,Y0-5-pbase(b)-n*(PHh+3),PW,PHh);});
-  over.forEach((k,b)=>{if(k)html+=`<span class="more-n" style="left:${b*PBW+1.5}px;top:${Y0-5-pbase(b)-PC*(PHh+3)-14}px">+${k}</span>`;});
-  leads.forEach(({h,p})=>{const a=x(h.a), L=Math.min(a+6,W-LW), xd=x(p.d); html+=tile(p,L,52,LW,LH," lead");
-    svg+=`<path class="rail" d="M${(L+LW*.5).toFixed(1)} ${52+LH}V${52+LH+8}L${xd.toFixed(1)} ${Y0-pbase(pb(p.d))-8}"/>`;});
+  tiles.forEach(t=>{html+=tile(t.p,t.L,Y0-5-t.up,t.w,t.h);});
   PH.forEach(ph=>{const a=x(ph.a),b=x(ph.b); html+=`<p class="ph-l" style="left:${a+6}px;top:0;width:${Math.max(90,b-a-16)}px">${ph.place}<span>${esc(ph.what)}</span></p>`;
     svg+=`<line class="tick" x1="${a}" x2="${a}" y1="2" y2="${Y0}" stroke-dasharray="1 3"/>`; if(ph.id==="dots")svg=`<rect class="band" x="${a}" y="0" width="${b-a}" height="__HB__"/>`+svg;});
   if(DP.ev.length){
     const Yb=Y0-14, hy=h=>Yb-progH+(h-10)*HH, dayW=Math.max(2,(x("2026-01-02")-x("2026-01-01"))-1);
-    [12,15,18,21].forEach(h=>{svg+=`<line class="grid" x1="${x(R0)-2}" x2="${x(R1)}" y1="${hy(h)}" y2="${hy(h)}"/><text x="${x(R0)-34}" y="${hy(h)+3}">${h}:00</text>`;});
+    [12,15,18,21].forEach(h=>{svg+=`<line class="grid" x1="${x(R0)-2}" x2="${x(R1)}" y1="${hy(h)}" y2="${hy(h)}"/><text x="${x(R0)-8}" y="${hy(h)+3}" text-anchor="end">${h}:00</text>`;});
     const byDay={}; DP.ev.forEach(e=>(byDay[e.d]=byDay[e.d]||[]).push(e));
     Object.entries(byDay).forEach(([d,es])=>{ if(d<R0)return; const L=x(d)-dayW/2;
       es.filter(e=>e.f==="dot").forEach(()=>{svg+=`<rect x="${L.toFixed(1)}" y="${hy(16.8).toFixed(1)}" width="${dayW.toFixed(1)}" height="${(hy(21.2)-hy(16.8)).toFixed(1)}" fill="#C4166F" fill-opacity=".09"/>`;});
       es.filter(e=>e.f!=="dot").forEach(e=>{const [hh,mm]=(e.t||"18:00").split(":").map(Number), Y=hy(hh+mm/60);
         svg+=`<rect x="${L.toFixed(1)}" y="${(Y-2).toFixed(1)}" width="${dayW.toFixed(1)}" height="${e.f==="square"?6:4}" fill="${FCOL[e.f]||"#1C1B18"}"/>`;});
       html+=`<button class="dayb" data-day="${d}" data-d="${d}" style="left:${L}px;top:${hy(10)}px;width:${dayW+1}px;height:${hy(22)-hy(10)}px" aria-label="The programme at Dots, ${dshort(d)}" title="${dshort(d)} · ${es.filter(e=>e.f!=="dot").map(e=>e.t+" "+e.ti).join(" · ")||es.map(e=>e.ti).join(" · ")}"></button>`;});
-    const acts=ACT.filter(([,re])=>DP.ev.some(e=>re.test(e.ti))).map(([k])=>k);
-    html+=`<span class="ann pa" style="left:${x(R0)+4}px;top:${hy(10)-44}px;width:${x(R1)-x(R0)-8}px"><b>the day at Dots</b>, january – march 2026 · one mark per session: <b style="color:var(--p)">arc</b> · <b style="color:#D9779F">square</b> · <b>circle</b> · tinted, the open house<br>${acts.map(esc).join(" · ")}</span>`;
+    html+=`<span class="ann pa" style="left:${x(R0)+1}px;top:${hy(10)-legH-4}px;width:${x(R1)-x(R0)-4}px"><b>the day at Dots</b> · <b style="color:var(--p)">arc</b> · <b style="color:#D9779F">square</b> · <b>circle</b> · <i>open house</i><br>${acts.map(esc).join(" · ")}</span>`;
   }
   svg+=`<line class="ax" x1="0" x2="${W}" y1="${Y0}" y2="${Y0}"/>`;
   for(let t=Date.parse("2025-03-10");t<Date.parse(T1);t+=7*864e5){const xx=x(new Date(t).toISOString().slice(0,10)); svg+=`<line class="wk" x1="${xx}" x2="${xx}" y1="${Y0}" y2="${Y0+3}"/>`;}
@@ -666,16 +670,16 @@ function sky(){
     ...(S12.handNew||[]).map(h=>{const q=Q.find(q=>(q.fwn||[]).includes(h.id)); return q&&q.d?{d:q.d,src:fniSrc(h.id),full:fnSrc(h.id),t:h.t,qid:prim(q.id)}:null}).filter(Boolean),
     ...AF.fw.map(a=>({d:a.d,src:afcSrc(a.k),full:afSrc(a.k),t:a.t})),
     ...(S12.tool||[]).filter(t=>t.d).map(t=>({d:t.d,src:tiSrc(t.id),full:twSrc(t.id),t:t.t}))].sort((a,b)=>a.d<b.d?-1:1);
-  const Ym=Math.max(...col)+64; let R=3,C,cw;
-  for(R=3;R<=9;R++){C=Math.ceil(maps.length/R); cw=W/C; if(cw>=(narrow?92:W>1300?92:84))break;}
-  const ch=Math.round(cw*.74);
-  maps.forEach((m,i)=>{const c=Math.floor(i/R), r=i%R, L=c*cw, Tc=Ym+r*(ch+10), cx=L+cw/2, xd=x(m.d);
+  const Ym=Math.max(...col)+46, mw=narrow?76:Math.max(66,Math.min(88,W/17)), mh=Math.round(mw*.74), leadSrc=new Set(Object.values(LEAD).map(isoSrc)), firstSoft=maps.find(m=>!m.qid);
+  svg+=`<line class="grid" x1="0" x2="${W}" y1="${Ym}" y2="${Ym}"/>`;
+  [...new Set(maps.map(m=>m.d))].forEach(d=>{const t=x(d); svg+=`<line class="lnk${d>="2026-02-23"?" p":""}" x1="${t}" x2="${t}" y1="${Ym-4}" y2="${Ym+4}"/>`;});
+  const shown=[]; [...maps].sort((a,b)=>((leadSrc.has(b.src)|0)*2+(b===firstSoft|0))-((leadSrc.has(a.src)|0)*2+(a===firstSoft|0))).forEach(m=>{const cx=Math.max(mw/2,Math.min(W-mw/2,x(m.d))); if(shown.every(o=>Math.abs(o.cx-cx)>=mw+8))shown.push({m,cx});});
+  shown.sort((a,b)=>a.cx-b.cx).forEach(({m,cx})=>{const xd=x(m.d);
     const ix=skyReg({k:"mp",g:"maps",d:m.d,full:m.full,m:m.src,th:T(m.src),cap:`${m.t} · ${dshort(m.d)}`,qid:m.qid});
-    svg+=`<path class="rail" d="M${xd.toFixed(1)} ${Ym-58}L${xd.toFixed(1)} ${Ym-50}L${cx.toFixed(1)} ${Ym-14}"/>`;
-    html+=`<button class="th mp" style="left:${(L+4).toFixed(1)}px;top:${Tc}px;width:${(cw-8).toFixed(1)}px;height:${ch}px" data-s="${ix}" data-d="${m.d}" aria-label="Map: ${esc(m.t)}, ${dshort(m.d)}"><img src="${T(m.src)}" alt="" loading="lazy"></button>`;});
-  svg+=`<line class="grid" x1="0" x2="${W}" y1="${Ym-58}" y2="${Ym-58}"/>`;
-  html+=`<span class="ann" style="left:2px;top:${Ym-80}px"><b>maps</b>, one for each question, in order · march 2025 – april 2026</span>`;
-  HB=Ym-66; const endM=Ym+R*(ch+10); for(let b=0;b<NB;b++)col[b]=Math.max(col[b],endM);
+    svg+=`<path class="rail" d="M${xd.toFixed(1)} ${Ym+4}L${cx.toFixed(1)} ${Ym+14}"/>`;
+    html+=`<button class="th mp" style="left:${(cx-mw/2).toFixed(1)}px;top:${Ym+18}px;width:${mw.toFixed(1)}px;height:${mh}px" data-s="${ix}" data-d="${m.d}" aria-label="Map: ${esc(m.t)}, ${dshort(m.d)}"><img src="${T(m.src)}" alt="" loading="lazy"></button>`;});
+  html+=`<span class="ann" style="left:2px;top:${Ym-20}px"><b>maps</b> · a mark for each, at the date of its question · ${shown.length} of ${maps.length} drawn here · all of them are in (ii)</span>`;
+  HB=Ym-30; const endM=Ym+18+mh+6; for(let b=0;b<NB;b++)col[b]=Math.max(col[b],endM);
   const Ys=Math.max(...col)+34;
   SYS.forEach((l,i)=>{const yy=Ys+i*17, a=x(l.a), b=x(l.b); svg+=`<line class="ln${l.cls==="proposed"?" c":""}${l.s?" s":""}" x1="${a}" x2="${b}" y1="${yy}" y2="${yy}"/>`;
     if(l.ticks) [...new Set(l.ticks())].forEach(d=>{const t=x(d); if(t!=null)svg+=`<line class="${l.s?"lnk p":"lnk"}" x1="${t}" x2="${t}" y1="${yy-3}" y2="${yy+3}"/>`;});
@@ -871,7 +875,7 @@ function lbShow(){ const lb=lbEl(), it=LB.items[LB.i], im=$("img",lb), n=LB.item
 function lbSeq(items,i,ret){ if(!items.length)return; LB.items=items; LB.i=Math.max(0,i); LB.ret=ret||document.activeElement; lbShow(); }
 function lightbox(src,cap,qid){ lbSeq([{src,cap,qid}],0); }
 window.__lightbox=lightbox;
-window.__pz={sky:()=>SKY,fld:()=>FLD};
+window.__pz={sky:()=>SKY,fld:()=>FLD,art:()=>Object.values(NODE).flatMap(n=>nodeArt(n).map(a=>a.src))};
 document.addEventListener("click",e=>{const z=e.target.closest("img.zoom");if(z){e.stopPropagation();e.preventDefault();const k=z.dataset.qq||(z.closest("[data-q]")||{}).dataset?.q;
   const row=z.closest(".thumbs,.jr,.illg")?[...z.closest(".dr,.thumbs").querySelectorAll("img.zoom")]:[z];
   lbSeq(row.map(im=>({src:im.dataset.full||im.currentSrc||im.src,th:im.currentSrc||im.src,cap:im.dataset.cap||im.alt,qid:k&&QI[k]?k:null})),row.indexOf(z),z);}},true);
@@ -879,7 +883,7 @@ document.addEventListener("click",e=>{const z=e.target.closest("img.zoom");if(z)
 async function boot(){
   try{await Promise.all(["400 12px 'Inter Tight'","500 100px 'Inter Tight'","500 12px 'Inter Tight'","400 11px 'IBM Plex Mono'"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
   {const x14=XP.find(e=>e.id==="X14"); if(x14&&AF.fw.length) x14.span=[AF.fw[0].d,"2026-04-30"];}
-  header(); opening(); drawer(); plate2(); plate3(); credit();
+  header(); opening(); drawer(); plate2(); plate3(); epilogue(); credit();
   kgDraw();
   const fromHash=()=>{const h=location.hash.match(/^#q=(.+)$/); if(h&&QI[decodeURIComponent(h[1])]) openQ(decodeURIComponent(h[1]));};
   fromHash(); addEventListener("hashchange",fromHash);
