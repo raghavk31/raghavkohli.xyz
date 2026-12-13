@@ -37,6 +37,7 @@ PICKS = {
     "state-of-cities":        ("state-of-cities/00.jpg", None),
     "urban-greening":         ("urban-greening/24.jpg", None),           # an aerial from the policy book
     "koliwadas":              ("koliwadas/00.jpg", None),
+    "perspectives":           ("perspectives/cover-2400.jpg", None),     # a field of the maps drawn for conversations (make-perspectives-cover.py)
     "living-heritage":        ("living-heritage/04.jpg", None),          # the workshop with Ambli's children
     "rebel-bodies":           ("rebel-bodies/06.jpg", None),             # Bhadra, the market crowd
     "urban-performances":     ("urban-performances/00.jpg", None),
@@ -65,6 +66,7 @@ ALT = {
     'state-of-cities': 'Cities at crossroads: a strip of drawn city scenes from the State of Cities report',
     'urban-greening': 'The Ahmedabad riverfront promenade and its terraced garden, from above',
     'koliwadas': 'Worli Koliwada drawn as a commons, the fishing village at the tip of the peninsula',
+    'perspectives': 'A field of overlapping diagrams, each one a map drawn for a single conversation: circles, cycles, scales, grids and rings in soft colours',
     'living-heritage': 'Children of Ambli sitting in a circle at a workshop',
     'rebel-bodies': 'Bhadra plaza as a fairground: the market crowd seen from above',
     'urban-performances': 'The screen: a face projected large on a cloth hung between old walls, in black and white',

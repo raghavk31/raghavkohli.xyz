@@ -1,6 +1,6 @@
-/* Phones keep the site's first size (2026-10-11). The site itself is drawn at 87.5%: every px in main.css and
-   perspectives.css was scaled by .875. This writes a copy of each sheet with those sizes put back (x 8/7), which
-   base.njk / perspectives.njk load after the sheet itself under (max-width: 540px). Edit only the sheets; the
+/* Phones keep the site's first size (2026-10-11). The site itself is drawn at 87.5%: every px in main.css was scaled by .875
+   (perspectives.css too, until that page was archived to docs/archive/perspectives-v1/). This writes a copy of each sheet with those sizes put back (x 8/7), which
+   base.njk loads after the sheet itself under (max-width: 540px). Edit only the sheets; the
    phone copies follow on every build.
    Left alone, as in the scaling: hairlines (1px and under) and SVG text and strokes, which scale with their
    viewBox. The card's --cpad / --cq come from index.njk at the 87.5% size, so they are multiplied here.
@@ -33,7 +33,7 @@ module.exports = class {
   data() {
     return {
       pagination: { data: "sheets", size: 1, alias: "sheet" },
-      sheets: ["main", "perspectives"],
+      sheets: ["main"],
       permalink: (d) => `/assets/css/${d.sheet}.phone.css`,
       eleventyExcludeFromCollections: true,
     };

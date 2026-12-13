@@ -42,7 +42,7 @@
 {%- for p in collections.projects %}
   {{ p.url | dump | safe }}: {
     "name": {{ p.data.title | dump | safe }},
-    "app": {{ (p.data.layout == "climate-code.njk") | dump | safe }},
+    "app": {{ (p.data.layout == "climate-code.njk" or (p.data.exhibit or false)) | dump | safe }},
     "question": {{ (p.data.story_title or p.data.question) | dump | safe }},
     "subtitle": {{ (p.data.subtitle or "") | dump | safe }},
     "gallery": {{ (p.data.gallery or []) | dump | safe }},

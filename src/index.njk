@@ -82,7 +82,7 @@ gallery: true
 <figure class="ex ex--{{ it.kind }} n-{{ L.n }}{% if it.imgs.length > 1 %} ex--many{% endif %}" data-item data-group="{{ grp }}" data-topics="{{ (d.topics or []) | join(' ') }}" style="{{ place(L) }}">
   {#- the link carries the picture and the caption; its name is the title, its description what it is and
       where it stands (status), so "simulation only" is read out as well as shown -#}
-  <a class="ex__link" href="{{ p.url }}"{% if d.layout != "climate-code.njk" %} data-project="{{ p.url }}"{% endif %} aria-labelledby="{{ cid }}-t" aria-describedby="{{ cid }}-d">
+  <a class="ex__link" href="{{ p.url }}"{% if d.layout != "climate-code.njk" and not d.exhibit %} data-project="{{ p.url }}"{% endif %} aria-labelledby="{{ cid }}-t" aria-describedby="{{ cid }}-d">
     <div class="ex__frame{% if it.imgs.length > 1 %} ex__frame--row{% endif %}{% if it.kind == 'type' %} ex__frame--type{% endif %}">
       {%- if it.kind == "type" %}
       {#- no photograph on the site yet: the project's own question stands in its place, set in type -#}
