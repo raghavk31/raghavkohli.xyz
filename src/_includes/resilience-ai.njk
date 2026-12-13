@@ -1,0 +1,526 @@
+---
+layout: base.njk
+---
+{#- Resilience AI (/work/resilience-ai/). One page in two chapters: 01 Bahraich, a documentary run of photographs with the
+    analysis coming out of them; 02 Delhi, drawn and denser, since there are no photographs of the network to show. They
+    share one column, one figure system (fig.NN + caption under) and one rail. The words are here; the structured
+    material is src/_data/resilienceAi.js and src/_data/bsesFeedback.json; the figures that move are drawn by
+    src/assets/resilience-ai/ra.js (each <div data-ra="…"> is one of them, with a readable fallback inside it).
+    Evidence for each sentence: D:\work\ResilienceAI\_portfolio\02-evidence-register.md (internal). Labels that matter:
+    (illustrative) = drawn to explain, not data · (proposed) = a recommendation, not built · (my reading) = interpretation. -#}
+{%- set R = resilienceAi -%}
+{%- set A = "/assets/projects/resilience-ai/" -%}
+{%- macro ph(key, cap, fig, cls, alt) -%}
+<figure class="ra-ph{% if cls %} {{ cls }}{% endif %}">
+  <img src="{{ A }}ph-{{ key }}.jpg" srcset="{{ A }}ph-{{ key }}-s.jpg 900w, {{ A }}ph-{{ key }}.jpg 1800w" sizes="(max-width: 700px) 100vw, 80vw" width="1800" height="1350" alt="{{ alt or cap }}" loading="lazy" decoding="async" />
+  {%- if cap or fig %}<figcaption class="plate__cap">{% if fig %}<span class="n">{{ fig }}</span>{% endif %}<span>{{ cap }}</span></figcaption>{% endif %}
+</figure>
+{%- endmacro -%}
+{%- macro note(text, pos, alt) -%}<aside class="ra-note{% if pos %} ra-note--{{ pos }}{% endif %}{% if alt %} alt{% endif %}" aria-label="margin note"><p>{{ text | safe }}</p></aside>{%- endmacro -%}
+<link rel="stylesheet" href="/assets/resilience-ai/ra.css?v={{ v }}" />
+<article class="detail ra" data-ra-page>
+  <a class="detail__back" href="/#work">(&larr; selected work)</a>
+  <span class="detail__qlabel">(resilience ai)</span>
+  <h1 class="detail__q">{{ question }}</h1>
+  <div class="detail__head">
+    <div class="detail__headtext">
+      <p class="detail__sub">{{ subtitle }}</p>
+      <p class="detail__lead">{{ lead }}</p>
+    </div>
+    <dl class="detail__index">
+      <div><dt>(role)</dt><dd>{{ role }}</dd></div>
+      <div><dt>(organisation)</dt><dd>{{ organisation }}</dd></div>
+      <div><dt>(period)</dt><dd>{{ period }}</dd></div>
+      <div><dt>(places)</dt><dd>{{ context }}</dd></div>
+      <div><dt>(status)</dt><dd class="status">{{ status }}</dd></div>
+    </dl>
+  </div>
+
+  {#- the rail: chapters, and the part of the chapter you are in. Sticky under the site header. -#}
+  <nav class="ra-rail" aria-label="parts of this project" data-rail>
+    <a href="#ra-00" data-go="ra-00">00 <span>who is it for</span></a>
+    <a href="#ra-01" data-go="ra-01">01 <span>bahraich</span></a>
+    <a href="#ra-02" data-go="ra-02">02 <span>delhi</span></a>
+    <a href="#ra-03" data-go="ra-03">03 <span>both</span></a>
+    <span class="ra-rail__now" data-rail-now></span>
+  </nav>
+
+  {# ================================================================ 00 #}
+  <section class="ra-s" id="ra-00" data-name="who is it for">
+    <p class="ra-lbl">(00) who is it for</p>
+    <h2 class="ra-h">The organisations buying the platform were not the people expected to use it.</h2>
+    <div class="ra-txt">
+      <p>Resilience360 reads satellite imagery, terrain and weather to classify every building in an area by its exposure to floods, heat and other hazards, and turns that into reports and disaster management plans. Its customers are governments, development agencies and companies.</p>
+      <p>In Bahraich the chain ran from UNICEF and the UN Resident Coordinator's Office, through RedR India, to 25 Gram Panchayats. Their maps, risk assessments and plans had been delivered at the end of 2025. When I joined, nobody could say whether anyone in those Panchayats had opened the platform since. Logins were not being recorded, and the usage columns in our own tracker were empty. In August I proposed that we go to the villages.</p>
+    </div>
+    <figure class="ra-fig ra-chain" aria-label="from the buyer to the user">
+      <ol class="ra-chain__row">
+        <li><b>UNICEF · UN RCO</b><span>fund the programme</span></li>
+        <li><b>RedR India</b><span>contracts it</span></li>
+        <li><b>Resilience AI</b><span>delivers maps, assessments, plans</span></li>
+        <li><b>25 Gram Panchayats</b><span>in Bahraich, of 75 in three states</span></li>
+        <li class="is-q"><b>who opens it?</b><span>the Pradhan, the secretary, a teacher, a farmer</span></li>
+      </ol>
+      <figcaption class="plate__cap"><span class="n">fig.01</span><span>Who bought the platform, and who it was for. By August the plans had been delivered, and there was no record of anyone at the end of the chain using them.</span></figcaption>
+    </figure>
+    <figure class="ra-fig ra-mods">
+      <div class="ra-mods__row">
+        <div><img src="{{ A }}s-dashboard.jpg" alt="The Resilience360 dashboard for Baghaiya: weather, an alerts box, a map, and summary panels for the platform's modules." loading="lazy" /><p><b>Pulse</b> weather, alerts and a calendar of what to do</p></div>
+        <div><img src="{{ A }}s-ressolv.jpg" alt="ResSolv: building footprints over a satellite image of Ghureharipur, coloured by risk class." loading="lazy" /><p><b>ResSolv</b> every structure, classified by risk</p></div>
+        <div><img src="{{ A }}s-rescore.jpg" alt="ResScore: a resilience questionnaire, its first page asking for a company profile." loading="lazy" /><p><b>ResScore</b> a resilience assessment, as a questionnaire</p></div>
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.02</span><span>Three of the platform's parts, as they stood in September 2026: the dashboard, the structure map and the assessment. ResSuite, not shown, writes the reports and plans. Screenshots cropped to the product.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ================================================================ 01 · Bahraich #}
+  <header class="ra-ch ra-ch--photo" id="ra-01" data-name="bahraich">
+    <div class="ra-bleed ra-ch__media">
+      <video src="{{ A }}v-river.mp4" poster="{{ A }}v-river.jpg" muted loop playsinline preload="none" data-autoplay aria-label="The wide brown river seen from a boat, the far bank a thin line of trees."></video>
+    </div>
+    <div class="ra-ch__txt">
+      <p class="ra-lbl">(01) disaster governance · Bahraich, Uttar Pradesh</p>
+      <h2 class="ra-ch__h">A floodplain on the Ghaghara</h2>
+      <p class="ra-ch__sub">UN Resident Coordinator's Office and UNICEF India, through RedR India · August to September 2026</p>
+    </div>
+  </header>
+
+  <section class="ra-s" id="ra-place" data-name="the place">
+    <p class="ra-lbl">(1.1) the place</p>
+    <h2 class="ra-h">Every monsoon the Ghaghara rises over the fields.</h2>
+    <div class="ra-txt">
+      <p>Bahraich is on the Nepal border, in the north of Uttar Pradesh. Its western side is the Ghaghara, which comes down from Nepal as the Karnali and spreads wide and shallow across the plain. Every monsoon it rises over the fields along it.</p>
+      <p>The programme, eGPDMP, was meant to connect two plans every Gram Panchayat keeps: its development plan, which carries money, and its disaster management plan, which mostly does not. It covered 75 Gram Panchayats in Uttar Pradesh, Bihar and Tamil Nadu, 25 of them in Bahraich. On 18 August 2026 I spent the day in Ghureharipur, on the river, with people from Ghureharipur and neighbouring Panchayats: Bhauri, Bhadwani, Nandwal and Sangawa came up through the day.</p>
+    </div>
+    <figure class="ra-fig ra-walk" data-ra="walk" data-src="{{ A }}map-walk.json?v={{ v }}" data-a="{{ A }}">
+      <div class="ra-walk__map" data-map><p class="ra-nojs">(map · needs javascript)</p></div>
+      <div class="ra-walk__ph" data-ph aria-live="polite"></div>
+      <figcaption class="plate__cap"><span class="n">fig.03</span><span>Where the photographs on this page were taken, placed by their own location data, on the Ghaghara as OpenStreetMap drew it in 2020. The river moves every year; its 2020 outline is a reference, not the bank on the day. Bhadwani and Sangawa are placed roughly, to about a kilometre, from photographs sent from there four days later.</span></figcaption>
+    </figure>
+  </section>
+
+  <div class="ra-bleed ra-seq" aria-label="photographs from the walk">
+    {{ ph("river-flat", "", "", "", "The Ghaghara in flood: flat brown water to the horizon under a grey sky.") }}
+    {{ ph("waterlogged", "", "", "", "A field of young crop standing in sheet water near the river.") }}
+    {{ ph("huts", "", "", "", "Thatched houses and a tree at the edge of a field.") }}
+  </div>
+  <p class="ra-seqcap plate__cap"><span class="n">fig.04–06</span><span>The river at 11:38; a field of young crop under sheet water at 11:30; houses at the edge of the fields at 11:28. 18 August 2026.</span></p>
+
+  <section class="ra-s ra-s--quiet">
+    <div class="ra-grid2">
+      {{ ph("walls", "Mud walls with relief work, 11:56. Further from the water the village has brick houses; at the edge it is mud and thatch.", "fig.07") }}
+      {{ ph("solar", "A solar panel fixed to a mud wall. A few households had bought their own, to light the house when the grid does not.", "fig.08") }}
+    </div>
+    <div class="ra-grid3">
+      {{ ph("maize", "Maize and sugarcane beside the path, 11:22.", "fig.09") }}
+      {{ ph("cattle", "Goats on the last strip of high ground by the river, 14:10.", "fig.10") }}
+      {{ ph("lane", "An unpaved lane between fields, 11:28.", "fig.11") }}
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.2 the day #}
+  <section class="ra-s" id="ra-day" data-name="18 august">
+    <p class="ra-lbl">(1.2) 18 August</p>
+    <h2 class="ra-h">I stopped demonstrating the platform and handed over the tablet.</h2>
+    <div class="ra-txt">
+      <p>The day was a group consultation, a walk along the river and through the lanes, conversations at doorsteps and on the embankment, four longer interviews, and the platform, finally in people's own hands. About twenty people took part. The four I interviewed did four different jobs: the Pradhan of Bhauri, who approves what the Panchayat spends; a farmer who also teaches disaster preparedness in schools; the government grain vendor, who keeps rations moving in a flood; and a farmer who rears cattle.</p>
+      <p>For the last part I gave people the tablet and watched what they did with it. They found their own village, looked for where the water stands, and paged through the forecast.</p>
+    </div>
+    <figure class="ra-fig ra-day" data-ra="day">
+      {%- include "ra/day.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.12</span><span>The day by the clocks of the photographs and recordings, in Indian time. Each mark is a file in the archive; the three long bars are the conversations recorded on the camera. The counts underneath are the field study's. The voice recordings carry no reliable time and are counted, not placed.</span></figcaption>
+    </figure>
+    <div class="ra-pair ra-pair--wide">
+      <figure class="ra-ph"><video src="{{ A }}v-tablet.mp4" poster="{{ A }}v-tablet.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Hands holding a tablet showing the platform's map, a laptop open beside it on a brick ledge."></video><figcaption class="plate__cap"><span class="n">fig.13</span><span>The tablet, handed over, 15:25.</span></figcaption></figure>
+      {{ ph("tablet-chairs", "Two of the Panchayat representatives working through the platform, 15:25.", "fig.14") }}
+    </div>
+    {{ note("I had planned a usability score. On a riverbank, in a group, it could not be taken, and the report says so. What I have is what I saw: recognition, not yet operation.", "r") }}
+  </section>
+
+  {# ---------------------------------------------------------------- 1.3 water #}
+  <section class="ra-s" id="ra-water" data-name="water">
+    <p class="ra-lbl">(1.3) water</p>
+    <h2 class="ra-h">They didn't call it climate. They called it water.</h2>
+    <div class="ra-txt">
+      <p>Nobody spoke about disaster in the abstract. They spoke about water: the village surrounded, the fields under it, the release upstream from Nepal on top of the rain. They were right about the cause. What a flood does here depends on what it reaches, and most of what it reaches is tied to something else.</p>
+    </div>
+    <figure class="ra-fig ra-water" data-ra="water">
+      {%- include "ra/water.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.15</span><span>What the water reaches, as people described it and as I saw it on the day. Each line is something said or seen, not a model; hover or tap a box for the note behind it. The lines are not weighted, and they are not true of every household.</span></figcaption>
+    </figure>
+    <div class="ra-grid3">
+      {{ ph("doorstep", "A doorstep conversation, 11:58. Those at home were mostly older men, women and children; many working-age men earn away from the village.", "fig.16") }}
+      {{ ph("hut", "An animal shelter against the field, on ground barely raised above it.", "fig.17") }}
+      {{ ph("pavilion", "A community pavilion, 13:46.", "fig.18") }}
+    </div>
+    {{ note("A loan for a cow outlives the cow.", "l", true) }}
+  </section>
+
+  {# ---------------------------------------------------------------- 1.4 the embankment #}
+  <section class="ra-s ra-s--key" id="ra-embankment" data-name="the embankment">
+    <p class="ra-lbl">(1.4) the embankment</p>
+    <h2 class="ra-h">Our map showed flood risk. They pointed to the embankment.</h2>
+    <div class="ra-txt">
+      <p>The platform showed villages in Nandwal as high flood risk. People at the consultation said one side of them carries an embankment, and the area does not flood while it holds. The score was reading the terrain, not what had been built across it.</p>
+      <p>It is the sort of mistake that costs a tool its credibility with the people who know the ground. It is also correctable: embankments, spurs and raised roads can be mapped and carried into the model, with their condition, because they only protect while they stand.</p>
+    </div>
+    <figure class="ra-fig">
+      <img src="{{ A }}s-ressolv.jpg" alt="ResSolv over Ghureharipur: building footprints on a satellite image, most of them orange and red; a legend counts 0 very low, 3 low, 131 moderate, 241 high, 0 very high." loading="lazy" />
+      <figcaption class="plate__cap"><span class="n">fig.19</span><span>How the platform represents the place: 375 structures in Ghureharipur on a satellite image, each classed by flood risk from the ground it stands on. 241 high, 131 moderate, 3 low.</span></figcaption>
+    </figure>
+    <div class="ra-grid2">
+      {{ ph("stones", "A stone-pitched embankment and spur on the river, where part of the consultation happened, 14:04. I photographed this one; I did not see Nandwal's.", "fig.20") }}
+      {{ ph("bank-tree", "The river from the top of the bank, 14:06.", "fig.21") }}
+    </div>
+    <figure class="ra-fig ra-section" data-ra="embank">
+      {%- include "ra/embank.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.22</span><span><b>(illustrative)</b> The argument as a drawing, not a model of Nandwal: no levels, flood heights or breach scenarios were measured. A score built from terrain alone sees low ground near water. The same ground behind an embankment floods only if the river overtops it or the bank fails, so the embankment and its condition have to be inputs.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.5 hazards #}
+  <section class="ra-s" id="ra-hazards" data-name="hazards">
+    <p class="ra-lbl">(1.5) hazards</p>
+    <h2 class="ra-h">Eight hazards came up. The platform knew two of them well.</h2>
+    <div class="ra-txt">
+      <p>I listed every hazard people named and set it against what the platform covered: two fully, four in part, two not at all. The one I had not expected was animals. Nobody asked about wildlife. It came up anyway, more than once, with children and old people named among those attacked.</p>
+    </div>
+    <figure class="ra-fig ra-haz" data-ra="hazards">
+      <div class="ra-haz__list" role="tablist" aria-label="hazards">
+        {%- for h in R.hazards %}
+        <button class="ra-haz__h is-{{ h.cov }}" role="tab" id="hz-{{ h.id }}" aria-controls="hzp-{{ h.id }}" aria-selected="{{ 'true' if h.id == 'wildlife' else 'false' }}" data-hz="{{ h.id }}"><span class="ra-haz__dot" aria-hidden="true"></span>{{ h.name }}<span class="ra-haz__cov">{{ {yes: "covered", partial: "in part", no: "not covered"}[h.cov] }}</span></button>
+        {%- endfor %}
+      </div>
+      <div class="ra-haz__panels">
+        {%- for h in R.hazards %}
+        <div class="ra-haz__p" role="tabpanel" id="hzp-{{ h.id }}" aria-labelledby="hz-{{ h.id }}"{% if h.id != 'wildlife' %} hidden{% endif %}>
+          <dl>
+            <div><dt>(what people described)</dt><dd>{{ h.said }}</dd></div>
+            <div><dt>(what the platform showed)</dt><dd>{{ h.shown }}</dd></div>
+            <div><dt>(what was missing)</dt><dd>{{ h.missing }}</dd></div>
+            {%- if h.needs %}<div><dt>(what it would take) <i>proposed</i></dt><dd>{{ h.needs }}</dd></div>{% endif %}
+          </dl>
+          <p class="ra-src">{{ h.src }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.23</span><span>The hazards people named, against the platform's coverage as the field study recorded it. Choose one.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.6 forecast #}
+  <section class="ra-s" id="ra-forecast" data-name="forecast">
+    <p class="ra-lbl">(1.6) the forecast</p>
+    <h2 class="ra-h">What would you do with a forecast?</h2>
+    <div class="ra-txt">
+      <p>Nothing else on the platform got the response the forecast did. People paged through it a day at a time, found the day with heavy rain, and said what they would do with it: cut the standing crop, thresh it, and move it before the rain comes.</p>
+      <p>A month later, on a call, a contact from the area told me that what word of heavy rain does get around comes 12 to 24 hours ahead, too late to bring a crop in. That is one person's account. And a forecast for the district says little about a village: Bahraich is a big district, and rain falls hard in one place and not at all a short way off.</p>
+    </div>
+    <figure class="ra-fig ra-fc" data-ra="forecast">
+      <div class="ra-fc__ctl" data-ctl></div>
+      <div class="ra-fc__plot" data-plot><p class="ra-nojs">(interactive · needs javascript) With a forecast several days ahead, the crop can be cut, threshed and moved before the rain; with a warning 12 to 24 hours ahead, it cannot.</p></div>
+      <figcaption class="plate__cap"><span class="n">fig.24</span><span><b>(illustrative)</b> An invented week, not the forecast people saw. Move the heavy rain, or shorten the warning, and see what work still fits before it. The work and its order are theirs; the days each step takes are my assumption.</span></figcaption>
+    </figure>
+    <div class="ra-pair">
+      <figure class="ra-ph"><img src="{{ A }}s-day.jpg" alt="The Resilience360 dashboard for Ghureharipur on 18 August 2026: 0 active alerts, the weather for the day, and a map of central Uttar Pradesh." loading="lazy" /><figcaption class="plate__cap"><span class="n">fig.25</span><span>The dashboard for Ghureharipur at 13:16 on the day: no active alerts, and a map of half the state.</span></figcaption></figure>
+      {{ ph("paddy-water", "Paddy standing in water at 16:21, the same afternoon.", "fig.26") }}
+    </div>
+    <div class="ra-txt">
+      <p>The platform's layers were historical (return periods, rainfall history) or projected (scenarios to 2100). The question people asked was about now: does the satellite show today? What they wanted from it was a village-level forecast, the water as it stands, and a message when it is coming.</p>
+    </div>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.7 who operates it #}
+  <section class="ra-s" id="ra-network" data-name="who operates it">
+    <p class="ra-lbl">(1.7) who operates it</p>
+    <h2 class="ra-h">Who operates the system?</h2>
+    <div class="ra-txt">
+      <p>People here manage pensions, loans and bank accounts online, and describe each one as something somebody did for them. Information moves the same way. If one person knows, I was told, it reaches ten.</p>
+      <p>That suggested a different product from the one we had. A few people in each Panchayat would operate it: the secretary, the Rozgar Sevak, the Pradhan. A few more would carry what it says: ASHA and ANM workers, the teacher, Aapda Mitra volunteers, the ration shop. Everyone else would contribute to it, with photographs, reports of damage, and corrections like the embankment's.</p>
+    </div>
+    <figure class="ra-fig ra-net" data-ra="network">
+      {%- include "ra/network.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.27</span><span><b>(proposed)</b> An operating model from the field study, not a network that existed: village users had not been given logins when I visited. Arrows going up are what the village tells the system.</span></figcaption>
+    </figure>
+    <ul class="ra-chips ra-list" aria-label="what that asks of the product">
+      <li>Hindi throughout, menus to printed reports</li><li>works without a signal, sends when one returns</li><li>alerts by SMS</li><li>a printed pamphlet and a map on the wall</li><li>a tablet, not a desktop</li><li>views chosen by asking what the person does</li>
+    </ul>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.8 after the water #}
+  <section class="ra-s" id="ra-damage" data-name="after the water">
+    <p class="ra-lbl">(1.8) after the water</p>
+    <h2 class="ra-h">What is the value of recording a loss if the compensation never arrives?</h2>
+    <div class="ra-txt">
+      <p>Public works here already run on photographs. Nothing starts without permission; progress is photographed in the middle, later and at the end, and money is released against it. Losses follow a similar path. A household reports a fallen house or a lost crop to the Lekhpal, who sends it up to the Tehsil. People said the record is complete by the time it gets there, and the relief often never comes back. Money for approved works, they said, arrives about two years late, while the Pradhan answers for it.</p>
+      <p>Four days after the visit, these came from Bhadwani and Sangawa, stamped with the place and the time.</p>
+    </div>
+    <div class="ra-grid3 ra-dmg">
+      {%- set dmgAlt = ["A fallen mud and thatch house in Bhadwani: roof poles and thatch down on the ground, stamped with the village and time, 22 August 2026.", "Inside a damaged house in Sangawa: mud walls still standing, the roof gone, stamped with the village and time, 22 August 2026.", "In Bhadwani, a man clears fallen roof poles and thatch from a collapsed house, stamped with the village and time, 22 August 2026."] -%}
+      {%- for i in [1, 2, 3] %}
+      <figure class="ra-ph"><img src="{{ A }}dmg-{{ i }}.jpg" width="1400" height="1050" alt="{{ dmgAlt[loop.index0] }}" loading="lazy" /></figure>
+      {%- endfor %}
+    </div>
+    <p class="plate__cap ra-cap-under"><span class="n">fig.28–30</span><span>Fallen mud and thatch houses in Bhadwani and Sangawa, 22 August 2026, photographed with a GPS camera app on the morning of 22 August, 09:49–09:52, and sent to the team; the photographer is not recorded. Coordinates cut from the stamps.</span></p>
+    <figure class="ra-fig ra-chainx" data-ra="chain">
+      {%- include "ra/chain.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.31</span><span>The path from damage to relief, as people described it. The breaks are what they reported; I could not check them against records.</span></figcaption>
+    </figure>
+    <div class="ra-txt">
+      <p>A located record of each house before an event and its damage after would give a claim something to stand on. It would not make the money move. Some of what stood between these villages and a safer monsoon was not information at all.</p>
+    </div>
+    {{ note("A record nobody acts on is still worth having. But I would not want to sell it as the fix.", "r", true) }}
+  </section>
+
+  {# ---------------------------------------------------------------- 1.9 a village is not a company #}
+  <section class="ra-s" id="ra-rescore" data-name="a village is not a company">
+    <p class="ra-lbl">(1.9) a village is not a company</p>
+    <h2 class="ra-h">A village is not a company. Why were we assessing it like one?</h2>
+    <div class="ra-txt">
+      <p>ResScore, the platform's resilience assessment, was written for businesses. In September I put its preparedness questions to a contact in the area over the phone, and filled it in for the programme, to see what it would make of a Gram Panchayat.</p>
+      <p>The first screen asked for a company. The nearest sector on the list was Real Estate. The size of the organisation was the number of employees in a department. Location was two free-text boxes. Turnover and a share of profit were required; it also asked for a financial statement and a sustainability report. And under the screen was a bigger problem: the record being assessed was the organisation that bought the platform, UNRCO, not any of the Panchayats.</p>
+    </div>
+    <figure class="ra-fig ra-ann" data-ra="rescore">
+      <div class="ra-ann__img">
+        <img src="{{ A }}s-rescore.jpg" alt="The ResScore company profile filled in for UNRCO: organisation type private or public, sector Real Estate, annual turnover and profit share, employees in your department more than 500, uploads for a financial statement and a sustainability report, location bahraich, city lucknow." loading="lazy" />
+        {%- set spots = [[47, 18, 1], [53, 30, 2], [60, 30, 3], [41, 61, 4], [72, 61, 5], [24, 66, 6], [50, 95, 7]] %}
+        {%- for s in spots %}<button class="ra-ann__pin" style="left:{{ s[0] }}%;top:{{ s[1] }}%" data-pin="{{ s[2] }}" aria-label="note {{ s[2] }}">{{ s[2] }}</button>{% endfor %}
+      </div>
+      <div class="ra-cmp" data-cmp>
+        <div class="ra-cmp__head" aria-hidden="true"><span>(asked)</span><span>(for a Gram Panchayat) <i>proposed</i></span></div>
+        <ol class="ra-cmp__rows">
+          {%- for r in R.rescore %}
+          <li data-row="{{ loop.index }}"><p class="ra-cmp__f"><b>{{ loop.index }}</b> {{ r.f }}</p><p class="ra-cmp__a">{{ r.asked }}</p><p class="ra-cmp__g">{{ r.gp }}</p><p class="ra-cmp__n">{{ r.note }}</p></li>
+          {%- endfor %}
+        </ol>
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.32</span><span>The company profile as it stood on 21 September 2026, and what each field would have to become for a Gram Panchayat. The right-hand column is what I proposed, not the product.</span></figcaption>
+    </figure>
+    <figure class="ra-fig ra-inst" aria-label="the institution assumed and the institution assessed">
+      <div class="ra-inst__col">
+        <p class="ra-inst__t">(the institution the form assumed)</p>
+        <ol><li>a company</li><li>employees</li><li>corporate assets: buildings, plots</li><li>managers and departments</li><li>continuity plans, insurance, reports to shareholders</li></ol>
+      </div>
+      <div class="ra-inst__col ra-inst__col--gp">
+        <p class="ra-inst__t">(the institution being assessed)</p>
+        <ol><li>a Gram Panchayat</li><li>residents, by ward and household</li><li>public assets: embankments, drains, roads, hand pumps, schools</li><li>an elected Pradhan, a secretary, the Lekhpal and the block</li><li>a development plan, and grants that arrive late</li></ol>
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.33</span><span>Each row is a level the assessment counts. Change the first one and every one below it changes.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.10 the record underneath #}
+  <section class="ra-s" id="ra-arch" data-name="the record underneath">
+    <p class="ra-lbl">(1.10) the record underneath</p>
+    <h2 class="ra-h">One programme, many Panchayats, each with its own code.</h2>
+    <div class="ra-txt">
+      <p>Changing the questions would not have been enough while the data model had one slot for both the buyer and the place. What I proposed, building on the team's eGramSwaraj work, separates them. A customer or programme holds any number of assessed units, and each Gram Panchayat is its own unit, identified by its code in the Local Government Directory.</p>
+      <p>That code is the one government systems already use. eGramSwaraj, where every Panchayat files its development plan, lists each planned activity against it. Joined on the code, a risk assessment could sit next to the plan that would pay for the work, and a recommended action could become a line in it.</p>
+    </div>
+    <figure class="ra-fig ra-arch" data-ra="arch">
+      {%- include "ra/arch.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.34</span><span>Left, the record as it was: the buyer and the assessed place in one entry. Right, the structure I proposed with the team's eGramSwaraj work, keyed to LGD codes. I have no record of it being built.</span></figcaption>
+    </figure>
+    <figure class="ra-fig ra-aap">
+      <p class="ra-aap__t">What a plan funds. Bahraich District Panchayat, approved action plan, {{ R.arch.aap.year }}: ₹{{ R.arch.aap.total }} crore.</p>
+      <ol class="ra-aap__bars">
+        {%- for s in R.arch.aap.sectors %}
+        <li><span class="k">{{ s[0] }}</span><span class="b"><i style="width:{{ (s[1] / 33.49 * 100) | round(1) }}%"></i></span><span class="v">{{ s[1] | fixed(2) }}</span></li>
+        {%- endfor %}
+        <li class="is-none"><span class="k">Disaster management</span><span class="b"><i class="z"></i></span><span class="v">no sector</span></li>
+      </ol>
+      <p class="ra-aap__codes">Activities are filed against villages by code: {{ R.arch.aap.villages | join(" · ") }}.</p>
+      <figcaption class="plate__cap"><span class="n">fig.35</span><span>Planned outlay by sector, ₹ crore. Source: {{ R.arch.aap.src }}. The plan has no disaster sector; drains and roads appear as works, and that is where risk would have to enter it.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.11 who pays #}
+  <section class="ra-s" id="ra-schemes" data-name="who pays for it">
+    <p class="ra-lbl">(1.11) who pays for it</p>
+    <h2 class="ra-h">A recommended action is only useful if someone can fund it.</h2>
+    <div class="ra-txt">
+      <p>The platform could already suggest actions. What it could not say was which money a Panchayat could ask for, and who would have to sign. In August I put together a database of 63 government schemes, national ones and those of Uttar Pradesh, Bihar and Tamil Nadu, and routed each hazard through the actions that answer it to the schemes, fund windows and authorities behind them. It was meant to feed the platform's action module so that a Gram Panchayat could raise a request from it.</p>
+      <p>Most of the work was in the cautions. Norms change every year. Some relief only starts once a disaster is formally notified. The state mitigation fund excludes large works, so a large embankment must never be routed there. And the entry I most wanted checked was the Uttar Pradesh ex-gratia for wildlife attacks, because of what people had told us in Bahraich.</p>
+    </div>
+    <figure class="ra-fig ra-sch" data-ra="schemes">
+      {%- set SC = raSchemes -%}
+      {%- set hz = ["Flood","Wildlife attack","Heat","Drought","Lightning","Water quality","Cold wave","Cyclone (TN)","All hazards"] -%}
+      <div class="ra-sch__tabs" role="tablist" aria-label="hazard">
+        {%- for h in hz %}<button class="ra-btn" role="tab" id="sch-t{{ loop.index }}" aria-controls="sch-p{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ h | lower }}</button>{% endfor %}
+      </div>
+      {%- for h in hz %}
+      <div class="ra-sch__p" role="tabpanel" id="sch-p{{ loop.index }}" aria-labelledby="sch-t{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="ra-sch__head"><span>(action)</span><span>(schemes · click one)</span><span>(money)</span><span>(who signs)</span></div>
+        {%- for r in SC.routing %}{% if r.h == h %}
+        <div class="ra-sch__row">
+          <p class="ra-sch__a">{{ r.a }}</p>
+          <ul class="ra-sch__s">
+            {%- for id in r.ids %}{% set s = SC.schemes[id] %}
+            <li><details><summary>{{ s.n }} <i>{{ s.st if s.st != "All India" else "national" }}</i></summary>
+              <p><b>{{ s.by }}</b> · {{ s.ph }} · {{ s.gp }}{% if s.v %} · <em>to verify</em>{% endif %}</p><p>{{ s.works }}</p></details></li>
+            {%- endfor %}
+          </ul>
+          <p class="ra-sch__f">{{ r.f }}</p>
+          <p class="ra-sch__w">{{ r.by }}</p>
+        </div>
+        {%- endif %}{% endfor %}
+      </div>
+      {%- endfor %}
+      <figcaption class="plate__cap"><span class="n">fig.36</span><span>Hazard → action → scheme → who sanctions it, from my scheme database (63 schemes, {{ SC.routing | length }} routes). Compiled from public sources in August 2026 as a first version for the team and the client to review: norms, rates and eligibility will have changed since. Not a legal reference, and not a statement of what is available now.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ---------------------------------------------------------------- 1.12 from field to product #}
+  <section class="ra-s" id="ra-product" data-name="from field to product">
+    <p class="ra-lbl">(1.12) from field to product</p>
+    <h2 class="ra-h">Four things to keep, seven to fix, eight to build.</h2>
+    <div class="ra-txt">
+      <p>Two days after the visit I wrote it up as a field study for the product team and the programme. The product actions are ordered by eight uses that came from the field. Warning of rain is first, because it was what people reached for and because no warning system operates: what word does arrive comes 12 to 24 hours ahead. The same report re-specified each of the seven deliverables in the contract against what we had seen.</p>
+    </div>
+    <figure class="ra-fig ra-mx" data-ra="matrix">
+      {%- include "ra/matrix.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.37</span><span>Each row is a product action from the field study; each column one of its eight uses, in its order of priority. Choose a row or a use to see the evidence. The links between actions and uses are my reading of the report. Use 6, livestock and the loans on them, has no product action against it in my reading; the schemes in fig.36 are the nearest answer. All of it was recommendation; what was built after is the product team's.</span></figcaption>
+    </figure>
+  </section>
+
+  {# ================================================================ 02 · Delhi #}
+  <header class="ra-ch ra-ch--drawn" id="ra-02" data-name="delhi">
+    <div class="ra-ch__txt">
+      <p class="ra-lbl">(02) electricity distribution · Delhi</p>
+      <h2 class="ra-ch__h">A network under south Delhi</h2>
+      <p class="ra-ch__sub">BSES Rajdhani · teams at Sarita Vihar, Nizamuddin and New Friends Colony · July to August 2026</p>
+    </div>
+  </header>
+
+  <section class="ra-s ra-s--an" id="ra-system" data-name="the system">
+    <p class="ra-lbl">(2.1) the system</p>
+    <h2 class="ra-h">Avoid the damage. Make the case for the next substation.</h2>
+    <div class="ra-txt">
+      <p>BSES Rajdhani distributes electricity across south and west Delhi. In the workshops its engineers described a network under pressure: the power it buys growing faster than the city's, planned shutdowns at peak hours no longer allowed, and assets beside sewage lines lasting about twenty years.</p>
+      <p>From Resilience360 they wanted two things. To avoid the cost of damage to the network they have. And evidence for the network they will need: where new substations should go, and the case for them to government. In July I worked with three of their teams, at Sarita Vihar, Nizamuddin and New Friends Colony, and logged what each asked for.</p>
+    </div>
+    <div class="ra-two" aria-label="the two objectives">
+      <p><b>(objective one)</b> Avoid damage and loss in the network that exists: substations, feeders and cables in flood, heat and waterlogging.</p>
+      <p><b>(objective two)</b> Build the evidence for investment: demand, land, and where the next substations should be.</p>
+    </div>
+  </section>
+
+  <section class="ra-s ra-s--an" id="ra-geo" data-name="the other geography">
+    <p class="ra-lbl">(2.2) the other geography</p>
+    <h2 class="ra-h">The network does not follow the wards.</h2>
+    <div class="ra-txt">
+      <p>A city is mapped by districts, wards and colonies. A distribution company runs on a second map laid over it. Power arrives at extra-high-voltage stations, steps down at grid substations, runs out along 11 kV feeders to distribution transformers, and from them along low-tension lines to each connection. The company manages it by divisions, sub-divisional offices, zones and pockets, which do not follow ward boundaries. Nizamuddin asked for analysis by SDO, zone and pocket, not by ward or by the platform's grid.</p>
+    </div>
+    <figure class="ra-fig ra-axo" data-ra="geo">
+      {%- include "ra/geo.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.38</span><span>The city, the utility's operating map and the network, stacked. This is not BSES's network: I had no network data, and the lines and boundaries here are invented to show the hierarchy and how its areas cut across the city's.</span></figcaption>
+    </figure>
+    {{ note("How much of the network can you see from outside the utility? That later became its own question, in <a href=\"/work/solar-city/\">Solar City</a>: separate research, with no BSES data.", "r") }}
+  </section>
+
+  <section class="ra-s ra-s--an" id="ra-count" data-name="240 or 360">
+    <p class="ra-lbl">(2.3) 240 or 360</p>
+    <h2 class="ra-h">The map said 240. The table said 360.</h2>
+    <div class="ra-txt">
+      <p>At Nizamuddin the platform's map showed 240 substations and its table showed 360, for the same network. The record says the fix was to reconcile the asset records; it does not say which number was right, and I don't know.</p>
+      <p>By my sorting it was one of fourteen requests less about risk than about whether the platform's picture of the network matched the network: a grid station entered wrongly, an EHV station missing, GPS positions to check against the utility's own, underground lines not yet drawn, and a low patch below NTPC Park that collects water, mapped as a waterbody (later judged not applicable).</p>
+    </div>
+    <figure class="ra-fig ra-cnt" data-ra="count">
+      <div class="ra-cnt__row" data-row><p class="ra-nojs">map: 240 · table: 360 · the network: not established</p></div>
+      <figcaption class="plate__cap"><span class="n">fig.39</span><span>Three representations of one set of substations. The first two are the counts in the tracker; the third is the thing itself, which the record does not count. Below, the other requests about the picture matching the ground, with their status at the review of 21 August.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="ra-s ra-s--an" id="ra-why" data-name="why is this red">
+    <p class="ra-lbl">(2.4) why red</p>
+    <h2 class="ra-h">Why is this asset red?</h2>
+    <div class="ra-txt">
+      <p>The question came up at two of the three tables, in different words. A colour on a map was not enough for engineers who will be asked to spend money because of it. They wanted to know whether the data under it was right, what about the place made it risky, why the building next door was very high and this one was not, what it meant for running the network, and what to do. Nizamuddin asked us to explain adjacent buildings flagged very high; Sarita Vihar asked for the causes to appear when an asset is selected, and for the actions to come first.</p>
+    </div>
+    <figure class="ra-fig ra-why" data-ra="why">
+      {%- include "ra/why.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.40</span><span>Left, a risk indicator, the way the platform showed it. Right, what the requests add up to: an explanation in five parts. The asset, the readings and the actions are invented for the drawing; it is not the product and was not built as shown. Requests 3, 4, 5 and 27.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="ra-s ra-s--an" id="ra-info" data-name="what is missing">
+    <p class="ra-lbl">(2.5) what the platform could see</p>
+    <h2 class="ra-h">How much of the network could the platform see?</h2>
+    <div class="ra-txt">
+      <p>Reading the requests again, they sort into four questions: is the data correct, why is this asset at risk, what should we do, and where should we invest. It is my reading, not a sequence the teams went through. But the first has to be answered before the others are worth asking. And the further down the list, the more the answers depend on information the utility holds and the platform did not: live loading from SCADA, feeders and connected load, the asset register, the network itself.</p>
+    </div>
+    <figure class="ra-fig ra-info" data-ra="info">
+      {%- include "ra/info.njk" -%}
+      <figcaption class="plate__cap"><span class="n">fig.41</span><span><b>(my reading)</b> As the requests described it on 29 July; several were marked complete by 21 August. From the network on the ground to a decision, and where along the way the platform's view ran out. Each dataset is marked by what the requests say about it; the numbers are the requests.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="ra-s ra-s--an" id="ra-fb" data-name="43 requests">
+    <p class="ra-lbl">(2.6) 43 requests</p>
+    <h2 class="ra-h">Nizamuddin asked about the data. Sarita Vihar asked what to do.</h2>
+    <div class="ra-txt">
+      <p>Every request is here as it was logged on 29 July, with its status at the review of 21 August. By then 21 were marked complete and 8 set aside for later. The completed work was the product team's. My part was hearing the requests, sorting them and writing them up.</p>
+      <p>The teams asked for different things. Nizamuddin's requests were mostly about whether the data was right. Sarita Vihar's ran to causes, actions and where to invest. New Friends Colony's were about reading the screen. I read that as three kinds of trust in an intelligence system: in what it shows, in its reasoning, and in what it tells you to do. It is a reading of 43 lines, not a finding, and nothing says the teams moved through them in order.</p>
+    </div>
+    <figure class="ra-fig ra-fb" data-ra="feedback">
+      <div class="ra-fb__ctl" data-ctl></div>
+      <div class="ra-fb__grid" data-grid>
+        <noscript><p class="ra-nojs">The explorer needs JavaScript. The full list follows.</p></noscript>
+      </div>
+      <div class="ra-fb__detail" data-detail aria-live="polite"></div>
+      <figcaption class="plate__cap"><span class="n">fig.42</span><span>The 43 requests by team and by the question each asks. Colour is status on 21 August. The grouping into questions, and the flag for information only the utility holds, are mine; everything else is the tracker's own wording.</span></figcaption>
+    </figure>
+    <details class="ra-fb__all">
+      <summary>(all 43, as logged)</summary>
+      <ol>
+        {%- for f in bsesFeedback %}
+        <li value="{{ f.n }}"><b>{{ f.team }}</b> · {{ f.type }} · {{ f.pri | lower }} · {{ f.status | lower }}{% if f.done %} {{ f.done }}{% endif %}<br>{{ f.ask }}{% if f.note %} <i>({{ f.note }})</i>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+    </details>
+  </section>
+
+  {# ================================================================ 03 · both #}
+  <section class="ra-s ra-s--end" id="ra-03" data-name="both">
+    <p class="ra-lbl">(03) both</p>
+    <h2 class="ra-h">A Gram Panchayat and a distribution company.</h2>
+    <figure class="ra-fig ra-both">
+      <table class="ra-both__t">
+        <thead><tr><th scope="col"></th><th scope="col">Bahraich</th><th scope="col">Delhi</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">the system</th><td>a river, fields, mud houses, cattle, hand pumps, an embankment</td><td>EHV and grid substations, feeders, transformers, lines above and below ground</td></tr>
+          <tr><th scope="row">who decides</th><td>the Pradhan and the Gram Sabha; the Lekhpal and the Tehsil on losses</td><td>engineers in divisions and sub-divisions; planners making the case to government</td></tr>
+          <tr><th scope="row">who bought it</th><td>UNICEF and the UN RCO, through RedR India</td><td>the company; early in the account, not fully deployed</td></tr>
+          <tr><th scope="row">what they knew</th><td>where the embankment is, which fields go under, whose house fell</td><td>which grid station is wrong, which station is missing, where the water collects</td></tr>
+          <tr><th scope="row">what the platform missed</th><td>the embankment, wildlife, hand pumps, house type</td><td>an EHV station, 240 or 360, a waterlogged patch drawn as a waterbody, cables underground</td></tr>
+          <tr><th scope="row">what it is for</th><td>cut, thresh and move the crop before the rain</td><td>inspect, protect or replace an asset; decide where the next substation goes</td></tr>
+          <tr><th scope="row">what information cannot fix</th><td>money for works two years late; relief that does not come back</td><td>data the utility holds and has not shared; who is allowed to act</td></tr>
+          <tr><th scope="row">where it could fit</th><td>a few operators, many contributors, the paper and SMS people already use</td><td>inside SDO, zone and pocket, with reasons and actions, not colours</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="plate__cap"><span class="n">fig.43</span><span>The two engagements, row by row.</span></figcaption>
+    </figure>
+    <div class="ra-txt ra-txt--end">
+      <p>In both places the people running the system knew things the platform did not, and had no way to tell it. A Panchayat could not tell it about the embankment; an engineer could not tell it which of two counts was the network. Both wanted the same thing from it: a reason, and something to do. Both also had problems no reading of risk would solve.</p>
+      <p>The part I keep returning to is the first one: a model of a place that the people in it can correct. <a href="/work/feedback-city/">Feedback City</a> starts there, as separate research.</p>
+    </div>
+  </section>
+
+  <section class="detail__outcome" aria-label="outcome">
+    <div><div class="lbl">(outcome)</div><div class="val">{{ outcome.built }}</div></div>
+    <div><div class="lbl">(what I'd do next)</div><div class="val">{{ outcome.next }}</div></div>
+    <div><div class="lbl">(not shown)</div><div class="val">Commercial terms of either engagement. Participants are described by role, not name.</div></div>
+  </section>
+  {%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) %}
+  {%- if nextp %}
+  <a class="detail__next" href="{{ nextp.url }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ nextp.data.title }}{% if nextp.data.desc %} · {{ nextp.data.desc }}{% endif %}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>
+  {%- endif %}
+</article>
+<script type="application/json" id="ra-data">{{ { hazards: R.hazards, water: R.water, usecases: R.usecases, product: R.product, fbq: R.fbq, fbu: R.fbu, feedback: bsesFeedback } | dump | replace('</', '<\\/') | safe }}</script>
+<script src="/assets/resilience-ai/c-bahraich.js?v={{ v }}" defer></script>
+<script src="/assets/resilience-ai/c-delhi.js?v={{ v }}" defer></script>
+<script src="/assets/resilience-ai/ra.js?v={{ v }}" defer></script>

@@ -1,0 +1,99 @@
+{#- fig.12 · 18 August 2026 by the clocks of the files, in Indian time (file clock UTC + 5:30). Axis 10:30–16:45.
+    x(min) = 150 + (min − 630) × 830/375. Static SVG; no script needed. Included inside <figure class="ra-fig ra-day">. -#}
+{%- set A = "/assets/projects/resilience-ai/" -%}
+{%- set K = 830 / 375 -%}
+{%- macro X(min) -%}{{ (150 + (min - 630) * 2.213333) | round(1) }}{%- endmacro -%}
+{%- set rows = [["walking and looking", 92], ["conversations", 142], ["recorded", 192], ["the platform", 242]] -%}
+{#- photographs: [first minute, last minute, count, row y, what] -#}
+{%- set photos = [
+  [635, 635, 3, 92, "10:35 · the panchayat ground · 3 photographs"],
+  [682, 682, 3, 92, "11:22 · the path, maize · 3 photographs"],
+  [688, 688, 6, 92, "11:28 · houses, the lane · 6 photographs"],
+  [690, 690, 1, 92, "11:30 · a waterlogged field"],
+  [698, 698, 3, 92, "11:38 · the river, a boat · 3 photographs"],
+  [711, 711, 1, 92, "11:51 · the paddy path"],
+  [714, 718, 7, 92, "11:54–11:58 · mud walls, a solar panel, a doorstep · 7 photographs"],
+  [826, 826, 1, 142, "13:46 · the pavilion"],
+  [841, 850, 5, 142, "14:01–14:10 · the embankment, the group, goats by the river · 5 photographs"],
+  [923, 925, 5, 242, "15:23–15:25 · the tablet session · 5 photographs"],
+  [981, 981, 4, 92, "16:21 · paddy fields · 4 photographs"]
+] -%}
+{#- short clips: [minute, row y, nudge] -#}
+{%- set clips = [[690, 92, 0], [695, 92, 0], [707, 92, 0], [714, 92, 0], [716, 92, -3.5], [716, 92, 3.5], [897, 92, 0], [923, 242, 0], [925, 242, 4], [929, 242, 0]] -%}
+{#- recorded conversations: [start minute, minutes, label, label below?] -#}
+{%- set recs = [[733, 14, "14 min", false], [759, 10.5, "10½ min", false], [774, 5, "5 min", true]] -%}
+{#- thumbnails: [key, minute, thumb x, row y, alt] -#}
+{%- set thumbs = [["walk", 682, 160, 92, "the path at 11:22"], ["river", 698, 240, 92, "the river at 11:38"], ["doorstep", 718, 320, 92, "a doorstep at 11:58"], ["stones", 844, 588, 142, "the embankment at 14:04"], ["tablet", 923, 762, 242, "the tablet at 15:23"]] -%}
+<div class="ra-scroll">
+<svg class="ra-svg rab-day" viewBox="0 0 1000 336" role="img" aria-label="Timeline of 18 August 2026 from 10:30 to 16:45, Indian time. Photographs from 10:35 at the panchayat ground and through the late morning along the path, the houses, the river and the doorsteps; the pavilion at 13:46 and the embankment from 14:01 to 14:10; three recorded conversations of 14, 10 and a half, and 5 minutes from 12:13; a screenshot of the dashboard at 13:16; the tablet session from 15:23; paddy fields at 16:21.">
+  {#- hour lines and the axis -#}
+  {%- for h in [11, 12, 13, 14, 15, 16] %}
+  <line x1="{{ X(h * 60) }}" x2="{{ X(h * 60) }}" y1="66" y2="270" class="s-line" stroke-dasharray="2 3"/>
+  {%- endfor %}
+  <line x1="150" x2="980" y1="272" y2="272" class="s-ink"/>
+  {%- for m in range(630, 1006, 15) %}
+  <line x1="{{ X(m) }}" x2="{{ X(m) }}" y1="272" y2="{{ 279 if m % 60 == 0 else (276 if m % 30 == 0 else 274) }}" class="s-ink"/>
+  {%- endfor %}
+  {%- for h in [11, 12, 13, 14, 15, 16] %}
+  <text x="{{ X(h * 60) }}" y="293" text-anchor="middle" class="rab-day__hr">{{ h }}:00</text>
+  {%- endfor %}
+  <text x="150" y="293" text-anchor="middle" class="t-cap">10:30</text>
+  <text x="980" y="293" text-anchor="middle" class="t-cap">16:45</text>
+  <text x="0" y="293" class="t-cap">(IST)</text>
+
+  {#- the rows -#}
+  {%- for r in rows %}
+  <line x1="150" x2="980" y1="{{ r[1] }}" y2="{{ r[1] }}" class="s-line"/>
+  <text x="0" y="{{ r[1] + 4 }}" class="t-cap">({{ r[0] }})</text>
+  {%- endfor %}
+
+  {#- thumbnails with a leader to their time -#}
+  {%- for t in thumbs %}
+  <g class="rab-day__th">
+    <title>{{ t[4] }}</title>
+    <line x1="{{ t[2] + 36 }}" y1="56" x2="{{ X(t[1]) }}" y2="{{ t[3] - 14 }}" class="s-line"/>
+    <image href="{{ A }}ph-{{ t[0] }}-s.jpg" x="{{ t[2] }}" y="8" width="72" height="48" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="{{ t[2] }}" y="8" width="72" height="48" class="s-line"/>
+  </g>
+  {%- endfor %}
+
+  {#- photographs: one tick each -#}
+  {%- for p in photos %}
+  <g class="rab-day__ph"><title>{{ p[4] }}</title>
+    {%- for i in range(0, p[2]) %}
+    {%- if p[0] == p[1] %}{% set x = (150 + (p[0] - 630) * K + (i - (p[2] - 1) / 2) * 2.4) | round(1) %}{% else %}{% set x = (150 + (p[0] + (p[1] - p[0]) * i / (p[2] - 1) - 630) * K) | round(1) %}{% endif %}
+    <line x1="{{ x }}" x2="{{ x }}" y1="{{ p[3] - 12 }}" y2="{{ p[3] }}" class="s-ink" stroke-width="1.2"/>
+    {%- endfor %}
+  </g>
+  {%- endfor %}
+
+  {#- short clips: hollow rings under the line -#}
+  {%- for c in clips %}
+  <circle cx="{{ ((150 + (c[0] - 630) * K) + c[2]) | round(1) }}" cy="{{ c[1] + 7 }}" r="2.6" class="s-ink rab-day__clip"><title>a short clip</title></circle>
+  {%- endfor %}
+
+  {#- recorded conversations, by duration -#}
+  {%- for r in recs %}
+  <g class="rab-day__rec"><title>a recorded conversation from {{ (r[0] / 60) | int }}:{{ r[0] % 60 }}, {{ r[2] }}</title>
+    <rect x="{{ X(r[0]) }}" y="182" width="{{ (r[1] * K) | round(1) }}" height="10" class="f-ink"/>
+    <text x="{{ X(r[0]) }}" y="{{ 206 if r[3] else 177 }}" class="t-cap">{{ r[2] }}</text>
+  </g>
+  {%- endfor %}
+
+  {#- the dashboard screenshot -#}
+  <g><title>13:16 · a screenshot of the dashboard for Ghureharipur</title>
+    <rect x="513.4" y="231" width="8" height="8" class="s-ink"/>
+    <text x="526" y="228" class="t-cap">dashboard, 13:16</text>
+  </g>
+  <text x="792" y="228" text-anchor="end" class="t-cap">the tablet handed over</text>
+
+  {#- legend -#}
+  <g transform="translate(150 322)">
+    <line x1="0" x2="0" y1="-10" y2="0" class="s-ink" stroke-width="1.2"/><text x="8" y="0" class="t-cap">photograph</text>
+    <circle cx="104" cy="-4" r="2.6" class="s-ink"/><text x="112" y="0" class="t-cap">short clip</text>
+    <rect x="196" y="-9" width="18" height="8" class="f-ink"/><text x="220" y="0" class="t-cap">recorded conversation</text>
+    <rect x="374" y="-9" width="8" height="8" class="s-ink"/><text x="388" y="0" class="t-cap">screenshot</text>
+  </g>
+</svg>
+</div>
+<p class="rab-day__n">40 photographs · about 38 recordings · four interviews · five Gram Panchayats · about 20 people</p>

@@ -26,7 +26,7 @@ covers:
   - { t: /assets/projects/living-heritage/c4.jpg, f: /assets/projects/living-heritage/c4-f.jpg, w: 1200, h: 1200 }
   - { t: /assets/projects/living-heritage/c5.jpg, f: /assets/projects/living-heritage/c5-f.jpg, w: 1060, h: 1060 }
 lead: "Ambli is an urban village on the western edge of Ahmedabad: fourteen communities within forty thousand square metres, with boundaries between them that no plan records. Caste, religion, age, mobility and wealth shape where people walk and where they stop. I spent most of a semester in the village, much of it with children, and used their drawings to map those boundaries and the few places where they overlap. The small interventions we designed were placed only there."
-next: Rebel Bodies Rebel Cities · six inserts, one walk
+next: Resilience AI · a floodplain and a power network
 open: { src: /assets/projects/living-heritage/11.jpg, w: 1212, h: 1240, fig: fig.01, cap: "The village, with the interventions sited where community boundaries overlapped." }
 chapters:
   - n: "00"

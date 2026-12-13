@@ -1,0 +1,969 @@
+{
+ "source": "Climate_Hazard_Scheme_Database.xlsx, compiled from public sources, August 2026",
+ "schemes": {
+  "D01": {
+   "n": "State Disaster Response Fund (SDRF)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MHA / State Relief Commissioner",
+   "gp": "Via DDMA",
+   "ph": "Response; Recovery",
+   "hz": "Flood; Drought; Cyclone; Earthquake; Fire; Hailstorm; Landslide; Cloudburst; Pest attack; Frost; Cold wave; Tsunami",
+   "works": "Gratuitous relief, house damage compensation, crop loss input subsidy, livestock loss, repair of village roads, drains, water supply lines, breached culverts and embankments",
+   "v": 1
+  },
+  "D02": {
+   "n": "State Disaster Mitigation Fund (SDMF)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MHA / SDMA",
+   "gp": "Via DDMA / SDMA",
+   "ph": "Mitigation",
+   "hz": "All notified disasters + state-notified local disasters",
+   "works": "Local drainage, slope stabilisation, community shelters, early warning equipment, retrofitting, raised platforms, community-based DRR",
+   "v": 1
+  },
+  "D03": {
+   "n": "National Disaster Response Fund (NDRF)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MHA",
+   "gp": "No (state level)",
+   "ph": "Response; Recovery",
+   "hz": "All notified disasters",
+   "works": "Not directly accessible to a Gram Panchayat",
+   "v": 1
+  },
+  "D04": {
+   "n": "National Disaster Mitigation Fund (NDMF)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MHA / NDMA",
+   "gp": "No (state/district)",
+   "ph": "Mitigation",
+   "hz": "All notified disasters",
+   "works": "Multi-village mitigation projects routed through the state",
+   "v": 1
+  },
+  "D05": {
+   "n": "16th FC Rural Local Body Grants - Basic (untied portion)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoPR / State Finance Dept",
+   "gp": "Direct to GP",
+   "ph": "Mitigation; Preparedness",
+   "hz": "All",
+   "works": "Locally decided works including drainage, minor protection works, community assets",
+   "v": 1
+  },
+  "D06": {
+   "n": "16th FC Rural Local Body Grants - Basic (tied portion)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoPR / State Finance Dept",
+   "gp": "Direct to GP",
+   "ph": "Mitigation",
+   "hz": "Flood; Waterlogging; Water quality",
+   "works": "Drain desilting, drainage channels, waste management, water supply works",
+   "v": 1
+  },
+  "D07": {
+   "n": "16th FC Rural Local Body Grants - Performance",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoPR / State Finance Dept",
+   "gp": "Direct to GP",
+   "ph": "Mitigation; Preparedness",
+   "hz": "All",
+   "works": "Any locally decided works",
+   "v": 1
+  },
+  "D08": {
+   "n": "Aapda Mitra Scheme",
+   "lvl": "National",
+   "st": "All India",
+   "by": "NDMA / MHA",
+   "gp": "Via district",
+   "ph": "Preparedness",
+   "hz": "Flood; Flash flood; Urban flood",
+   "works": "Volunteer training, search and rescue kits, community drills",
+   "v": 1
+  },
+  "N01": {
+   "n": "MGNREGS",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Direct to GP",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Drought; Heat; Waterlogging",
+   "works": "Ponds, check dams, farm bunds, drainage, embankment repair, plantation, soil conservation, rural roads, canal desilting",
+   "v": 0
+  },
+  "N02": {
+   "n": "PMAY-G",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Via block",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Cyclone; Earthquake; Storm",
+   "works": "Resilient replacement housing; can be combined with SDRF house-damage assistance",
+   "v": 1
+  },
+  "N03": {
+   "n": "SBM-G",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Jal Shakti (DDWS)",
+   "gp": "Direct to GP",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Waterlogging; Water quality",
+   "works": "Drainage, greywater management, waste segregation, soak pits, toilet retrofit above flood level",
+   "v": 0
+  },
+  "N04": {
+   "n": "Jal Jeevan Mission (JJM)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Jal Shakti",
+   "gp": "Via GP / VWSC",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Drought; Water quality",
+   "works": "Raised platforms for sources, source protection, water quality testing, alternative sources in drought",
+   "v": 0
+  },
+  "N05": {
+   "n": "DAY-NRLM",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Direct to SHG",
+   "ph": "Preparedness; Recovery",
+   "hz": "All",
+   "works": "Livelihood restoration, community cadre for warning dissemination, revolving fund after disaster",
+   "v": 0
+  },
+  "N06": {
+   "n": "PMGSY",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Via block/district",
+   "ph": "Mitigation; Preparedness",
+   "hz": "Flood; Landslide",
+   "works": "All-weather roads, raised road formation, culverts, cross-drainage",
+   "v": 0
+  },
+  "N07": {
+   "n": "NSAP",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Via GP verification",
+   "ph": "Recovery",
+   "hz": "All",
+   "works": "Pension continuity in displacement; family benefit after disaster death",
+   "v": 0
+  },
+  "N08": {
+   "n": "DDU-GKY",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Via block",
+   "ph": "Mitigation (livelihood)",
+   "hz": "Drought; Flood",
+   "works": "Vocational training linked to non-farm income",
+   "v": 0
+  },
+  "N09": {
+   "n": "PM-JAY (Ayushman Bharat)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoHFW / NHA",
+   "gp": "Direct to household",
+   "ph": "Recovery",
+   "hz": "Heat; Flood; Wildlife; Lightning",
+   "works": "Treatment cost cover after disaster injury",
+   "v": 0
+  },
+  "N10": {
+   "n": "PM Matru Vandana Yojana",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Women and Child Development",
+   "gp": "Via Anganwadi",
+   "ph": "Recovery",
+   "hz": "All",
+   "works": "Continuity of maternity benefit during displacement",
+   "v": 0
+  },
+  "N11": {
+   "n": "National Health Mission (NHM)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoHFW",
+   "gp": "Via PHC/sub-centre",
+   "ph": "Preparedness; Recovery",
+   "hz": "Flood; Heat; Water quality",
+   "works": "ASHA capacity, health sub-centre resilience, epidemic response, ORS and chlorination",
+   "v": 0
+  },
+  "N12": {
+   "n": "ICDS / Anganwadi Services",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Women and Child Development",
+   "gp": "Via GP / CDPO",
+   "ph": "Preparedness; Recovery",
+   "hz": "All",
+   "works": "Safe siting and retrofit of Anganwadi, supplementary nutrition continuity",
+   "v": 0
+  },
+  "N13": {
+   "n": "DDUGJY",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Power",
+   "gp": "Via DISCOM",
+   "ph": "Preparedness",
+   "hz": "All",
+   "works": "Feeder separation, distribution strengthening, connections",
+   "v": 0
+  },
+  "N14": {
+   "n": "PMUY (Ujjwala)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Petroleum and Natural Gas",
+   "gp": "Direct to household",
+   "ph": "Preparedness",
+   "hz": "Flood",
+   "works": "Connection and refill support",
+   "v": 0
+  },
+  "N15": {
+   "n": "PM-KISAN",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Agriculture",
+   "gp": "Direct to farmer",
+   "ph": "Recovery",
+   "hz": "Drought; Flood",
+   "works": "Income support",
+   "v": 0
+  },
+  "N16": {
+   "n": "Antyodaya Anna Yojana (AAY)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Consumer Affairs, Food and PD",
+   "gp": "Via FPS",
+   "ph": "Preparedness; Response",
+   "hz": "All",
+   "works": "Buffer stock, safe storage above flood level, pre-positioned distribution",
+   "v": 0
+  },
+  "N17": {
+   "n": "Janani Suraksha Yojana (JSY)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoHFW",
+   "gp": "Via ASHA",
+   "ph": "Preparedness; Recovery",
+   "hz": "Flood",
+   "works": "Transport and delivery support; pre-identification of expectant mothers in flood-prone habitations",
+   "v": 0
+  },
+  "N18": {
+   "n": "National Biogas & Manure Management Programme",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of New and Renewable Energy",
+   "gp": "Via block",
+   "ph": "Mitigation",
+   "hz": "Flood; Water quality",
+   "works": "Household and community biogas units",
+   "v": 0
+  },
+  "N19": {
+   "n": "PMKSY",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Jal Shakti / Agriculture",
+   "gp": "Via block/district",
+   "ph": "Mitigation",
+   "hz": "Drought; Flood",
+   "works": "Micro-irrigation, farm ponds, water harvesting, command area development",
+   "v": 0
+  },
+  "N20": {
+   "n": "Watershed Development Component, PMKSY 2.0",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Department of Land Resources",
+   "gp": "Via project area",
+   "ph": "Mitigation",
+   "hz": "Drought; Flood; Landslide",
+   "works": "Contour bunding, check dams, gully plugging, recharge structures, springshed work",
+   "v": 0
+  },
+  "N21": {
+   "n": "PMFBY (Fasal Bima)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Agriculture",
+   "gp": "Direct to farmer",
+   "ph": "Recovery",
+   "hz": "Flood; Drought; Hailstorm; Cyclone; Pest",
+   "works": "Premium subsidy, localised calamity claims, post-harvest loss cover",
+   "v": 0
+  },
+  "N22": {
+   "n": "Mission Amrit Sarovar",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Rural Development",
+   "gp": "Direct to GP",
+   "ph": "Mitigation",
+   "hz": "Flood; Drought",
+   "works": "Pond desilting, bund strengthening, inlet and outlet works, catchment treatment",
+   "v": 0
+  },
+  "N23": {
+   "n": "Atal Bhujal Yojana",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Jal Shakti",
+   "gp": "Via GP",
+   "ph": "Mitigation",
+   "hz": "Drought",
+   "works": "Water budgeting, recharge structures, demand-side management",
+   "v": 1
+  },
+  "N24": {
+   "n": "National Mission for Sustainable Agriculture (NMSA)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Agriculture",
+   "gp": "Via block",
+   "ph": "Mitigation",
+   "hz": "Drought; Heat; Flood",
+   "works": "Resilient varieties, water-efficient practices, soil health, agroforestry",
+   "v": 0
+  },
+  "N25": {
+   "n": "National Livestock Mission",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Department of Animal Husbandry and Dairying",
+   "gp": "Via block",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Drought; Heat",
+   "works": "Elevated cattle shelters, fodder banks, livestock insurance, vaccination",
+   "v": 0
+  },
+  "N26": {
+   "n": "Green India Mission",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoEFCC",
+   "gp": "Via forest dept",
+   "ph": "Mitigation",
+   "hz": "Heat; Landslide; Erosion",
+   "works": "Village plantation, shelter belts, degraded land restoration",
+   "v": 0
+  },
+  "N27": {
+   "n": "National Adaptation Fund for Climate Change (NAFCC)",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoEFCC / NABARD",
+   "gp": "Via state nodal",
+   "ph": "Mitigation (adaptation)",
+   "hz": "All",
+   "works": "Sector-specific adaptation projects",
+   "v": 1
+  },
+  "N28": {
+   "n": "NPCCHH",
+   "lvl": "National",
+   "st": "All India",
+   "by": "MoHFW / NCDC",
+   "gp": "Via district health",
+   "ph": "Preparedness",
+   "hz": "Heat; Cold wave; Air quality",
+   "works": "Heat action planning, ORS and cooling at health centres, heat advisories",
+   "v": 0
+  },
+  "N29": {
+   "n": "FMBAP",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Jal Shakti",
+   "gp": "Via state irrigation",
+   "ph": "Mitigation",
+   "hz": "Flood; Erosion",
+   "works": "Embankment strengthening, spurs, anti-erosion, drainage, catchment works",
+   "v": 0
+  },
+  "N30": {
+   "n": "PM-KUSUM",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of New and Renewable Energy",
+   "gp": "Direct to farmer",
+   "ph": "Mitigation",
+   "hz": "Drought",
+   "works": "Standalone solar pumps, solarisation of existing pumps",
+   "v": 0
+  },
+  "N31": {
+   "n": "PM Surya Ghar Muft Bijli Yojana",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of New and Renewable Energy",
+   "gp": "Direct to household",
+   "ph": "Preparedness",
+   "hz": "All",
+   "works": "Rooftop solar for lighting and resilience during outages",
+   "v": 0
+  },
+  "N32": {
+   "n": "Kisan Credit Card",
+   "lvl": "National",
+   "st": "All India",
+   "by": "Ministry of Agriculture / banks",
+   "gp": "Direct to farmer",
+   "ph": "Recovery",
+   "hz": "Flood; Drought",
+   "works": "Crop loan restructuring after notified calamity",
+   "v": 1
+  },
+  "N33": {
+   "n": "National Cyclone Risk Mitigation Project",
+   "lvl": "National",
+   "st": "Coastal states",
+   "by": "NDMA / states",
+   "gp": "Via state",
+   "ph": "Mitigation",
+   "hz": "Cyclone; Storm surge",
+   "works": "Multi-purpose cyclone shelters, evacuation routes, early warning",
+   "v": 1
+  },
+  "U01": {
+   "n": "UP State Disaster Management Plan 2023 / DM Policy 2022",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "UPSDMA / Relief Commissioner",
+   "gp": "Framework",
+   "ph": "All phases",
+   "hz": "Flood; Heat; Drought; Lightning; Cold wave; Drowning",
+   "works": "Sets the template that GP plans must follow",
+   "v": 0
+  },
+  "U02": {
+   "n": "UP Flood Management Programme / Annual Flood Action Plan",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Irrigation and Water Resources / UPSDMA",
+   "gp": "Via district",
+   "ph": "Preparedness; Response",
+   "hz": "Flood",
+   "works": "Embankment inspection, flood shelters, boats, pre-positioning, evacuation routes",
+   "v": 1
+  },
+  "U03": {
+   "n": "Mukhyamantri Krishak Durghatna Kalyan Yojana",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Revenue Department",
+   "gp": "Via tehsil / Lekhpal",
+   "ph": "Recovery",
+   "hz": "Flood; Lightning; Wildlife; Drowning; Storm",
+   "works": "Death and disability compensation claims",
+   "v": 1
+  },
+  "U04": {
+   "n": "UP State Action Plan on Climate Change",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Department of Environment, Forest and Climate Change",
+   "gp": "Via state nodal",
+   "ph": "Mitigation (adaptation)",
+   "hz": "Flood; Drought; Heat",
+   "works": "Watershed management, rainwater harvesting, water-efficient irrigation",
+   "v": 0
+  },
+  "U05": {
+   "n": "UP wildlife attack ex-gratia (Forest Department)",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Forest and Wildlife Department",
+   "gp": "Via forest range office",
+   "ph": "Recovery",
+   "hz": "Wildlife",
+   "works": "Ex-gratia claims for attack deaths, injury, livestock and crop damage",
+   "v": 1
+  },
+  "U06": {
+   "n": "Aapda Prahari app and 1070 helpline",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Relief Commissioner's Office",
+   "gp": "Direct to citizen",
+   "ph": "Response",
+   "hz": "All",
+   "works": "Incident reporting and relief request",
+   "v": 0
+  },
+  "U07": {
+   "n": "Mukhyamantri Awas Yojana (Gramin)",
+   "lvl": "State",
+   "st": "Uttar Pradesh",
+   "by": "Rural Development Department",
+   "gp": "Via block",
+   "ph": "Mitigation; Recovery",
+   "hz": "Flood; Storm",
+   "works": "Resilient housing for excluded households",
+   "v": 1
+  },
+  "B01": {
+   "n": "Jal-Jeevan-Hariyali Mission",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Rural Development Dept / multi-department",
+   "gp": "Via GP",
+   "ph": "Mitigation",
+   "hz": "Flood; Drought; Heat",
+   "works": "Pond and ahar-pyne restoration, plantation, recharge structures, traditional water systems",
+   "v": 0
+  },
+  "B02": {
+   "n": "Krishi Input Anudan (crop input subsidy)",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Agriculture Department",
+   "gp": "Direct to farmer",
+   "ph": "Recovery",
+   "hz": "Flood; Drought; Hailstorm",
+   "works": "Per-hectare input subsidy after notified crop damage",
+   "v": 1
+  },
+  "B03": {
+   "n": "Bihar Flood Management Improvement Support Centre",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Water Resources Department",
+   "gp": "State level",
+   "ph": "Preparedness",
+   "hz": "Flood",
+   "works": "Forecasting, embankment monitoring, simulation",
+   "v": 0
+  },
+  "B04": {
+   "n": "Bihar Kosi Basin Development Project",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Water Resources Department / World Bank",
+   "gp": "Via district",
+   "ph": "Mitigation",
+   "hz": "Flood; Erosion",
+   "works": "Embankment and spur works, road connectivity, livelihood restoration",
+   "v": 1
+  },
+  "B05": {
+   "n": "Saat Nishchay 2.0",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Planning and Development Department",
+   "gp": "Via GP",
+   "ph": "Mitigation",
+   "hz": "Flood; Waterlogging; Water quality",
+   "works": "Drainage, drinking water, village roads, skill development",
+   "v": 0
+  },
+  "B06": {
+   "n": "Bihar State Action Plan on Climate Change",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Dept of Environment, Forest and Climate Change",
+   "gp": "Via state nodal",
+   "ph": "Mitigation (adaptation)",
+   "hz": "Flood; Drought; Heat",
+   "works": "Sectoral adaptation measures",
+   "v": 0
+  },
+  "B07": {
+   "n": "Bihar Disaster Management Department relief norms",
+   "lvl": "State",
+   "st": "Bihar",
+   "by": "Disaster Management Department",
+   "gp": "Via district / block",
+   "ph": "Response; Recovery",
+   "hz": "Flood; Drought; Cold wave; Lightning",
+   "works": "Relief payments, house damage, livestock, family assistance",
+   "v": 1
+  },
+  "T01": {
+   "n": "Tamil Nadu Climate Change Mission",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "DoECC&F / TNGCC",
+   "gp": "Via district mission",
+   "ph": "Mitigation (adaptation)",
+   "hz": "All",
+   "works": "District climate action, climate smart villages, green rating",
+   "v": 0
+  },
+  "T02": {
+   "n": "Climate Resilient Village Project (TNGCC)",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "Tamil Nadu Green Climate Company",
+   "gp": "Via TNGCC / district",
+   "ph": "Mitigation (adaptation)",
+   "hz": "Flood; Cyclone; Drought; Heat",
+   "works": "Village resilience planning, community-based adaptation measures",
+   "v": 0
+  },
+  "T03": {
+   "n": "Tamil Nadu Green Climate Fund",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "TNIFMC / DoECC&F",
+   "gp": "Not GP-level",
+   "ph": "Mitigation",
+   "hz": "All",
+   "works": "Renewable energy, water and waste management, sustainable agriculture, forest conservation",
+   "v": 1
+  },
+  "T04": {
+   "n": "Green Tamil Nadu Mission",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "DoECC&F / Forest Dept",
+   "gp": "Via GP / forest dept",
+   "ph": "Mitigation",
+   "hz": "Heat; Erosion; Cyclone",
+   "works": "Village plantation, bio-fencing, avenue and block plantation",
+   "v": 0
+  },
+  "T05": {
+   "n": "Tamil Nadu Wetlands Mission",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "DoECC&F / TNGCC",
+   "gp": "Via district",
+   "ph": "Mitigation",
+   "hz": "Flood; Drought",
+   "works": "Wetland restoration, tank rejuvenation, catchment protection",
+   "v": 0
+  },
+  "T06": {
+   "n": "TN Biodiversity Conservation and Greening Project (TBGP)",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "Forest Department / JICA",
+   "gp": "Via forest dept",
+   "ph": "Mitigation",
+   "hz": "Heat; Erosion; Drought",
+   "works": "Ecosystem restoration, village forest committee livelihoods",
+   "v": 1
+  },
+  "T07": {
+   "n": "Tamil Nadu SDMA relief and mitigation programmes",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "TNSDMA / Revenue and Disaster Management",
+   "gp": "Via district",
+   "ph": "All phases",
+   "hz": "Cyclone; Flood; Drought; Heat",
+   "works": "Shelters, evacuation, relief camps, preparedness",
+   "v": 0
+  },
+  "T08": {
+   "n": "Nadanthai Vaazhi Cauvery",
+   "lvl": "State",
+   "st": "Tamil Nadu",
+   "by": "Water Resources Department",
+   "gp": "Via district",
+   "ph": "Mitigation",
+   "hz": "Flood; Drought",
+   "works": "River and channel restoration, encroachment removal, catchment works",
+   "v": 1
+  }
+ },
+ "routing": [
+  {
+   "h": "Flood",
+   "a": "Raise or relocate housing at the water's edge",
+   "f": "Development scheme + SDRF",
+   "by": "Block / DDMA",
+   "ids": [
+    "N02",
+    "U07",
+    "D01"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Clear and build village drainage",
+   "f": "Untied and tied GP funds",
+   "by": "Gram Panchayat",
+   "ids": [
+    "N01",
+    "N03",
+    "D06"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Strengthen or repair embankment, spur, anti-erosion works",
+   "f": "Development scheme (NOT SDMF)",
+   "by": "State irrigation dept",
+   "ids": [
+    "N29",
+    "B04"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Community flood shelter / raised platform",
+   "f": "Mitigation fund",
+   "by": "DDMA / SDMA",
+   "ids": [
+    "D02",
+    "N01",
+    "D05"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Protect drinking water sources from contamination",
+   "f": "Development scheme",
+   "by": "GP / VWSC",
+   "ids": [
+    "N04",
+    "N03"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Crop loss compensation",
+   "f": "Insurance + relief",
+   "by": "Agriculture dept / DDMA",
+   "ids": [
+    "N21",
+    "B02",
+    "D01"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Elevated cattle shelter and fodder security",
+   "f": "Development scheme",
+   "by": "Block",
+   "ids": [
+    "N25",
+    "N01"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "All-weather access for evacuation",
+   "f": "Development scheme",
+   "by": "Block / district",
+   "ids": [
+    "N06",
+    "N01"
+   ]
+  },
+  {
+   "h": "Flood",
+   "a": "Early warning and community volunteers",
+   "f": "Preparedness",
+   "by": "DDMA",
+   "ids": [
+    "D08",
+    "D02"
+   ]
+  },
+  {
+   "h": "Heat",
+   "a": "Village Heat Action Plan and health readiness",
+   "f": "Preparedness",
+   "by": "District health",
+   "ids": [
+    "N28",
+    "T01",
+    "U04"
+   ]
+  },
+  {
+   "h": "Heat",
+   "a": "Shade, plantation and shelter belts",
+   "f": "Development scheme",
+   "by": "GP / forest dept",
+   "ids": [
+    "N26",
+    "N01",
+    "T04"
+   ]
+  },
+  {
+   "h": "Heat",
+   "a": "Cooler housing and roof treatment",
+   "f": "Development scheme",
+   "by": "Block",
+   "ids": [
+    "N02"
+   ]
+  },
+  {
+   "h": "Heat",
+   "a": "Drinking water availability in summer",
+   "f": "Development scheme",
+   "by": "GP",
+   "ids": [
+    "N04",
+    "N23"
+   ]
+  },
+  {
+   "h": "Drought",
+   "a": "Water harvesting and recharge",
+   "f": "Development scheme",
+   "by": "GP / block",
+   "ids": [
+    "N20",
+    "N23",
+    "N22",
+    "N01"
+   ]
+  },
+  {
+   "h": "Drought",
+   "a": "Climate-resilient crops and practices",
+   "f": "Development scheme",
+   "by": "Block",
+   "ids": [
+    "N24"
+   ]
+  },
+  {
+   "h": "Drought",
+   "a": "Income cushion after crop failure",
+   "f": "Transfer + insurance",
+   "by": "Direct / bank",
+   "ids": [
+    "N15",
+    "N21",
+    "N32"
+   ]
+  },
+  {
+   "h": "Drought",
+   "a": "Alternative livelihood",
+   "f": "Development scheme",
+   "by": "Block",
+   "ids": [
+    "N05",
+    "N08"
+   ]
+  },
+  {
+   "h": "Wildlife attack",
+   "a": "Ex-gratia for death, injury, livestock and crop loss",
+   "f": "State relief",
+   "by": "Forest range / tehsil",
+   "ids": [
+    "U05",
+    "U03"
+   ]
+  },
+  {
+   "h": "Wildlife attack",
+   "a": "Protective measures around habitation and schools",
+   "f": "Mitigation",
+   "by": "Forest dept / SDMA",
+   "ids": [
+    "U05",
+    "D02"
+   ]
+  },
+  {
+   "h": "Lightning",
+   "a": "Lightning arresters and safe shelters",
+   "f": "Mitigation",
+   "by": "SDMA",
+   "ids": [
+    "D02"
+   ]
+  },
+  {
+   "h": "Lightning",
+   "a": "Death and injury compensation",
+   "f": "Relief",
+   "by": "DDMA / tehsil",
+   "ids": [
+    "D01",
+    "U03"
+   ]
+  },
+  {
+   "h": "Water quality",
+   "a": "Source protection and testing",
+   "f": "Development scheme",
+   "by": "GP / PHC",
+   "ids": [
+    "N04",
+    "N03",
+    "N11"
+   ]
+  },
+  {
+   "h": "Cold wave",
+   "a": "Night shelters, blankets, relief",
+   "f": "Relief",
+   "by": "DDMA",
+   "ids": [
+    "D01",
+    "U01",
+    "B07"
+   ]
+  },
+  {
+   "h": "Cyclone (TN)",
+   "a": "Multi-purpose cyclone shelter and evacuation",
+   "f": "Mitigation",
+   "by": "State / district",
+   "ids": [
+    "N33",
+    "D02",
+    "T07"
+   ]
+  },
+  {
+   "h": "All hazards",
+   "a": "Locally decided works where no scheme fits",
+   "f": "Untied GP funds",
+   "by": "Gram Panchayat",
+   "ids": [
+    "D05",
+    "D07"
+   ]
+  },
+  {
+   "h": "All hazards",
+   "a": "Village disaster plan preparation and review",
+   "f": "Mitigation / untied",
+   "by": "GP / DDMA",
+   "ids": [
+    "D02",
+    "D05"
+   ]
+  }
+ ]
+}
