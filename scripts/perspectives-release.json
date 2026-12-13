@@ -1,6 +1,6 @@
 {
 "what": "Perspectives exhibit: files cleared by the release procedure (PERSPECTIVES_CURATED/17_SCRIPTS_AND_METHODS/108_release.py). Do not edit by hand.",
-"made": "2026-12-14 02:42",
+"made": "2026-12-14 03:17",
 "mode": "full rebuild",
 "photographs": {
 "files": 531,
@@ -1301,8 +1301,8 @@
 "assets/toolfw/tw-007993.jpg": "5cd4487c8d0ab1514cfc10afea42ad79e916f04899ea72bd81fd9532ab18754d",
 "assets/toolfw/tw-008015.jpg": "a16441ff6562662b9bdcc898bab2d2a127b0da3182eb35a5a1836680f21599ea",
 "assets/toolfw/tw-008041.jpg": "2c0e08be805d00b584fa9083a4496634a7976a16f989866ab0f94d866ce06b69",
-"css/perspectives.css": "3c98dfe617f15932b55c5195ada77bfed3e5803adb52517c7f983a4d9082b6d0",
+"css/perspectives.css": "2077a9ad75aa849dd219e8ba5b10812c8c5e87cb9bf9db3bebd6938db19ed9f4",
 "js/perspectives-data.js": "a4f708520a12413aa701fa615f77c3d2dcc683e239d61ce48bdcc3d7d8a1e3c1",
-"js/perspectives.js": "c97466ec3df7678ddb37a734171d579a57b38637d07520ab9d9b9cc549cd2bef"
+"js/perspectives.js": "7020aec39ff4459c3a4279a9c4bc8ea7450c2f3d24f83c4a2e928c5289954330"
 }
 }

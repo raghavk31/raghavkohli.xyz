@@ -425,10 +425,10 @@ function builder(){
     if(i.dataset.k==="newdim"){const v=i.value.trim(); if(v&&FB.dims.length<6){FB.dims.push(v); i.value=""; fbQ(true); fbDraw();} else if(!v) fbNext(); return;}
     fbNext();});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-act]"); if(!b)return; const a=b.dataset.act;
-    if(a==="next")fbNext(); else if(a==="demo"){Object.assign(FB,FBDEMO,{dims:[...FBDEMO.dims],ov:{},rel:null,step:6}); fbQ(); fbDraw(); fbPlan();} else if(a==="ex"){FB.t=b.dataset.v; fbNext();} else if(a==="rel"){FB.rel=FB.rel===b.dataset.r?null:b.dataset.r; fbQ();}
+    if(a==="next")fbNext(); else if(a==="demo"){Object.assign(FB,FBDEMO,{dims:[...FBDEMO.dims],ov:{},rel:null,step:6,demo:true}); fbQ(); fbDraw(); fbPlan();} else if(a==="ex"){FB.t=b.dataset.v; fbNext();} else if(a==="rel"){FB.rel=FB.rel===b.dataset.r?null:b.dataset.r; fbQ();}
     else if(a==="shape"){FB.shape=b.dataset.g; FB.ov={}; if(FB.step<6)FB.step=6; fbQ(); fbDraw(); fbPlan();}
     else if(a==="rmdim"){FB.dims.splice(+b.dataset.j,1); fbQ(); fbDraw(); if(FB.step>=6)fbPlan();}
-    else if(a==="again"){Object.assign(FB,{step:0,t:"",why:"",a:"",b:"",dims:[],core:"",shape:null,rel:null,ov:{}}); fbQ(); fbDraw(); $(".fb-plan").innerHTML=""; $(".fb-q input").focus();}
+    else if(a==="again"){Object.assign(FB,{step:0,t:"",why:"",a:"",b:"",dims:[],core:"",shape:null,rel:null,ov:{},demo:false}); fbQ(); fbDraw(); $(".fb-plan").innerHTML=""; $(".fb-q input").focus();}
     else if(a==="keep")fbKeep();});
   fbDrag();
 }
@@ -438,8 +438,8 @@ function fbQ(keepFocus){
   const q=$(".fb-q"); const rel=FREL.find(r=>r[0]===FB.rel); const sug=FB.step>=5?(rel?{g:rel[2][0]}:fbSuggest()):null;
   const inp=(k,v,ph,extra="")=>`<input data-k="${k}" value="${esc(v)}" placeholder="${esc(ph||"")}" autocomplete="off" spellcheck="false" aria-label="${esc(ph||k)}" ${extra}>`;
   const EX=["Growing Roots in a City of Strangers","Emotional Dependency","Balancing Work and Life","Is forgiveness for them, or for you?"].filter(t=>Q.some(q=>q.t===t)).slice(0,3);
-  q.innerHTML=FSTEP.slice(0,FB.step+1).map((st,i)=>{const cur=i===FB.step; let body="";
-    if(st.k==="t") body=inp("t",FB.t,st.ph)+(cur&&!FB.t?`<p class="mono fb-ex">or one of ours: ${EX.map(t=>`<button data-act="ex" data-v="${esc(t)}">${esc(t)}</button>`).join(" · ")}<br>or <button data-act="demo">see one drawn, start to finish</button></p>`:"");
+  q.innerHTML=(FB.demo?`<p class="mono fb-demo">(an illustrative example) the question is one of ours; the answers below were written for this page and are not from the record of that evening.</p>`:"")+FSTEP.slice(0,FB.step+1).map((st,i)=>{const cur=i===FB.step; let body="";
+    if(st.k==="t") body=inp("t",FB.t,st.ph)+(cur&&!FB.t?`<p class="mono fb-ex">or one of ours: ${EX.map(t=>`<button data-act="ex" data-v="${esc(t)}">${esc(t)}</button>`).join(" · ")}<br>or <button data-act="demo">see an illustrative example, start to finish</button></p>`:"");
     else if(st.k==="why") body=inp("why",FB.why,st.ph);
     else if(st.k==="ab") body=`<div class="fb-ab">${inp("a",FB.a,"one pull")}<span aria-hidden="true">↔</span>${inp("b",FB.b,"the other")}</div>`;
     else if(st.k==="dims") body=`<div class="fb-dims">${FB.dims.map((d,j)=>`<span class="fb-dim" style="--c:${TOOL.pal[j%8]}">${inp("dim",d,"",`data-j="${j}" size="${Math.max(4,d.length)}"`)}<button data-act="rmdim" data-j="${j}" aria-label="Remove ${esc(d)}">×</button></span>`).join("")}${FB.dims.length<6?inp("newdim","",FB.dims.length?"another":st.ph):""}</div>`;

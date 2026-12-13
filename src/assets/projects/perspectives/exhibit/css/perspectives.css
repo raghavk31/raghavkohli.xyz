@@ -382,3 +382,4 @@ html{scroll-behavior:smooth}
 .pz .fb-ex{line-height:1.9}
 .pz #make{margin-top:clamp(110px,16vh,190px)}
 .pz .sky .ann.pa{text-wrap:balance}.pz .sky .ann.pa i{font-style:normal;background:#c4166f1c;padding:1px 4px;color:var(--ink-2)}
+.pz .fb-demo{margin:0 0 10px 20px;color:var(--ink-2);max-width:60ch}
