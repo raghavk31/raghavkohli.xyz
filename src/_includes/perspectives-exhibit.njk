@@ -1,0 +1,43 @@
+---
+layout: base.njk
+---
+{#- Perspectives (/work/perspectives/): the project page is the exhibit, built in the Perspectives archive
+    (17_SCRIPTS_AND_METHODS/97_build_publication_s16.py) and copied to /assets/projects/perspectives/exhibit/ by
+    98_integrate_portfolio.py. Everything it draws is scoped to .pz. The portfolio header stays the portfolio's own in
+    light, dark and random modes; the exhibit keeps one light archival paper so posters, maps and photographs are never
+    recoloured. It needs its scripts, so it opens as a full page: `exhibit: true` keeps it out of the homepage overlay
+    (src/index.njk, src/_includes/home/overlay.njk), as Climate Code's app page is. The first version of this page is
+    in docs/archive/perspectives-v1/. -#}
+{%- set ex = "/assets/projects/perspectives/exhibit/" -%}
+<link rel="stylesheet" href="{{ ex }}css/perspectives.css?v={{ v }}" />
+<style>
+  /* the back link, references and (next) sit on the exhibit's own column (.pz .w) */
+  .pzx,.pzx-foot{max-width:none;width:min(1480px,100% - 2*clamp(18px,3.6vw,56px));margin:0 auto;padding-left:0;padding-right:0}
+  .pzx{padding-top:clamp(20px,3vw,32px);padding-bottom:0}
+  .pzx .detail__back{margin-bottom:0}
+  .pzx-foot{padding-top:0}
+  .pzx-foot .cites{margin-top:clamp(56px,8vw,96px)}
+  .pz .ft{display:none}   /* the exhibit's own footer repeats the portfolio's navigation */
+  [data-theme=dark] .pz{box-shadow:0 0 0 100vmax #FAFAF8;clip-path:inset(0 -100vmax)}
+</style>
+<div class="detail pzx"><a class="detail__back" href="/#work">(&larr; selected work)</a></div>
+<div class="pz" data-assets="{{ ex }}assets/">
+  <section id="open" aria-label="Perspectives: the questions"></section>
+  <section id="p2" class="pl" aria-labelledby="h-II"></section>
+  <section id="p3" class="pl" aria-labelledby="h-III"></section>
+  <section id="credit" aria-label="Credits"></section>
+  <noscript><p style="padding:40px var(--gutter)">This page draws its three compositions with JavaScript.</p></noscript>
+</div>
+<div class="detail pzx-foot">
+  {% include "cites.njk" %}
+  {%- if next %}
+  {%- set nextnamed = collections.projects | find("title", next.split(" · ")[0]) %}
+  <a class="detail__next" href="{{ nextnamed.url if nextnamed else '/#work' }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ next }}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>
+  {%- endif %}
+</div>
+<script src="{{ ex }}js/perspectives-data.js?v={{ v }}" defer></script>
+<script src="{{ ex }}js/perspectives.js?v={{ v }}" defer></script>

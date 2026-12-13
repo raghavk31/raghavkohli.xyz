@@ -4,6 +4,7 @@
   "description": "Personal site for Raghav Kohli — built on Eleventy",
   "scripts": {
     "start": "eleventy --serve",
+    "prebuild": "node scripts/check-perspectives-release.js",
     "build": "eleventy",
     "test": "node --test \"tests/*.test.js\""
   },

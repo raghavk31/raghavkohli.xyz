@@ -31,8 +31,8 @@ module.exports = [
   // so he can drag, edit and add images to them with the owner key. Edit them on the page, not here.
 
   // ---- held back (his wording, not shown) ----
-  // Perspectives: the page does not yet say why it wound down (its "what failed" section is TKTK),
-  // so this waits until that section is written.
+  // Perspectives: the page (the exhibit) does not say why it wound down,
+  // so this waits until it does.
   { project: "Perspectives", show: false, t: "the economics of facilitating meaningful human connection turned out to be quite difficult." },
   // Solar City: the write-up says the opposite. Most of the gain came from the right pixel size and a
   // locally set threshold; local labels added only a little (0.03 F1, mostly on small systems).

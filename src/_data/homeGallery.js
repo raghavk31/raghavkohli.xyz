@@ -25,7 +25,7 @@ const items = [
   P("Climate Code", ["climate-code"], ["World, city, household", "2026", "Tools"]),     // [confirm] place
 
   { group: "(participatory)" },
-  { kind: "type", title: "Perspectives", imgs: [], info: ["Delhi, Bangalore", "2025–2026", "Venture"] },   // [confirm] kind
+  P("Perspectives", ["perspectives"], ["Delhi, Bangalore", "2025–2026", "Venture"]),   // kind confirmed (Venture) · cover: scripts/make-perspectives-cover.py
   P("Living Heritage", ["living-heritage"], ["Ambli, Ahmedabad", "2019–2020", "Fieldwork"]),
   P("Koliwadas", ["koliwadas"], ["Worli, Mumbai", "2022", "Thesis"]),
   P("Rebel Bodies Rebel Cities", ["rebel-bodies"], ["Bhadra, Ahmedabad", "2018", "Studio"]),
