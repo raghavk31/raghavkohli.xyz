@@ -38,6 +38,7 @@ const figs = {
   },
   h1: {
     inline: D + "fig-h1.svg",
+    narrow: D + "fig-h1-v.svg",
     cap: "The primary test (H1), rejected. Combining adaptive verification with over-requesting met a 1% expected-shortfall requirement 0.14% more cheaply than the better single mechanism (interval 0.04–0.26%), against 2% set in advance. It was clearly cheaper in 2 of 14 conditions. H1 had also failed in the pilot; the design was then corrected, so this is a replication on held-out seeds, for the planners tested.",
     src: "C-FC003a2-02 · synthetic · preregistered primary",
   },

@@ -18,7 +18,7 @@ Writes, under src/assets/projects/feedback-city/
   fig-sequence.svg                                     diagrams, no data
   fig-h1.svg, fig-h4.svg                               audited register values [SYN]
   fig-frontiers.svg                                    principal-run frontiers [SYN], C* cross-checked
-  fig-loop-v.svg                                       the loop recomposed vertically, for phones
+  fig-loop-v.svg, fig-h1-v.svg                         the loop and H1 recomposed for phones
 No figure reads observed (environment A-C) data: those stay unpublished until Solar City confirms
 redistribution.
 Deterministic. The sha256 of every input is written into each data figure as an XML comment.
@@ -263,6 +263,30 @@ def fig_h1(reg):
                f"C-FC003a2-02 numbers G {G} CI {lo}-{hi} threshold {thr}; claims_register.json sha256 {sha(REG)}")
 
 
+def fig_h1_v(reg):
+    """H1 for phones: the same values on a 360-unit axis, so the 2% threshold stays on screen."""
+    c = [x for x in reg["claims"] if x["id"] == "C-FC003a2-02"][0]["numbers"]
+    G, (lo, hi), thr = c["G"], c["G_ci"], c["threshold"]
+    W, H = 360, 168
+    x0, x1, vmax = 14, 330, 0.025
+    X = lambda v: x0 + (x1 - x0) * v / vmax
+    b = [line(x0, 86, x1, 86, "var(--line)")]
+    for v in (0, 0.01, 0.02):
+        b.append(line(X(v), 86, X(v), 91, "var(--line)"))
+        b.append(txt(X(v), 108, f"{v * 100:.0f}%", anchor="middle"))
+    b.append(line(X(thr), 22, X(thr), 86, "var(--accent)", 1.5, "6 5"))
+    b.append(txt(X(thr) - 8, 30, "preregistered", "var(--accent)", "end"))
+    b.append(txt(X(thr) - 8, 46, "threshold", "var(--accent)", "end"))
+    b.append(line(X(lo), 70, X(hi), 70, "var(--ink)", 2))
+    b.append(f'<circle cx="{X(G):.1f}" cy="70" r="4" style="fill:var(--ink)"/>')
+    b.append(txt(X(hi) + 10, 66, "saving found", "var(--ink)"))
+    b.append(txt(x0, 134, "lower cost of the combination than of"))
+    b.append(txt(x0, 150, "the better single mechanism, at a 1%"))
+    b.append(txt(x0, 166, "shortfall requirement"))
+    return svg(W, H + 4, "H1: pooled saving of combining verification and redundancy, 0.14 percent, against a preregistered 2 percent threshold", b,
+               f"C-FC003a2-02 numbers G {G} CI {lo}-{hi} threshold {thr}; claims_register.json sha256 {sha(REG)}")
+
+
 # ---------------------------------------------------------------- H4 [SYN], audited register
 def fig_h4(reg):
     c = [x for x in reg["claims"] if x["id"] == "C-FC003a2-05"][0]["numbers"]
@@ -430,6 +454,7 @@ def main():
     write("fig-sequence.svg", fig_sequence())
     write("fig-worlds.svg", fig_worlds())
     write("fig-h1.svg", fig_h1(reg))
+    write("fig-h1-v.svg", fig_h1_v(reg))
     write("fig-h4.svg", fig_h4(reg))
     write("fig-frontiers.svg", fig_frontiers())
 
