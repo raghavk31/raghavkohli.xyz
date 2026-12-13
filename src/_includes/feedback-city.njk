@@ -1,0 +1,86 @@
+---
+layout: base.njk
+---
+{#- Feedback City (final, 2026-12-14): the research-notebook page. The head is the project page's own
+    (project.njk): back link, the inquiry, the question, the deck and lead beside the facts. Below it the
+    notebook: the sequence of the research as its contents, then one entry per chapter, a margin on the
+    left keeping the entry's record (the work, its world, what became of it, its claims) and the entry on
+    the right, figures at the measure of the text. Words, figures and captions: src/_data/feedbackCity.js.
+    The stylesheet sits inside the article so that the homepage overlay, which lifts the article in,
+    brings it along. -#}
+{%- set fc = feedbackCity -%}
+{%- set F = fc.figs -%}
+{%- macro fig(k) -%}
+{%- set f = F[k] -%}
+<figure class="plate fc-fig{% if f.narrow %} fc-fig--twin{% endif %}">
+  {%- if f.narrow %}
+  <div class="plate__img plate__svg fc-wide" role="group" aria-label="{{ fc.num(k) }}">{{ f.inline | inlineSvg | safe }}</div>
+  <div class="plate__img plate__svg fc-narrow" role="group" aria-label="{{ fc.num(k) }}">{{ f.narrow | inlineSvg | safe }}</div>
+  {%- else %}
+  <div class="plate__img plate__svg" tabindex="0" role="group" aria-label="{{ fc.num(k) }}">{{ f.inline | inlineSvg | safe }}</div><span class="plate__hint" aria-hidden="true">(scroll sideways)</span>
+  {%- endif %}
+  <figcaption class="plate__cap"><span class="n">{{ fc.num(k) }}</span><span>{{ f.cap }} <span class="fc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- endmacro -%}
+{%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) -%}
+<article class="detail fc">
+  <link rel="stylesheet" href="/assets/css/feedback-city.css?v={{ v }}" />
+  <a class="detail__back" href="/#work">(&larr; selected work)</a>
+  <span class="detail__qlabel">(the inquiry)</span>
+  <h1 class="detail__q">{{ question }}</h1>
+  <div class="detail__head">
+    <div class="detail__headtext">
+      <p class="detail__sub">{{ subtitle }}</p>
+      <p class="detail__lead">{{ lead }}</p>
+    </div>
+    <dl class="detail__index">
+      <div><dt>(role)</dt><dd>{{ role }}</dd></div>
+      <div><dt>(period)</dt><dd>{{ period }}</dd></div>
+      <div><dt>(context)</dt><dd>{{ context }}</dd></div>
+      <div><dt>(status)</dt><dd class="status{% if live %} live{% endif %}">{{ status }}</dd></div>
+      {% if tool %}<div><dt>(live)</dt><dd><a href="{{ tool.href }}" target="_blank" rel="noopener">{{ tool.label }} &rarr;</a></dd></div>{% endif %}
+    </dl>
+  </div>
+
+  <div class="fc-book">
+    <section class="fc-entry fc-contents" aria-label="contents">
+      <aside class="fc-margin"><span class="fc-no">(contents)</span></aside>
+      <div class="fc-main">{{ fig("sequence") }}</div>
+    </section>
+    {% for c in fc.chapters %}
+    <section class="fc-entry{% if c.proposed %} fc-entry--proposed{% endif %}" id="ch-{{ c.n }}">
+      <aside class="fc-margin" aria-label="entry record">
+        <span class="fc-no">(entry {{ c.n }})</span>
+        <dl>
+          {% for r in c.rec %}<div><dt>({{ r[0] }})</dt><dd>{{ r[1] }}</dd></div>{% endfor %}
+        </dl>
+      </aside>
+      <div class="fc-main">
+        <span class="chap__eyebrow"><b>({{ c.n }})</b> {{ c.name }}</span>
+        <h2 class="chap__title">{{ c.title }}</h2>
+        {% for part in c.body %}
+        {% if part.fig %}{{ fig(part.fig) }}
+        {% elif part.list %}
+        <ol class="fc-held">
+          {% for it in part.list %}<li><span class="fc-held__s">({{ it.s }})</span><span class="fc-held__t">{{ it.t }}</span><span class="fc-held__c">{{ it.c }}</span></li>{% endfor %}
+        </ol>
+        {% elif part.notes %}<p class="fc-notes">{{ part.notes }}</p>
+        {% elif part.bench %}<p class="fc-cta"><a class="fc-bench" href="{{ tool.href }}" target="_blank" rel="noopener">({{ part.bench }} &rarr;)</a></p>
+        {% else %}<div class="chap__body">{{ part.html | safe }}</div>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="detail__outcome fc-foot" aria-label="outcome">
+    <div><div class="lbl">(how this was made)</div><div class="val">{{ fc.disclosure }}</div></div>
+    <div><div class="lbl">(sources and licences)</div><div class="val">{{ fc.sources }}</div></div>
+  </section>
+
+  {% if nextp %}<a class="detail__next" href="{{ nextp.url }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ nextp.data.title }}{% if nextp.data.desc %} · {{ nextp.data.desc }}{% endif %}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>{% endif %}
+</article>

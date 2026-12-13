@@ -1,0 +1,59 @@
+/* Feedback City: the research-notebook page (final, 2026-12-14). Loaded only by feedback-city.njk.
+   Builds on main.css's project page (.detail, .chap__*, .plate, .plate__cap) and its colours, so the
+   light, dark and random themes carry through; nothing here changes another page. */
+
+.fc{max-width:1120px;}
+.fc-src{display:block;margin-top:4px;color:var(--mute);}
+.fc-notes{max-width:36em;margin-top:14px;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
+.fc-cta{margin-top:18px;}
+.fc-bench{font-family:var(--hand);color:var(--accent);}
+.fc-bench:hover{text-decoration:underline;text-underline-offset:3px;}
+.fc-foot{margin-top:clamp(56px,8vw,98px);}
+.fc-foot > div{grid-column:span 6;}
+
+/* "what didn't hold": a ruled register */
+.fc-held{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);}
+.fc-held li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:21px;padding:11px 0;border-bottom:1px solid var(--line);}
+.fc-held__s{grid-row:1 / span 2;font-family:var(--hand);font-size:var(--fs-cap);color:var(--accent);padding-top:3px;}
+.fc-held__t{font-size:var(--fs-body);line-height:1.55;color:var(--ink-soft);}
+.fc-held__c{font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);margin-top:3px;}
+
+/* the notebook: a margin keeping each entry's record, the entry beside it */
+.fc-book{margin-top:clamp(49px,7vw,84px);border-top:1px solid var(--ink);}
+.fc-entry{display:grid;grid-template-columns:220px minmax(0,680px);column-gap:clamp(28px,4vw,56px);
+  padding:28px 0 clamp(42px,6vw,63px);border-bottom:1px solid var(--line);}
+.fc-contents{padding-top:21px;}
+.fc-margin{position:sticky;top:84px;align-self:start;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
+.fc-margin dl{margin:14px 0 0;display:grid;gap:12px;}
+.fc-margin dt{color:var(--mute);}
+.fc-margin dd{margin:2px 0 0;color:var(--ink-2);}
+.fc-no{color:var(--accent);}
+.fc-entry--proposed .fc-no{color:var(--mute);}
+.fc-entry--proposed .fc-margin{border-left:1px dashed var(--mute);padding-left:12px;}
+.fc-main{min-width:0;}
+.fc-main > .plate{margin-top:35px;}
+.fc-main .chap__body{max-width:none;}
+.fc-main .chap__body + .chap__body{margin-top:0;}
+.fc-main > .plate + .chap__body,.fc-main > .plate + .fc-notes{margin-top:35px;}
+.fc .chap__title{font-size:var(--fs-lead);}
+
+/* a figure drawn twice: the wide composition, and on phones a vertical one at the same type size */
+.fc-narrow{display:none;}
+.fc-fig--twin .plate__svg .figsvg{min-width:0;}
+
+@media(max-width:800px){
+  .fc-entry{grid-template-columns:1fr;row-gap:21px;}
+  .fc-margin{position:static;border-left:1px solid var(--line);padding-left:14px;}
+  .fc-margin dl{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:700px){
+  .fc-held li{grid-template-columns:1fr;}
+  .fc-held__s{grid-row:auto;}
+  .fc-foot > div{grid-column:1 / -1;}
+  /* phones: figures keep labels at about 9 px and scroll only the last ~130 px, instead of the
+     site-wide 660 px minimum; the loop is recomposed vertically and does not scroll at all */
+  .fc .plate__svg .figsvg{min-width:480px;}
+  .fc-fig--twin .fc-wide{display:none;}
+  .fc-fig--twin .fc-narrow{display:block;}
+  .fc-fig--twin .plate__svg .figsvg{min-width:0;max-width:380px;margin:0 auto;}
+}
