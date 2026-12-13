@@ -26,7 +26,12 @@ thumb: /assets/projects/perspectives/00.jpg
 thumbw: 1200
 thumbh: 800
 covers:
-  - { t: /assets/projects/perspectives/c1.jpg, f: /assets/projects/perspectives/c1-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c2.jpg, f: /assets/projects/perspectives/c2-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c3.jpg, f: /assets/projects/perspectives/c3-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c4.jpg, f: /assets/projects/perspectives/c4-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c5.jpg, f: /assets/projects/perspectives/c5-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c6.jpg, f: /assets/projects/perspectives/c6-f.jpg, w: 1200, h: 800 }
+  - { t: /assets/projects/perspectives/c7.jpg, f: /assets/projects/perspectives/c7-f.jpg, w: 1200, h: 800 }
 next: Climate Code · sixteen tools, one map
 cites:
   - { a: "Granovetter, M.S.", y: 1973, t: "The Strength of Weak Ties", in: "American Journal of Sociology 78(6)", href: "https://doi.org/10.1086/225469" }
