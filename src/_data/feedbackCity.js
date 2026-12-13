@@ -48,7 +48,7 @@ const figs = {
   },
   frontiers: {
     inline: D + "fig-frontiers.svg",
-    cap: "Cost against expected shortfall for four planners in three conditions; each point a shortfall price, means over 60 held-out scenarios. Planners that cannot over-request level off near 10% and never reach the 1% requirement. Where over-request only and both coincide, one line hides the other. At 1%: 39.9 and 39.9 in the base condition, 39.9 and 39.5 with cheap checks, 49.4 and 49.4 under a correlated global outage.",
+    cap: "Cost against expected shortfall for four planners in three conditions; each point a shortfall price, means over 60 held-out scenarios. Planners that cannot over-request level off near 10% and never reach the 1% requirement. Where over-request only and both coincide, one line hides the other. At 1%: 39.9 and 39.9 in the base condition, 39.9 and 39.5 with cheap checks, 49.4 and 49.4 under a correlated global outage. The base condition is not the outage's independent-failure twin; the matched comparison is in the note below.",
     src: "C-FC003a2-02 · C-FC003a2-06 · synthetic, principal run with documented execution deviations (C-FC003a2-01)",
   },
   programme: {
@@ -117,7 +117,7 @@ than independently, meeting the same requirement by over-requesting costs much m
     n: "04", name: "what didn't hold", title: "What didn't hold",
     rec: [["work", "FC003a, FC003a-2"], ["world", "synthetic"], ["became", "rejected, inconclusive, untestable"], ["claims", "listed in the entry"]],
     body: [
-      { html: `<p>Several things I expected did not hold.</p>` },
+      { html: `<p>Several tests did not hold up.</p>` },
       { list: [
         { s: "rejected", t: "Combining verification with redundancy was not meaningfully cheaper than redundancy alone.", c: "C-FC003a2-02 · preregistered primary" },
         { s: "rejected", t: "Deciding adaptively how many checks to make was not meaningfully cheaper than the best fixed number of checks.", c: "C-FC003a2-03" },
@@ -153,7 +153,7 @@ interface. The others are designed or proposed.</p>` },
   },
   {
     n: "07", name: "proposed, not started", title: "Towards a physical loop", proposed: true,
-    rec: [["work", "FC003b · a bench testbed"], ["world", "physical"], ["became", "proposed, not started"], ["claims", "none"]],
+    rec: [["work", "a bench testbed, then FC003b"], ["world", "physical"], ["became", "proposed, not started"], ["claims", "none"]],
     body: [
       { html: `<p>Everything so far is a model. The next phase would close the loop on physical things. Solar
 City has designed a small extra-low-voltage bench model of a distribution network: real sensors, devices

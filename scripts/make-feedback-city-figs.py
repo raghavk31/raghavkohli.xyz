@@ -194,7 +194,7 @@ def fig_sequence():
         ("a society", ["simulation,", "ledger"], "assumed data", False),
         ("observing", ["FC001–FC002b"], "one real site", False),
         ("coordinating", ["FC003a,", "FC003a-2"], "synthetic", False),
-        ("a physical loop", ["FC003b, a bench", "model"], "proposed", True),
+        ("a physical loop", ["a bench model,", "then FC003b"], "proposed", True),
     ]
     bw, gap = 152, 24
     b = []
