@@ -66,7 +66,38 @@ def main():
     small.save(OUT / "00.jpg", quality=88, optimize=True)
     small.save(OUT / "c1-f.jpg", quality=88, optimize=True)
     small.crop((200, 0, 1000, 800)).resize((400, 400), Image.LANCZOS).save(OUT / "c1.jpg", quality=88)
+    picks()
     print("wrote", OUT)
+
+
+# The pictures the homepage card steps through after the field above (2026-12-14): chosen framework pages and chosen
+# photographs, alternating. Every source is a file already published in the exhibit (framework pages with names painted
+# out, photographs in the release register); nothing here is a new picture, only a crop of one. To change the set, edit
+# PICKS, run this script and list c2..cN under `covers:` in src/projects/5-perspectives.md.
+EX = SRC.parent
+PICKS = [
+    "frameworks/fw-p10.jpg",        # What Makes You Stay (or Leave) a City?
+    "photos/ph-e03-2504-01.jpg",    # a circle on the floor
+    "frameworks/fw-p19.jpg",        # Walking the 'Non-Linear' Career Path
+    "photos/ph-e15-2506-01.jpg",
+    "frameworks/fw-p13.jpg",        # Art, Food & Culture
+    "photos/ph-e12-2506-02.jpg",
+]
+
+
+def cover(im, w, h):
+    """Cover-crop about the centre to w x h."""
+    f = max(w / im.width, h / im.height)
+    im = im.resize((max(w, round(im.width * f)), max(h, round(im.height * f))), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def picks():
+    for k, rel in enumerate(PICKS, start=2):
+        im = Image.open(EX / rel).convert("RGB")
+        cover(im, 1200, 800).save(OUT / f"c{k}-f.jpg", quality=84, optimize=True)
+        cover(im, 400, 400).save(OUT / f"c{k}.jpg", quality=84, optimize=True)
 
 
 if __name__ == "__main__":

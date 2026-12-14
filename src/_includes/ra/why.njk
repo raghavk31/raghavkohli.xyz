@@ -1,0 +1,65 @@
+{#- fig.40 (illustrative): a risk indicator against an explanation in five parts. The asset, its values and the
+    actions are invented for the drawing; the five parts follow requests 3, 4, 5 and 27 (bsesFeedback.json). Static. -#}
+<div class="rd-why">
+  <p class="rd-why__band">(illustrative · invented asset and values · not the product)</p>
+  <div class="rd-why__cols">
+    <div class="rd-why__ind">
+      <p class="rd-k">(a risk indicator)</p>
+      <svg viewBox="0 0 300 240" class="ra-svg rd-why__tile" role="img" aria-label="Illustrative map tile: a few building footprints along two streets, and one grid substation coloured as very high risk.">
+        <rect x="0" y="0" width="300" height="240" class="f-paper2"/>
+        <path d="M0,150 L300,128 M118,0 L134,240" class="rd-why__road"/>
+        <g class="rd-why__bld">
+          <rect x="18" y="20" width="38" height="28"/><rect x="64" y="16" width="30" height="34"/><rect x="20" y="62" width="44" height="30"/>
+          <rect x="72" y="64" width="26" height="40"/><rect x="152" y="18" width="34" height="26"/><rect x="196" y="14" width="40" height="34"/>
+          <rect x="246" y="22" width="36" height="28"/><rect x="154" y="58" width="28" height="36"/><rect x="246" y="62" width="40" height="30"/>
+          <rect x="18" y="172" width="40" height="30"/><rect x="68" y="168" width="34" height="40"/><rect x="152" y="160" width="40" height="28"/>
+          <rect x="204" y="156" width="30" height="38"/><rect x="246" y="152" width="38" height="30"/><rect x="160" y="200" width="56" height="26"/>
+          <rect x="20" y="212" width="30" height="20"/>
+        </g>
+        <rect x="196" y="64" width="40" height="40" class="rd-why__nb"/>
+        <g class="rd-why__asset">
+          <rect x="146" y="100" width="40" height="22"/>
+          <circle cx="160" cy="111" r="6"/><circle cx="170" cy="111" r="6"/>
+        </g>
+        <text x="146" y="90" class="t-risk rd-why__vh">Very high</text>
+        <text x="192" y="118" class="t-cap">grid substation</text>
+      </svg>
+      <p class="rd-why__under">A colour, and a class.</p>
+    </div>
+    <ol class="rd-why__parts">
+      <li>
+        <p class="rd-k"><b>1</b> is the data right?</p>
+        <dl class="rd-why__dl">
+          <div><dt>source</dt><dd>utility register</dd></div>
+          <div><dt>position checked against the utility's GPS</dt><dd>not yet</dd></div>
+          <div><dt>last validated</dt><dd>—</dd></div>
+        </dl>
+      </li>
+      <li>
+        <p class="rd-k"><b>2</b> why it is red <span class="rd-ref">#5</span></p>
+        <ul class="rd-why__drv" aria-label="drivers, with example weights">
+          <li><span>low-lying</span><i class="rd-why__w" style="--w:.9"></i></li>
+          <li><span>waterlogging reported nearby</span><i class="rd-why__w" style="--w:.6"></i></li>
+          <li><span>drain capacity</span><i class="rd-why__w" style="--w:.35"></i></li>
+        </ul>
+        <p class="rd-why__ex">(example drivers and weights)</p>
+      </li>
+      <li>
+        <p class="rd-k"><b>3</b> why not the one next door <span class="rd-ref">#27</span></p>
+        <p class="rd-why__t">The neighbour sits 1.2 m higher. <span class="rd-why__ex">(example)</span></p>
+      </li>
+      <li>
+        <p class="rd-k"><b>4</b> what it means for the network</p>
+        <p class="rd-why__t rd-why__gap">Feeders and consumers downstream: needs feeder data from the utility.</p>
+      </li>
+      <li>
+        <p class="rd-k"><b>5</b> what to do <span class="rd-ref">#3 · #4</span></p>
+        <ol class="rd-why__act">
+          <li>Inspect the plinth and cable trench before the monsoon.</li>
+          <li>Raise the plinth.</li>
+        </ol>
+        <p class="rd-why__ex">(ranked · example actions)</p>
+      </li>
+    </ol>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+{#- fig.34 · the record underneath. Left, as it was: one entry for the buyer and the assessed place. Right, as I proposed
+    it: a programme holding many assessed units, each a Gram Panchayat keyed to its LGD code, joined on that code to the
+    development plan in eGramSwaraj. Codes are the examples in resilienceAi.arch.aap.villages. HTML only. -#}
+{%- set V = resilienceAi.arch.aap.villages -%}
+<div class="rab-arch">
+  <div class="rab-arch__p rab-arch__p--was">
+    <p class="rab-arch__h">(as it was)</p>
+    <div class="rab-arch__who" aria-hidden="true"><span>the buyer</span><span>the assessed place</span></div>
+    <div class="rab-arch__box rab-arch__box--one">
+      <p class="rab-arch__k">Organisation: UNRCO</p>
+      <ul>
+        <li>company profile</li>
+        <li>locations</li>
+        <li>structures</li>
+        <li>assessment</li>
+        <li>reports</li>
+      </ul>
+    </div>
+    <p class="rab-arch__n">The buyer and the assessed place are one entry: the record assessed was UNRCO, not a Panchayat.</p>
+  </div>
+
+  <div class="rab-arch__p rab-arch__p--new">
+    <p class="rab-arch__h">(proposed · not built as far as I know)</p>
+    <div class="rab-arch__box rab-arch__box--prog">
+      <p class="rab-arch__k">Programme</p>
+      <p>eGPDMP · UNRCO / UNICEF via RedR India</p>
+    </div>
+    <p class="rab-arch__card" aria-label="holds one to many">1 … n</p>
+    <div class="rab-arch__units">
+      <p class="rab-arch__k">Assessed units · each a Gram Panchayat, by its LGD code, with its villages under it by theirs, e.g. (village codes from the Bahraich plan)</p>
+      <ul>
+        {%- for v in V.slice(0, 3) %}
+        <li><b>{{ v.split(" (")[0] }}</b> · {{ v.split(" (")[1] | replace(")", "") }}</li>
+        {%- endfor %}
+        <li class="is-more">…</li>
+      </ul>
+    </div>
+    <div class="rab-arch__join">
+      <div class="rab-arch__box rab-arch__box--unit">
+        <p class="rab-arch__k">each unit holds</p>
+        <ul>
+          <li>public assets: embankments, drains, hand pumps, schools</li>
+          <li>structures and risk <i>ResSolv</i></li>
+          <li>preparedness <i>ResScore, rewritten for a Panchayat</i></li>
+          <li>disaster management plan <i>ResSuite</i></li>
+          <li>recommended actions</li>
+        </ul>
+      </div>
+      <p class="rab-arch__on"><span>joined on LGD code</span></p>
+      <div class="rab-arch__box rab-arch__box--ext">
+        <p class="rab-arch__k">eGramSwaraj <i>outside the platform</i></p>
+        <p>the development plan: activities, sector, scheme (XV Finance Commission, State Finance Commission)</p>
+      </div>
+    </div>
+  </div>
+</div>
