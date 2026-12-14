@@ -27,9 +27,9 @@ PICKS = {
     "resilience-ai":          ("resilience-ai/00.jpg", (0, .3, 1, 1)),   # sky cut: the water and the crop fill the card            # floodwater in a field by the Ghaghara, Bahraich, 18 Aug 2026
     "growing-up":             ("growing-up-in-cities/map-4.jpg", (.30, .16, .86, .58)),   # Udaipur: circles around schools, and what the streets reach
     "feedback-city":          ("feedback-city/00.jpg", None),            # the reference society, drawn (an illustration, 14 Dec 2026)
-    "solar-city-1":           ("solar-city/detect-1.jpg", None),         # detections he checked by hand: panels
-    "solar-city-2":           ("solar-city/detect-2.jpg", None),
-    "solar-city-3":           ("solar-city/detect-3.jpg", None),
+    "solar-city-1":           ("solar-city/home-network.jpg", None),     # a synthetic LV network, drawn (15 Dec 2026)
+    "solar-city-2":           ("solar-city/detect-1.jpg", None),         # a panel the census missed and a model found
+    "solar-city-3":           ("solar-city/home-records.jpg", None),     # the network beside a wrong record of it
     "permutation-city":       ("permutation-city/00.jpg", None),         # one generated plan, Bengaluru
     "climate-code":           ("climate-code/01.jpg", None),             # the 150 m city grid: buildings, Bengaluru
     "plans-ahmedabad":        ("ahmedabad-crcap/00.jpg", None),          # feel-like temperature, May 2021
@@ -59,9 +59,9 @@ ALT = {
     'resilience-ai': 'Young crop standing in floodwater in a field by the Ghaghara, Bahraich, the wide river beyond under a grey sky',
     'growing-up': 'A map of Udaipur: pale circles drawn around each school, and inside them the darker, smaller areas that can be reached along the streets',
     'feedback-city': "Drawing of the simulated housing society: eight towers with rooftop solar, shared services on the ground, and each meter linked to one coordinator",
-    'solar-city-1': 'An aerial view of a roof in Singh Nagar, Vijayawada, with a detection circled: it was a panel',
-    'solar-city-2': 'Another roof from above, a detection circled: a panel',
-    'solar-city-3': 'A third roof from above, a detection circled: a panel',
+    'solar-city-1': 'Drawing of a synthetic low-voltage network: a 100 kVA transformer, two feeders and 50 customers by phase, 12 with rooftop PV',
+    'solar-city-2': 'A roof in Singh Nagar, Vijayawada, from above, a detection circled: a panel the hand census had missed',
+    'solar-city-3': 'The same synthetic network beside a wrong record of it: far-end customers missing and customers on the wrong phase',
     'permutation-city': 'One generated plan for the Bengaluru site: blocks, open ground and water',
     'climate-code': 'Central Bengaluru drawn as a 150 m grid, each cell shaded blue by its floor area, with the main roads and rail over it',
     'plans-ahmedabad': 'Ahmedabad: feel-like temperature by ward, May 2021',

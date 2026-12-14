@@ -1,0 +1,116 @@
+/* Solar City: the research-laboratory page (15 Dec 2026), after Feedback City's notebook page. Loaded only by solar-city.njk.
+   Builds on main.css's project page (.detail, .chap__*, .plate, .plate__cap) and its colours, so the
+   light, dark and random themes carry through; nothing here changes another page. */
+
+.sc{max-width:1120px;}
+.sc-src{display:block;margin-top:4px;color:var(--mute);}
+.sc-notes{max-width:36em;margin-top:14px;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
+.sc-cta{margin-top:24px;}
+.sc-bench{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:2px;padding:16px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--line);color:var(--accent);}
+.sc-bench__l{grid-row:1 / span 2;font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);padding-top:4px;}
+.sc-bench__t{font-size:var(--fs-lead);line-height:1.3;color:var(--accent);}
+.sc-bench__u{font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);}
+.sc-bench:hover .sc-bench__t{text-decoration:underline;text-underline-offset:4px;}
+.sc-foot{margin-top:clamp(56px,8vw,98px);}
+.sc-foot > div{grid-column:span 6;}
+
+/* "what didn't hold": a ruled register */
+.sc-held{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);}
+.sc-held li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:21px;padding:11px 0;border-bottom:1px solid var(--line);}
+.sc-held__s{grid-row:1 / span 2;font-family:var(--hand);font-size:var(--fs-cap);color:var(--accent);padding-top:3px;}
+.sc-held__t{font-size:var(--fs-body);line-height:1.55;color:var(--ink-soft);}
+.sc-held__c{font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);margin-top:3px;}
+
+/* the notebook: a margin keeping each entry's record, the entry beside it */
+.sc-book{margin-top:clamp(49px,7vw,84px);border-top:1px solid var(--ink);}
+.sc-entry{--sc-m:220px;--sc-gap:clamp(28px,4vw,56px);display:grid;grid-template-columns:var(--sc-m) minmax(0,1fr);column-gap:var(--sc-gap);
+  padding:28px 0 clamp(42px,6vw,63px);border-bottom:1px solid var(--line);}
+.sc-contents{padding-top:21px;}
+.sc-margin{position:sticky;top:84px;align-self:start;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
+.sc-margin dl{margin:14px 0 0;display:grid;gap:12px;}
+.sc-margin dt{color:var(--mute);}
+.sc-margin dd{margin:2px 0 0;color:var(--ink-2);}
+.sc-no{color:var(--accent);}
+.sc-entry--proposed .sc-no{color:var(--mute);}
+.sc-entry--proposed .sc-margin{border-left:1px dashed var(--mute);padding-left:12px;}
+.sc-main{min-width:0;}
+/* text and ordinary figures keep the 680px measure; a spread takes the whole entry column */
+.sc-main > *{max-width:680px;}
+.sc-main > .sc-spread{max-width:none;}
+/* wider screens: a spread takes the margin's width too, and its entry's margin is not sticky */
+@media(min-width:801px){
+  .sc-entry--spread .sc-margin{position:static;}
+  .sc-main > .sc-spread{margin-left:calc(-1 * (var(--sc-m) + var(--sc-gap)));width:calc(100% + var(--sc-m) + var(--sc-gap));}
+  .sc-main > .sc-spread > .plate__cap{margin-left:calc(var(--sc-m) + var(--sc-gap));}
+}
+.sc .sc-spread .plate__svg .figsvg{max-width:none;}
+.sc-main > .plate{margin-top:35px;}
+.sc-main .chap__body{max-width:none;}
+.sc-main .chap__body + .chap__body{margin-top:0;}
+.sc-main > .plate + .chap__body,.sc-main > .plate + .sc-notes{margin-top:35px;}
+.sc .chap__title{font-size:var(--fs-lead);}
+
+/* sequences: small drawings of one composition, numbered, in a grid */
+.sc-seq__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:26px clamp(16px,2.4vw,28px);}
+.sc .sc-cellsvg{overflow:visible;}
+.sc .sc-cellsvg .figsvg{min-width:0;max-width:none;}
+.sc-seq__l{display:block;margin-top:8px;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
+.sc-seq__l b{font-weight:400;color:var(--accent);}
+/* the workbench strip: real states, scrolled sideways, one snapped at a time */
+.sc-shots__row{list-style:none;margin:0;padding:0 0 12px;display:grid;grid-auto-flow:column;grid-auto-columns:min(88%,760px);
+  gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;}
+.sc-shots__row li{scroll-snap-align:start;}
+.sc-shots__row img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#FAFAF8;}
+.sc-shots__row:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+.sc-shots__hint{display:block;font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);}
+/* pairs: two drawings, an output and its print-out, or two screenshots */
+.sc-pair__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,34px);align-items:start;}
+.sc-cellimg img{border:1px solid var(--line);}
+.sc-pre{margin:0;font-family:var(--hand);font-size:11.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere;
+  border-left:1px solid var(--line);padding:2px 0 2px 14px;}
+.sc-main > .sc-pair{max-width:none;}
+
+/* a figure drawn twice: the wide composition, and on phones a vertical one at the same type size */
+.sc-narrow{display:none;}
+.sc-fig--twin .plate__svg .figsvg{min-width:0;}
+
+@media(max-width:800px){
+  .sc-entry{grid-template-columns:1fr;row-gap:21px;}
+  .sc-seq__grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .sc-margin{position:static;border-left:1px solid var(--line);padding-left:14px;}
+  .sc-margin dl{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:700px){
+  .sc-held li{grid-template-columns:1fr;}
+  .sc-held__s{grid-row:auto;}
+  .sc-foot > div{grid-column:1 / -1;}
+  /* phones: figures keep labels at about 9 px and scroll only the last ~130 px, instead of the
+     site-wide 660 px minimum; the loop is recomposed vertically and does not scroll at all */
+  .sc .plate__svg .figsvg{min-width:var(--minw,480px);}
+  .sc .sc-spread .plate__svg .figsvg{min-width:760px;}
+  .sc .sc-cellsvg .figsvg,.sc .sc-spread .sc-cellsvg .figsvg{min-width:0;}
+  .sc-fig--twin .sc-wide{display:none;}
+  .sc-fig--twin .sc-narrow{display:block;}
+  .sc .sc-fig--twin .plate__svg .figsvg,.sc .sc-fig--twin.sc-spread .plate__svg .figsvg{min-width:0;max-width:380px;margin:0 auto;}
+}
+@media(max-width:560px){
+  .sc-seq__grid{grid-template-columns:1fr;}
+  .sc-seq__grid .sc-cellsvg{max-width:340px;}
+  .sc-pair__grid{grid-template-columns:1fr;}
+}
+
+/* contact sheets: image crops in labelled groups, never arranged as a map */
+.sc-sheet{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 28px;}
+.sc-sheet>figcaption{flex:0 0 100%;}
+.sc-sheet__g{flex:0 0 auto;}
+.sc-sheet__h{display:block;margin-bottom:8px;font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);}
+.sc-sheet__h b{font-weight:400;color:var(--accent);}
+.sc-sheet__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),128px);gap:6px;}
+.sc-sheet__grid img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid var(--line);}
+/* evidence classes, as small mono tags */
+.sc-ev{font-family:var(--hand);font-size:var(--fs-cap);color:var(--mute);white-space:nowrap;}
+.sc-ev--nv{color:var(--accent);}
+/* interactive figures keep the measure unless they are spreads */
+.sc-embed{min-width:0;}
+@media(max-width:560px){ .sc-sheet__g{flex:0 0 100%;} .sc-sheet__grid{grid-template-columns:repeat(4,minmax(0,1fr));} }

@@ -1,0 +1,121 @@
+---
+layout: base.njk
+---
+{#- Solar City (15 Dec 2026): the research-laboratory page, built on Feedback City's notebook page so the
+    programme pages share one vocabulary. Words, figures and captions: src/_data/solarCity.js. Every figure
+    carries its evidence class (empirical, synthetic, software, not validated, planned). The stylesheet sits
+    inside the article so the homepage overlay brings it along. Kinds added here: `sheet` (a contact sheet of
+    image crops in labelled groups, never arranged as a map) and `embed` (an interactive figure: a static
+    drawing that a small script replaces). -#}
+{%- set sc = solarCity -%}
+{%- set F = sc.figs -%}
+{#- One figure macro for every kind: an inline drawing (with an optional phone composition, `narrow`),
+    a sequence of small drawings (`seq`), a strip of workbench screenshots (`shots`) and a pair (`pair`) of
+    drawings, images or a printed output. One number and one caption per figure. -#}
+{%- macro cell(f) -%}
+{%- if f.img %}<div class="plate__img sc-cellimg"><img src="{{ f.img }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" decoding="async" alt="{{ f.alt }}" /></div>
+{%- elif f.pre %}<pre class="sc-pre">{{ f.pre }}</pre>
+{%- else %}<div class="plate__img plate__svg sc-cellsvg" role="group" aria-label="{{ f.label }}">{{ f.inline | inlineSvg | safe }}</div>{% endif %}
+{%- endmacro -%}
+{%- macro fig(k) -%}
+{%- set f = F[k] -%}
+{%- if f.kind == "seq" %}
+<figure class="plate sc-fig sc-seq{% if f.spread %} sc-spread{% endif %}" style="--cols:{{ f.cols }}">
+  <ol class="sc-seq__grid">{% for p in f.panels %}<li><div class="plate__svg sc-cellsvg">{{ p.svg | inlineSvg | safe }}</div><span class="sc-seq__l"><b>({{ loop.index }})</b> {{ p.label }}</span></li>{% endfor %}</ol>
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "shots" %}
+<figure class="plate sc-fig sc-shots sc-spread">
+  <ol class="sc-shots__row" tabindex="0" aria-label="{{ sc.num(k) }}: {{ f.items.length }} screenshots, scroll sideways">{% for s in f.items %}<li><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" decoding="async" alt="Screenshot: {{ s.label }}" /><span class="sc-seq__l"><b>({{ loop.index }})</b> {{ s.label }}</span></li>{% endfor %}</ol>
+  <span class="sc-shots__hint" aria-hidden="true">({{ f.items.length }} states · scroll sideways)</span>
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "sheet" %}
+<figure class="plate sc-fig sc-sheet sc-spread">
+  {% for g in f.groups %}<div class="sc-sheet__g" style="--n:{{ g.items.length }}"><span class="sc-sheet__h"><b>({{ g.k }})</b> {{ g.label }}</span>
+  <ol class="sc-sheet__grid">{% for s in g.items %}<li><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" decoding="async" alt="{{ s.alt }}" /></li>{% endfor %}</ol></div>{% endfor %}
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "embed" %}
+<figure class="plate sc-fig sc-embed{% if f.spread %} sc-spread{% endif %}" id="fig-{{ k }}">
+  {{ f.html | safe }}
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "pair" %}
+<figure class="plate sc-fig sc-pair">
+  <div class="sc-pair__grid">{{ cell(f.a) }}{{ cell(f.b) }}</div>
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- else %}
+<figure id="fig-{{ k }}" class="plate sc-fig{% if f.narrow %} sc-fig--twin{% endif %}{% if f.spread %} sc-spread{% endif %}"{% if f.minw %} style="--minw:{{ f.minw }}px"{% endif %}>
+  {%- if f.narrow %}
+  <div class="plate__img plate__svg sc-wide" role="group" aria-label="{{ sc.num(k) }}">{{ f.inline | inlineSvg | safe }}</div>
+  <div class="plate__img plate__svg sc-narrow" role="group" aria-label="{{ sc.num(k) }}">{{ f.narrow | inlineSvg | safe }}</div>
+  {%- else %}
+  <div class="plate__img plate__svg" tabindex="0" role="group" aria-label="{{ sc.num(k) }}">{{ f.inline | inlineSvg | safe }}</div><span class="plate__hint" aria-hidden="true">(scroll sideways)</span>
+  {%- endif %}
+  <figcaption class="plate__cap"><span class="n">{{ sc.num(k) }}</span><span>{{ f.cap }} <span class="sc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- endif -%}
+{%- endmacro -%}
+{%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) -%}
+<article class="detail sc">
+  <link rel="stylesheet" href="/assets/css/solar-city.css?v={{ v }}" />
+  <a class="detail__back" href="/#work">(&larr; selected work)</a>
+  <span class="detail__qlabel">(the inquiry)</span>
+  <h1 class="detail__q">{{ question }}</h1>
+  <div class="detail__head">
+    <div class="detail__headtext">
+      <p class="detail__sub">{{ subtitle }}</p>
+      <p class="detail__lead">{{ lead }}</p>
+    </div>
+    <dl class="detail__index">
+      <div><dt>(role)</dt><dd>{{ role }}</dd></div>
+      <div><dt>(period)</dt><dd>{{ period }}</dd></div>
+      <div><dt>(context)</dt><dd>{{ context }}</dd></div>
+      <div><dt>(status)</dt><dd class="status{% if live %} live{% endif %}">{{ status }}</dd></div>
+      {% if tool %}<div><dt>(live)</dt><dd><a href="{{ tool.href }}" target="_blank" rel="noopener">{{ tool.label }} &rarr;</a></dd></div>{% endif %}
+    </dl>
+  </div>
+
+  <div class="sc-book">
+    <section class="sc-entry sc-contents" aria-label="contents">
+      <aside class="sc-margin"><span class="sc-no">(contents)</span></aside>
+      <div class="sc-main">{{ fig("sequence") }}</div>
+    </section>
+    {% for c in sc.chapters %}
+    <section class="sc-entry{% if c.proposed %} sc-entry--proposed{% endif %}{% if c.spread %} sc-entry--spread{% endif %}" id="ch-{{ c.n }}">
+      <aside class="sc-margin" aria-label="entry record">
+        <span class="sc-no">(entry {{ c.n }})</span>
+        <dl>
+          {% for r in c.rec %}<div><dt>({{ r[0] }})</dt><dd>{{ r[1] }}</dd></div>{% endfor %}
+        </dl>
+      </aside>
+      <div class="sc-main">
+        <span class="chap__eyebrow"><b>({{ c.n }})</b> {{ c.name }}</span>
+        <h2 class="chap__title">{{ c.title }}</h2>
+        {% for part in c.body %}
+        {% if part.fig %}{{ fig(part.fig) }}
+        {% elif part.list %}
+        <ol class="sc-held">
+          {% for it in part.list %}<li><span class="sc-held__s">({{ it.s }})</span><span class="sc-held__t">{{ it.t }}</span><span class="sc-held__c">{{ it.c }}</span></li>{% endfor %}
+        </ol>
+        {% elif part.notes %}<p class="sc-notes">{{ part.notes }}</p>
+        {% else %}<div class="chap__body">{{ part.html | safe }}</div>{% endif %}
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section class="detail__outcome sc-foot" aria-label="outcome">
+    <div><div class="lbl">(how this was made)</div><div class="val">{{ sc.disclosure }}</div></div>
+    <div><div class="lbl">(sources and licences)</div><div class="val">{{ sc.sources }}</div></div>
+  </section>
+
+  {% if nextp %}<a class="detail__next" href="{{ nextp.url }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ nextp.data.title }}{% if nextp.data.desc %} · {{ nextp.data.desc }}{% endif %}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>{% endif %}
+</article>
