@@ -7,5 +7,5 @@ module.exports = [
   ["(plans & policy)",          ["City Climate Action Plans", "Accounting for Loss and Damage", "Malaysia GCAP", "State of Cities", "Urban Greening Policy"]],
   ["(participatory)",           ["Perspectives", "Koliwadas", "Living Heritage", "Resilience AI", "Rebel Bodies Rebel Cities", "Urban Performances"]],
   ["(computational & spatial)", ["Generative Techniques", "Water Urbanism", "One is to One", "Eco-Machine"]],
-  ["(early work)",              ["Utopias to Heterotopias", "Exploring Majuli", "Pune Metro"]],
+  ["(early work)",              ["Utopias to Heterotopias", "Exploring Majuli", "Pune Metro", "Growing Up in Cities"]],
 ];

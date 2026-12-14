@@ -50,6 +50,7 @@ const items = [
   P("Utopias to Heterotopias", ["utopias"], ["Surat", "2019", "Studio"]),
   P("Exploring Majuli", ["majuli"], ["Majuli, Assam", "2017", "Documentation"]),
   P("Pune Metro", ["pune-metro"], ["Pune", "2021", "Internship"]),
+  P("Growing Up in Cities", ["growing-up"], ["Amsterdam, Udaipur", "2019–2024", "Drawings, maps"]),
 ];
 
 // width over height of an exhibit's pictures side by side (a type tile is 4:3)
