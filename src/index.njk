@@ -159,6 +159,24 @@ gallery: true
       {{ exhibit(it, ("0" + n) if n < 10 else n, grp, n <= 2) }}
         {%- endif %}
       {%- endfor %}
+
+      {#- (early work), 2026-12-14: a small archive after the groups, not one of them. Small pictures,
+          a name and place · year; each opens the lightbox on a few pictures from its page (main.js
+          [data-ew]). No number, note or way to the page from here: the pages stay at their URLs. -#}
+      <section class="ew" aria-labelledby="ew-h" data-early>
+        <h3 class="ew__h eyebrow" id="ew-h">(early work)</h3>
+        <ul class="ew__list" style="--k:{{ homeGallery.early.length * 2 }}">
+          {%- for e in homeGallery.early %}
+          {%- set im = homeImages[e.img] %}
+          <li class="ew__it" style="--r:{{ e.r }}">
+            <button type="button" class="ew__open" data-ew="{{ e.pics | dump }}" data-ew-title="{{ e.title }}" aria-haspopup="dialog" aria-label="{{ e.title }}, {{ e.info | join(', ') }}: {{ e.pics.length }} images">
+              <span class="ew__pic"><img src="/assets/home/{{ e.img }}-640.jpg" width="{{ im.w }}" height="{{ im.h }}" alt="{{ im.alt }}" loading="lazy" decoding="async" /></span>
+              <span class="ew__cap" aria-hidden="true"><span class="ew__name">{{ e.title }}</span> <span class="ew__desc">{{ e.info | join(" · ") }}</span></span>
+            </button>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
     </div>
     {#- his pinned notes that name no project (pins.js puts them here): gallery.js lends the first few to the
         empty cells above; the rest stay here, a page of his notebook between the work and the rest -#}

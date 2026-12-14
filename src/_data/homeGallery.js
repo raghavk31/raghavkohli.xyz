@@ -45,13 +45,57 @@ const items = [
   P("Generative Techniques", ["generative-techniques"], ["Ahmedabad", "2020", "Studio"]),
   P("One is to One", ["one-is-to-one"], ["CEPT, Ahmedabad", "2018", "Built"]),
   P("Eco-Machine", ["eco-machine"], ["Mumbai", "2020", "Studio"]),
-
-  { group: "(early work)" },
-  P("Utopias to Heterotopias", ["utopias"], ["Surat", "2019", "Studio"]),
-  P("Exploring Majuli", ["majuli"], ["Majuli, Assam", "2017", "Documentation"]),
-  P("Pune Metro", ["pune-metro"], ["Pune", "2021", "Internship"]),
-  P("Growing Up in Cities", ["growing-up"], ["Amsterdam, Udaipur", "2019–2024", "Drawings, maps"]),
 ];
+
+// (early work): a small archive under the grid, not a group (2026-12-14). Small pictures with a name and
+// place · year; each opens the lightbox on every picture from its page, in the page's order (main.js), not
+// the page itself. The pages stay at their URLs. A caption is the start of the page's own: its first
+// sentence, and the next one too when the first is only a label ("Detail.").
+const fs = require("fs");
+const path = require("path");
+const matter = require("gray-matter");
+const GU = require("./growingUp.js");
+const lead = (cap) => {
+  const ss = String(cap || "").replace(/<[^>]+>/g, "").trim().split(/(?<=\.)\s+(?=[A-Z0-9(])/);
+  return (ss[0].length < 30 && ss[1] ? ss[0] + " " + ss[1] : ss[0]).trim();
+};
+// every picture in a project's front matter (open, chapters, strips), in order; 00.jpg is the cover,
+// the same picture as the opener
+function pagePics(file) {
+  const d = matter(fs.readFileSync(path.join(__dirname, "..", "projects", file), "utf8")).data;
+  const out = [], seen = new Set();
+  (function walk(o) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== "object") return;
+    if (typeof o.src === "string" && /\.(jpe?g|png|webp)$/i.test(o.src) && !/\/00\.jpg$/.test(o.src) && !seen.has(o.src)) {
+      seen.add(o.src); out.push({ src: o.src, w: o.w, h: o.h, t: lead(o.cap || o.alt) });
+    }
+    for (const k of Object.keys(o)) if (k !== "covers" && k !== "cites") walk(o[k]);
+  })(d);
+  return out;
+}
+// Growing Up in Cities draws its page from growingUp.js, not front matter: the sheet, each place drawn
+// with adults and with children, the sketches, the five Udaipur maps, the neighbourhood centre. The
+// survey figures are ICLEI's, not his, and are drawn in the page, so they are not here.
+const A = "/assets/projects/growing-up-in-cities/";
+const guPics = [
+  { src: A + "ams-sheet-s.jpg", w: 1600, h: 1130, t: "Everyday Streets, the sheet as we submitted it." },
+  ...GU.pairs.flatMap((p) => [
+    { src: A + `ams-${p.id}-a.jpg`, w: p.w, h: p.h, t: `${p.what}, drawn with adults.` },
+    { src: A + `ams-${p.id}-c.jpg`, w: p.w, h: p.h, t: `${p.what}, drawn with children.` },
+  ]),
+  { src: A + "ams-sketches.jpg", w: 2600, h: 239, t: "Sketches made on the walk, from the foot of the sheet." },
+  ...GU.maps.map((m) => ({ src: A + `map-${m.n}-s.jpg`, w: 1100, h: 1100, t: `Udaipur. ${m.t}` })),
+  { src: A + "hood-centre.jpg", w: 1800, h: 1800, t: "(proposed) The centre of the neighbourhood diagram." },
+];
+const E = (title, img, info, pics) => ({ title, img, info, pics });
+const early = [
+  E("Utopias to Heterotopias", "utopias", ["Surat", "2019"], pagePics("16-utopias.md")),
+  E("Exploring Majuli", "majuli", ["Majuli, Assam", "2017"], pagePics("19-majuli.md")),
+  E("Pune Metro", "pune-metro", ["Pune", "2021"], pagePics("7-pune-metro.md")),
+  E("Growing Up in Cities", "growing-up", ["Amsterdam, Udaipur", "2019–2024"], guPics),
+];
+for (const e of early) e.r = +(IMG[e.img].w / IMG[e.img].h).toFixed(4);
 
 // width over height of an exhibit's pictures side by side (a type tile is 4:3)
 const ratio = (it) => it.imgs.length ? it.imgs.reduce((r, k) => r + IMG[k].w / IMG[k].h, 0) : 4 / 3;
@@ -129,9 +173,8 @@ const noteGroups = {
   mv50n97hls9281: "(computational & spatial)",   // how can cities function like nature? …
   mv6bob55103kuq: "(computational & spatial)",   // ecology, education and economy are the three loops …
   mv81qhvhlutyaf: "(computational & spatial)",   // how could shared autonomous micro-mobility systems manifest …
-  // (early work)
-  mxd7s95k18nhdq: "(early work)",       // cities of the past
-  mwhvqpppeu8lfv: "(early work)",       // the world is now a network of network states …
+  // the two that sat with (early work) — "cities of the past", "the world is now a network of network
+  // states …" — go to the notebook under the work: the archive carries no notes
 };
 
-module.exports = { items, noteGroups };
+module.exports = { items, early, noteGroups };

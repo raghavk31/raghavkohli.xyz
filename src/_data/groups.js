@@ -7,5 +7,6 @@ module.exports = [
   ["(plans & policy)",          ["City Climate Action Plans", "Accounting for Loss and Damage", "Malaysia GCAP", "State of Cities", "Urban Greening Policy"]],
   ["(participatory)",           ["Perspectives", "Koliwadas", "Living Heritage", "Resilience AI", "Rebel Bodies Rebel Cities", "Urban Performances"]],
   ["(computational & spatial)", ["Generative Techniques", "Water Urbanism", "One is to One", "Eco-Machine"]],
-  ["(early work)",              ["Utopias to Heterotopias", "Exploring Majuli", "Pune Metro", "Growing Up in Cities"]],
 ];
+// (early work) is not a group: it sits under the grid as a small archive that opens in the lightbox
+// (homeGallery.js `early`), off the counts, the diagram and the (next) walk. Its pages stay at their URLs.
