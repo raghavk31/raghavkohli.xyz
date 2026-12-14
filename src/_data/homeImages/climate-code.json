@@ -1,0 +1,14 @@
+{
+ "w": 1970,
+ "h": 1580,
+ "src": "climate-code/01.jpg",
+ "widths": [
+  640,
+  1280
+ ],
+ "real": [
+  640,
+  1280
+ ],
+ "alt": "Central Bengaluru drawn as a 150 m grid, each cell shaded blue by its floor area, with the main roads and rail over it"
+}

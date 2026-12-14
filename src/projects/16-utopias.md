@@ -109,6 +109,13 @@ cites:
   - { a: "Habraken, N.J. (MIT)", y: 1972, t: "Supports: An Alternative to Mass Housing", in: "Architectural Press; reissued Routledge 2021", href: "https://doi.org/10.4324/9781003014713" }
   - { a: "Turner, J.F.C. and Fichter, R. (eds.)", y: 1972, t: "Freedom to Build: Dweller Control of the Housing Process", in: "Macmillan" }
   - { a: "Foucault, M. (trans. Miskowiec, J.)", y: 1986, t: "Of Other Spaces", in: "Diacritics 16(1), Johns Hopkins University Press", href: "https://doi.org/10.2307/464648" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(early work)"
+  at: 10
+  info: ["Surat", "2019", "Studio"]
+  pics:
+    - { key: utopias, src: utopias/00.jpg, alt: "A model of the housing clusters for Maan Darwaza, Surat" }
 ---
 
 ## 00 site

@@ -95,6 +95,13 @@ cites:
   - { a: "Sennett, R. (LSE, NYU)", y: 2008, t: "The Craftsman", in: "Yale University Press" }
   - { a: "Frampton, K. (Columbia)", y: 1995, t: "Studies in Tectonic Culture: The Poetics of Construction in Nineteenth and Twentieth Century Architecture", in: "MIT Press" }
   - { a: "Evans, R.", y: 1997, t: "Translations from Drawing to Building and Other Essays", in: "Architectural Association" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(computational & spatial)"
+  at: 30
+  info: ["CEPT, Ahmedabad", "2018", "Built"]
+  pics:
+    - { key: one-is-to-one, src: one-is-to-one/14.jpg, alt: "The small brick tower, finished, with its tile roof, on the CEPT campus" }   # the tower, built
 ---
 
 ## 00 systems

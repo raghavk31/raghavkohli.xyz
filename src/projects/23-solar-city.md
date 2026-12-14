@@ -61,6 +61,15 @@ outcome:
   link: { lbl: results, href: "https://solar-city-kappa.vercel.app", label: "The results page, with the cell-level census and every model run" }
   built: "Solar City, rung one. A census of 63 rooftop PV installations, 30 solar water heaters and 46 unsure objects across 1,053 cells of 40 m in Singh Nagar, Vijayawada; a zero-shot evaluation of NREL Panel-Segmentation and Roofpedia; a small patch classifier trained on the site, five seeds each; a public repository with the code, the decision log and the labels released at cell level."
   next: "A second labeller for part of the site, to measure how much one person misses. A second site with satellite imagery, ideally in north India where water heaters are common. And then the part I actually care about: estimating where rooftop generation sits on the low-voltage feeders, which is where knowing which roofs carry panels starts to matter."
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(code & systems)"
+  at: 20
+  info: ["Vijayawada", "2026–", "Research"]
+  pics:
+    - { key: solar-city-1, src: solar-city/detect-1.jpg, alt: "An aerial view of a roof in Singh Nagar, Vijayawada, with a detection circled: it was a panel" }   # detections he checked by hand: panels
+    - { key: solar-city-2, src: solar-city/detect-2.jpg, alt: "Another roof from above, a detection circled: a panel" }
+    - { key: solar-city-3, src: solar-city/detect-3.jpg, alt: "A third roof from above, a detection circled: a panel" }
 ---
 ## 00 the question
 

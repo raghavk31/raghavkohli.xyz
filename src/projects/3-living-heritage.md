@@ -78,6 +78,13 @@ cites:
   - { a: "Lynch, K. (MIT)", y: 1960, t: "The Image of the City", in: "MIT Press", href: "https://mitpressbookstore.mit.edu/book/9780262620017" }
   - { a: "Arnstein, S.R.", y: 1969, t: "A Ladder of Citizen Participation", in: "Journal of the American Institute of Planners 35(4)", href: "https://doi.org/10.1080/01944366908977225" }
   - { a: "Sanders, E.B.-N. and Stappers, P.J. (Ohio State, TU Delft)", y: 2008, t: "Co-creation and the new landscapes of design", in: "CoDesign 4(1)", href: "https://doi.org/10.1080/15710880701875068" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 20
+  info: ["Ambli, Ahmedabad", "2019–2020", "Fieldwork"]
+  pics:
+    - { key: living-heritage, src: living-heritage/04.jpg, alt: "Children of Ambli sitting in a circle at a workshop" }   # the workshop with Ambli's children
 ---
 
 ## 00 context

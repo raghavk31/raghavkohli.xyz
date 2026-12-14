@@ -145,6 +145,13 @@ cites:
   - { a: "Ziter, C.D., Pedersen, E.J., Kucharik, C.J. and Turner, M.G. (UW–Madison)", y: 2019, t: "Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer", in: "PNAS 116(15)", href: "https://doi.org/10.1073/pnas.1817561116" }
   - { a: "Tolan, J., Yang, H.-I., Nosarzewski, B., Couairon, G., et al. (Meta AI, WRI)", y: 2024, t: "Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar", in: "Remote Sensing of Environment 300", href: "https://doi.org/10.1016/j.rse.2023.113888" }
   - { a: "Robinson, C., Hou, L., Malkin, K., et al. (Microsoft AI for Earth)", y: 2019, t: "Large Scale High-Resolution Land Cover Mapping With Multi-Resolution Data", in: "IEEE/CVF CVPR 2019", href: "https://doi.org/10.1109/CVPR.2019.01301" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(plans & policy)"
+  at: 50
+  info: ["Ahmedabad", "2024–2025", "Policy"]
+  pics:
+    - { key: urban-greening, src: urban-greening/24.jpg, alt: "The Ahmedabad riverfront promenade and its terraced garden, from above" }   # an aerial from the policy book
 ---
 
 ## 00 the commitment

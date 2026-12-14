@@ -29,6 +29,13 @@ covers:
   - { t: /assets/projects/loss-and-damage/00.jpg, f: /assets/projects/loss-and-damage/00.jpg, w: 1200, h: 1600 }
 # the link preview: Ahmedabad's growth map at 1200 x 630 (base.njk takes `open.src` first)
 open: { src: /assets/projects/loss-and-damage/og.jpg }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(plans & policy)"
+  at: 20
+  info: ["Ahmedabad, Surat", "2024", "Research"]   # research 2024, report published 2026
+  pics:
+    - { key: loss-and-damage, src: loss-and-damage/00.jpg, alt: "An exploded drawing of a city: coloured building volumes, a land use plan and a mobility network lifted off a block of towers, river and forest" }   # the exploded drawing: the layers above the ground (make-loss-and-damage.py)
 ---
 
 {#- Nothing in this body is rendered: the page is src/_includes/loss-and-damage.njk. -#}

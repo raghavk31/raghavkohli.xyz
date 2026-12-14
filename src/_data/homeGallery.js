@@ -3,55 +3,39 @@
 //
 //   kind     project | set (several plans as one exhibit) | type (no picture yet: the question, set in type)
 //   title    the project's `title` (src/projects/*.md) or the set's (src/_data/sets.js)
-//   imgs     keys of src/_data/homeImages.json (scripts/make-home-images.py makes them). Several = a row of them.
+//   imgs     keys of its pictures (src/_data/homeImages/<key>.json, made by scripts/make-home-images.py).
+//            Several = a row of them.
 //   info     the line under its name: place · years · kind of work, in that order (a part may be left out). Years run open
 //            ("2026–") while the work goes on; the kind keeps the facts straight (Feedback City is a
 //            simulation, not a deployment). From each project's desc, period, role and status.
 //   group    a section row: the group's (label), the same groups as src/_data/groups.js
 //
+// All of it comes from each card's own `home:` block (lib/home-cards.js), in the order groups.js gives.
 // Places are worked out below (`b`, the name the template and main.css know the look by): desktop from the
 // order, tablet and phone from the desktop. Each group ends in cells for his notes on it (noteGroups).
 //
-// To add a project: put its picture in make-home-images.py, then one line here in its group.
+// To add a project: give its .md a `home:` block (see lib/home-cards.js), then run make-home-images.py.
 
-const IMG = require("./homeImages.json");
-const P = (title, imgs, info) => ({ kind: "project", title, imgs, info });
+const fs = require("fs");
+const path = require("path");
+const home = require("../../lib/home-cards.js");
 
-const items = [
-  { group: "(code & systems)" },
-  P("Feedback City", ["feedback-city"], ["2026–", "Simulation"]),                       // no place for now (his call)
-  P("Solar City", ["solar-city-1", "solar-city-2", "solar-city-3"], ["Vijayawada", "2026–", "Research"]),
-  P("Permutation City", ["permutation-city"], ["Five Indian sites", "2026–", "Computation"]),
-  P("Climate Code", ["climate-code"], ["World, city, household", "2026", "Tools"]),     // [confirm] place
+// the pictures' sizes, one file each (read fresh, so `eleventy --serve` sees a new one)
+const IMG_DIR = path.join(__dirname, "homeImages");
+const IMG = {};
+for (const f of fs.readdirSync(IMG_DIR).filter((f) => f.endsWith(".json"))) {
+  IMG[f.slice(0, -5)] = JSON.parse(fs.readFileSync(path.join(IMG_DIR, f), "utf8"));
+}
 
-  { group: "(participatory)" },
-  P("Perspectives", ["perspectives"], ["Delhi, Bangalore", "2025–2026", "Venture"]),   // kind confirmed (Venture) · cover: scripts/make-perspectives-cover.py
-  P("Living Heritage", ["living-heritage"], ["Ambli, Ahmedabad", "2019–2020", "Fieldwork"]),
-  P("Resilience AI", ["resilience-ai"], ["Bahraich, Delhi", "2026", "Field research"]),
-  P("Koliwadas", ["koliwadas"], ["Worli, Mumbai", "2022", "Thesis"]),
-  P("Rebel Bodies Rebel Cities", ["rebel-bodies"], ["Bhadra, Ahmedabad", "2018", "Studio"]),
-  P("Urban Performances", ["urban-performances"], ["Walled city, Ahmedabad", "2018", "Three performances"]),
-
-  { group: "(plans & policy)" },
-  { kind: "set", title: "City Climate Action Plans", imgs: ["plans-ahmedabad", "plans-vadodara", "plans-surat"],
-    info: ["Ahmedabad, Vadodara, Surat", "2022–2025", "Climate plans"] },
-  P("Accounting for Loss and Damage", ["loss-and-damage"], ["Ahmedabad, Surat", "2024", "Research"]),   // research 2024, report published 2026
-  P("Malaysia GCAP", ["gcap"], ["Malaysia", "2023–2024", "Climate plans"]),
-  P("State of Cities", ["state-of-cities"], ["Fifteen Indian cities", "2023", "Report"]),
-  P("Urban Greening Policy", ["urban-greening"], ["Ahmedabad", "2024–2025", "Policy"]),
-
-  { group: "(computational & spatial)" },
-  P("Water Urbanism", ["water-urbanism"], ["Rajgir, Bihar", "2021", "Studio"]),
-  P("Generative Techniques", ["generative-techniques"], ["Ahmedabad", "2020", "Studio"]),
-  P("One is to One", ["one-is-to-one"], ["CEPT, Ahmedabad", "2018", "Built"]),
-  P("Eco-Machine", ["eco-machine"], ["Mumbai", "2020", "Studio"]),
-
-  { group: "(early work)" },
-  P("Utopias to Heterotopias", ["utopias"], ["Surat", "2019", "Studio"]),
-  P("Exploring Majuli", ["majuli"], ["Majuli, Assam", "2017", "Documentation"]),
-  P("Pune Metro", ["pune-metro"], ["Pune", "2021", "Internship"]),
-  P("Growing Up in Cities", ["growing-up"], ["Amsterdam, Udaipur", "2019–2024", "Drawings, maps"]),
-];
+const items = [];
+{
+  let g = null;
+  for (const c of home.cards()) {
+    if (c.group !== g) { g = c.group; items.push({ group: g }); }
+    for (const p of c.pics) if (!IMG[p.key]) throw new Error(`homeGallery: no picture "${p.key}" for ${c.title}: run scripts/make-home-images.py`);
+    items.push({ kind: c.kind, title: c.title, imgs: c.pics.map((p) => p.key), info: c.info });
+  }
+}
 
 // width over height of an exhibit's pictures side by side (a type tile is 4:3)
 const ratio = (it) => it.imgs.length ? it.imgs.reduce((r, k) => r + IMG[k].w / IMG[k].h, 0) : 4 / 3;

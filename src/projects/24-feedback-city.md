@@ -48,6 +48,13 @@ chapters:
 outcome:
   built: "A system map of a reference society (600 flats, 1,500 kVA contract demand, 200 kWp of rooftop solar); a simulation of a summer month in 15-minute steps under four scenarios; a signed, hash-chained ledger run over the same month with residents who do not always keep their promises; and early decision experiments on the Solar City census, whose observation method was later corrected."
   next: "The society work runs on assumed data. Before going further I need real load profiles from a society, and a way to model deterrence, which the ledger results suggest is where most of its value would be."
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(code & systems)"
+  at: 10
+  info: ["2026–", "Simulation"]   # no place for now (his call)
+  pics:
+    - { key: feedback-city, src: feedback-city/00.jpg, alt: "Bar chart: the worst peak of a simulated summer month, as a share of the society's contract demand, under four ways of running it" }   # the only figure: peak demand, simulated
 ---
 ## 00 the society
 

@@ -111,6 +111,13 @@ outcome:
 cites:
   - { a: "Cervero, R. and Kockelman, K. (UC Berkeley)", y: 1997, t: "Travel demand and the 3Ds: Density, diversity, and design", in: "Transportation Research Part D 2(3)", href: "https://doi.org/10.1016/S1361-9209(97)00009-6" }
   - { a: "Suzuki, H., Cervero, R. and Iuchi, K.", y: 2013, t: "Transforming Cities with Transit: Transit and Land-Use Integration for Sustainable Urban Development", in: "World Bank", href: "https://doi.org/10.1596/978-0-8213-9745-9" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(early work)"
+  at: 30
+  info: ["Pune", "2021", "Internship"]
+  pics:
+    - { key: pune-metro, src: pune-metro/00.jpg, alt: "A section through a Pune Metro station" }
 ---
 
 ## 00 the line

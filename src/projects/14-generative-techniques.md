@@ -185,6 +185,13 @@ cites:
   - { a: "Holland, J.H. (Michigan)", y: 1992, t: "Adaptation in Natural and Artificial Systems", in: "MIT Press", href: "https://doi.org/10.7551/mitpress/1090.001.0001" }
   - { a: "Batty, M. (UCL)", y: 2005, t: "Cities and Complexity: Understanding Cities with Cellular Automata, Agent-Based Models, and Fractals", in: "MIT Press", href: "https://mitpressbookstore.mit.edu/book/9780262524797" }
   - { a: "Nagy, D., Lau, D., Locke, J., Stoddart, J., Villaggi, L., Wang, R., Zhao, D. and Benjamin, D. (Autodesk Research, The Living)", y: 2017, t: "Project Discover: An Application of Generative Design for Architectural Space Planning", in: "SimAUD 2017", href: "https://doi.org/10.22360/simaud.2017.simaud.007" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(computational & spatial)"
+  at: 20
+  info: ["Ahmedabad", "2020", "Studio"]
+  pics:
+    - { key: generative-techniques, src: generative-techniques/00.jpg, alt: "Density as a rule: attractor points and their circles of influence over the site in north Ahmedabad" }
 ---
 
 The studio brief started from a projection: rural migration and urban growth will need the equivalent

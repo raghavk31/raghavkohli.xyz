@@ -88,6 +88,13 @@ cites:
   - { a: "Todd, J. and Josephson, B.", y: 1996, t: "The design of living technologies for waste treatment", in: "Ecological Engineering 6(1–3)", href: "https://doi.org/10.1016/0925-8574(95)00054-2" }
   - { a: "Mathur, A. and da Cunha, D. (Penn)", y: 2009, t: "Soak: Mumbai in an Estuary", in: "Rupa & Co. / NGMA", href: "https://www.mathurdacunha.com/about" }
   - { a: "McHarg, I.L. (Penn)", y: 1969, t: "Design with Nature", in: "Natural History Press" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(computational & spatial)"
+  at: 40
+  info: ["Mumbai", "2020", "Studio"]
+  pics:
+    - { key: eco-machine, src: eco-machine/00.jpg, alt: "An illustrated view of the eco-machine along Mumbai's eastern waterfront" }
 ---
 
 ## 00 the waterfront

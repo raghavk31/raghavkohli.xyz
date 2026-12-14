@@ -55,6 +55,13 @@ outcome:
 cites:
   - { a: "Sarma, J.N. and Phukan, M.K.", y: 2004, t: "Origin and some geomorphological changes of Majuli Island of the Brahmaputra River in Assam, India", in: "Geomorphology 60(1–2)", href: "https://doi.org/10.1016/j.geomorph.2003.07.013" }
   - { a: "Rapoport, A.", y: 1969, t: "House Form and Culture", in: "Prentice-Hall" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(early work)"
+  at: 20
+  info: ["Majuli, Assam", "2017", "Documentation"]
+  pics:
+    - { key: majuli, src: majuli/00.jpg, alt: "A Majuli homestead, drawn in axonometric" }
 ---
 
 ## 00 the island

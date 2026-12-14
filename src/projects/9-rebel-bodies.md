@@ -141,6 +141,13 @@ cites:
   - { a: "Harvey, D. (CUNY)", y: 2008, t: "The Right to the City", in: "New Left Review 53", href: "https://newleftreview.org/issues/ii53/articles/david-harvey-the-right-to-the-city" }
   - { a: "Whyte, W.H.", y: 1980, t: "The Social Life of Small Urban Spaces", in: "The Conservation Foundation" }
   - { a: "Smith, L.", y: 2006, t: "Uses of Heritage", in: "Routledge", href: "https://doi.org/10.4324/9780203602263" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 50
+  info: ["Bhadra, Ahmedabad", "2018", "Studio"]
+  pics:
+    - { key: rebel-bodies, src: rebel-bodies/06.jpg, alt: "Bhadra plaza as a fairground: the market crowd seen from above" }   # Bhadra, the market crowd
 ---
 
 ## 00 site

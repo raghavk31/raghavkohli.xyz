@@ -145,6 +145,13 @@ cites:
   - { a: "Lwasa, S., Seto, K.C., et al.", y: 2022, t: "Urban Systems and Other Settlements", in: "IPCC AR6 Working Group III, ch. 8, Cambridge University Press", href: "https://doi.org/10.1017/9781009157926.010" }
   - { a: "Seto, K.C., Churkina, G., Hsu, A., et al. (Yale)", y: 2021, t: "From Low- to Net-Zero Carbon Cities: The Next Global Agenda", in: "Annual Review of Environment and Resources 46", href: "https://doi.org/10.1146/annurev-environ-050120-113117" }
   - { a: "WRI, C40 Cities and ICLEI", y: 2014, t: "Global Protocol for Community-Scale Greenhouse Gas Emission Inventories", in: "World Resources Institute", href: "https://ghgprotocol.org/ghg-protocol-cities" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(plans & policy)"
+  at: 30
+  info: ["Malaysia", "2023–2024", "Climate plans"]
+  pics:
+    - { key: gcap, src: gcap/00.jpg, alt: "Langkawi, Malaysia: land use, 2022" }
 ---
 
 ## 00 four cities
