@@ -34,6 +34,7 @@ const items = [
   { group: "(plans & policy)" },
   { kind: "set", title: "City Climate Action Plans", imgs: ["plans-ahmedabad", "plans-vadodara", "plans-surat"],
     info: ["Ahmedabad, Vadodara, Surat", "2022–2025", "Climate plans"] },
+  P("Accounting for Loss and Damage", ["loss-and-damage"], ["Ahmedabad, Surat", "2024", "Research"]),   // research 2024, report published 2026
   P("Malaysia GCAP", ["gcap"], ["Malaysia", "2023–2024", "Climate plans"]),
   P("State of Cities", ["state-of-cities"], ["Fifteen Indian cities", "2023", "Report"]),
   P("Urban Greening Policy", ["urban-greening"], ["Ahmedabad", "2024–2025", "Policy"]),
