@@ -42,6 +42,20 @@
   "alt": "Drawing of the simulated housing society: eight towers with rooftop solar, shared services on the ground, and each meter linked to one coordinator"
  },
  "solar-city-1": {
+  "w": 1800,
+  "h": 1200,
+  "src": "solar-city/home-network.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1280
+  ],
+  "alt": "Drawing of a synthetic low-voltage network: a 100 kVA transformer, two feeders and 50 customers by phase, 12 with rooftop PV"
+ },
+ "solar-city-2": {
   "w": 400,
   "h": 400,
   "src": "solar-city/detect-1.jpg",
@@ -51,31 +65,21 @@
   "real": [
    400
   ],
-  "alt": "An aerial view of a roof in Singh Nagar, Vijayawada, with a detection circled: it was a panel"
- },
- "solar-city-2": {
-  "w": 400,
-  "h": 400,
-  "src": "solar-city/detect-2.jpg",
-  "widths": [
-   640
-  ],
-  "real": [
-   400
-  ],
-  "alt": "Another roof from above, a detection circled: a panel"
+  "alt": "A roof in Singh Nagar, Vijayawada, from above, a detection circled: a panel the hand census had missed"
  },
  "solar-city-3": {
-  "w": 400,
-  "h": 400,
-  "src": "solar-city/detect-3.jpg",
+  "w": 1800,
+  "h": 1200,
+  "src": "solar-city/home-records.jpg",
   "widths": [
-   640
+   640,
+   1280
   ],
   "real": [
-   400
+   640,
+   1280
   ],
-  "alt": "A third roof from above, a detection circled: a panel"
+  "alt": "The same synthetic network beside a wrong record of it: far-end customers missing and customers on the wrong phase"
  },
  "permutation-city": {
   "w": 840,

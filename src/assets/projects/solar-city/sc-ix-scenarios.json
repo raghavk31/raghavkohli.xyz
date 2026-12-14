@@ -1,0 +1,988 @@
+{
+ "evidence": "synthetic demonstration",
+ "score_label": "share feasible: NOT VALIDATED abstention score, not a probability",
+ "thresholds": {
+  "feasible_min": 0.9,
+  "infeasible_max": 0.1,
+  "source": "config/mvp01/assessment.json (a priori, not validated)"
+ },
+ "band": {
+  "v_min_pu": 0.94,
+  "v_max_pu": 1.0158333,
+  "v_min_v": 225.6,
+  "v_max_v": 243.8,
+  "note": "intersection of the +/-6% bands on 230 V and on 240 V, pu of 240 V line-to-neutral"
+ },
+ "cases": [
+  {
+   "id": "a_accurate_record",
+   "letter": "a",
+   "title": "accurate record: record-only feasible, HYB undecided just below its threshold",
+   "short": "accurate record",
+   "note": "The record matches the network and is verified. Read as written, the installation fits. HYB's share lands just under its 0.9 threshold: the voltage sits close enough to the upper limit that some plausible networks go over it, so it does not decide.",
+   "record": {
+    "dt_kva": 100,
+    "customers": 50,
+    "lines": 75,
+    "line_m": 1818.3,
+    "pv_customers": 8,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 10.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 35.0,
+    "pv_per_kva": "0.35"
+   },
+   "measured": {
+    "v_bus": [
+     0.98084,
+     0.99185,
+     0.99496
+    ],
+    "p_kw": 12.181,
+    "v_end": 0.99475,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "feasible",
+    "outcome_full": "electrically feasible under modelled constraints",
+    "reasons": [],
+    "hc": {
+     "status": "determined",
+     "p10": 14.84,
+     "median": 17.58,
+     "p90": 20.31
+    },
+    "line": "electrically feasible under modelled constraints; share feasible over the source spread 1.0; source 0.9985 pu, calibrated to busbar reading m_dt (0.9985 pu), 7 draws over its noise. Readings against the record: RMS z 0.26.",
+    "rms_z": 0.26
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "the plausible network states disagree (weighted share feasible 0.89)"
+    ],
+    "share": 0.891,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     0.9987,
+     1.0159
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "plausible network states agree",
+     "passed": false,
+     "detail": "weighted share feasible 0.89, between 0.1 and 0.9"
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.35 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": []
+  },
+  {
+   "id": "b_incorrect_record",
+   "letter": "b",
+   "title": "incomplete record: far-end customers missing (stale record)",
+   "short": "far-end customers missing",
+   "note": "The record leaves out the far-end customers and gives no verification date. Every run withholds a verdict: the record's age is unknown, and every plausible network already breaks the upper voltage limit before the installation.",
+   "record": {
+    "dt_kva": 160,
+    "customers": 100,
+    "lines": 150,
+    "line_m": 3811.9,
+    "pv_customers": 8,
+    "last_verified": null,
+    "proposed_kw": 16.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 56.0,
+    "pv_per_kva": "0.35"
+   },
+   "measured": {
+    "v_bus": [
+     1.02817,
+     1.03221,
+     1.01755
+    ],
+    "p_kw": 50.422,
+    "v_end": 1.00541,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00",
+     "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    ],
+    "hc": {
+     "status": "not determined"
+    },
+    "line": "insufficient information for a reliable assessment (v_high); share feasible over the source spread 0.0; source 1.0374 pu, calibrated to busbar reading m_dt (1.0374 pu), 7 draws over its noise. Readings against the record: RMS z 2.4.",
+    "rms_z": 2.4
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00",
+     "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    ],
+    "share": 0.0,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     1.0404,
+     1.0591
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": false,
+     "detail": "weight of states with a pre-existing violation 1.00"
+    },
+    {
+     "check": "record recently verified",
+     "passed": false,
+     "detail": "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.35 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": [
+    {
+     "label": "record marked last verified 2017-06-01",
+     "outcome": "insufficient information",
+     "share": 0.0,
+     "reasons": [
+      "weight of states with a pre-existing violation 1.00",
+      "record last verified 9.5 years before the assessment (limit 5); EC2: measurements do not compensate a stale record"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c_valid_measurement",
+   "letter": "c",
+   "title": "valid readings leave the case undecided; screening passes while the record-only model fails it",
+   "short": "valid readings, larger PV",
+   "note": "Same network as (a), a larger installation. The record-only model fails it on the upper voltage limit while the regulatory screening passes it. With the readings HYB lands between its thresholds, so no verdict. Without them it cannot calibrate the source at all.",
+   "record": {
+    "dt_kva": 100,
+    "customers": 50,
+    "lines": 75,
+    "line_m": 1818.3,
+    "pv_customers": 8,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 25.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 50.0,
+    "pv_per_kva": "0.5"
+   },
+   "measured": {
+    "v_bus": [
+     0.98084,
+     0.99185,
+     0.99496
+    ],
+    "p_kw": 12.181,
+    "v_end": 0.99475,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "infeasible",
+    "outcome_full": "electrically infeasible under modelled constraints",
+    "reasons": [],
+    "hc": {
+     "status": "determined",
+     "p10": 14.84,
+     "median": 17.58,
+     "p90": 20.31
+    },
+    "line": "electrically infeasible under modelled constraints (v_high); share feasible over the source spread 0.0; source 0.9985 pu, calibrated to busbar reading m_dt (0.9985 pu), 7 draws over its noise. Readings against the record: RMS z 0.26.",
+    "rms_z": 0.26
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "the plausible network states disagree (weighted share feasible 0.12)"
+    ],
+    "share": 0.125,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     1.0129,
+     1.051
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "plausible network states agree",
+     "passed": false,
+     "detail": "weighted share feasible 0.12, between 0.1 and 0.9"
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.5 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": [
+    {
+     "label": "readings excluded by the user",
+     "outcome": "insufficient information",
+     "share": null,
+     "reasons": [
+      "HYB needs a valid busbar reading to calibrate the source; none is valid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d_tap_change",
+   "letter": "d",
+   "title": "readings invalidated by a later tap change",
+   "short": "tap change after readings",
+   "note": "The readings were taken before a recorded tap change, so they no longer describe the network. With no valid busbar reading no method gives a verdict and the score is withheld. If the tap change is not recorded, the stale readings are used and every plausible state shows a violation that is already there.",
+   "record": {
+    "dt_kva": 100,
+    "customers": 50,
+    "lines": 75,
+    "line_m": 1818.3,
+    "pv_customers": 8,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 40.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 65.0,
+    "pv_per_kva": "0.65"
+   },
+   "measured": {
+    "v_bus": [
+     1.00614,
+     1.01697,
+     1.02001
+    ],
+    "p_kw": 12.162,
+    "v_end": 1.01993,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [
+     "2026-12-04T10:30:00+05:30"
+    ],
+    "excluded": {
+     "m_dt": "a tap change is recorded at 2026-12-04T10:30:00+05:30, after this reading; the source voltage it shows may no longer hold (rule-based exclusion; MVP01 does not detect unrecorded changes)",
+     "m_end": "a tap change is recorded at 2026-12-04T10:30:00+05:30, after this reading; the source voltage it shows may no longer hold (rule-based exclusion; MVP01 does not detect unrecorded changes)"
+    }
+   },
+   "record_only": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "no valid busbar reading: the source voltage is only spread over the prior 1.00-1.05 pu; no electrical verdict is issued from the record and a prior source alone",
+     "weight of states with a pre-existing violation 0.80"
+    ],
+    "hc": {
+     "status": "not determined"
+    },
+    "line": "insufficient information for a reliable assessment (v_high); share feasible over the source spread 0.0; source 1.025 pu, no valid busbar reading: source spread over the prior grid 1, 1.0125, 1.025, 1.0375, 1.05 pu. Readings against the record: RMS z None.",
+    "rms_z": null
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "HYB needs a valid busbar reading to calibrate the source; none is valid"
+    ],
+    "share": null,
+    "share_withheld": true,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": null
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": false,
+     "detail": "HYB needs a valid busbar reading to calibrate the source; none is valid"
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.65 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": [
+    {
+     "label": "tap change not recorded (stale reading used)",
+     "outcome": "insufficient information",
+     "share": 0.0,
+     "reasons": [
+      "weight of states with a pre-existing violation 1.00"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e_screening_vs_model",
+   "letter": "e",
+   "title": "screening rule and modelled feasibility agree: both reject a 6 kW single-phase installation",
+   "short": "screening and model",
+   "note": "A 6 kW single-phase installation. The regulatory screening fails it (single-phase limit 5 kW) and the model finds the upper voltage limit exceeded. Here the rule and the model agree.",
+   "record": {
+    "dt_kva": 100,
+    "customers": 50,
+    "lines": 75,
+    "line_m": 1818.3,
+    "pv_customers": 8,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 6.0,
+    "three_phase": false,
+    "cumulative_pv_kw": 31.0,
+    "pv_per_kva": "0.31"
+   },
+   "measured": {
+    "v_bus": [
+     0.98084,
+     0.99185,
+     0.99496
+    ],
+    "p_kw": 12.181,
+    "v_end": 0.99475,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "infeasible",
+    "outcome_full": "electrically infeasible under modelled constraints",
+    "reasons": [],
+    "hc": {
+     "status": "determined",
+     "p10": 2.34,
+     "median": 3.12,
+     "p90": 3.52
+    },
+    "line": "electrically infeasible under modelled constraints (v_high); share feasible over the source spread 0.0; source 0.9985 pu, calibrated to busbar reading m_dt (0.9985 pu), 7 draws over its noise. Readings against the record: RMS z 0.26.",
+    "rms_z": 0.26
+   },
+   "hyb": {
+    "outcome": "infeasible",
+    "outcome_full": "electrically infeasible under modelled constraints",
+    "reasons": [],
+    "share": 0.0,
+    "share_withheld": false,
+    "hc": {
+     "status": "determined",
+     "p10": 3.12,
+     "median": 3.12,
+     "p90": 3.52
+    },
+    "vmax": [
+     1.0243,
+     1.0765
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "plausible network states agree",
+     "passed": true,
+     "detail": null
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "fail",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.31 against 1.0 (pass)"
+     },
+     {
+      "check": "single-phase installation size (clause 5.7 as relaxed by E-280/07/2026, for single-phase services with connected load up to 5 kW)",
+      "text": "6.0 against 5 (fail)"
+     }
+    ],
+    "vs_model": "agree"
+   },
+   "variants": []
+  },
+  {
+   "id": "f_insufficient_information",
+   "letter": "f",
+   "title": "insufficient information: a limit already violated in every plausible state",
+   "short": "limit already exceeded",
+   "note": "An accurate, verified record and readings that fit. I built it to show plausible states disagreeing; under the current voltage band every one of them already exceeds the upper limit before the installation, so the answer is insufficient information.",
+   "record": {
+    "dt_kva": 63,
+    "customers": 31,
+    "lines": 47,
+    "line_m": 1219.5,
+    "pv_customers": 7,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 25.2,
+    "three_phase": true,
+    "cumulative_pv_kw": 40.95,
+    "pv_per_kva": "0.65"
+   },
+   "measured": {
+    "v_bus": [
+     1.01778,
+     1.01189,
+     1.01924
+    ],
+    "p_kw": -2.855,
+    "v_end": 1.01012,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00"
+    ],
+    "hc": {
+     "status": "not determined"
+    },
+    "line": "insufficient information for a reliable assessment (v_high); share feasible over the source spread 0.0; source 1.0198 pu, calibrated to busbar reading m_dt (1.0198 pu), 7 draws over its noise. Readings against the record: RMS z 0.65.",
+    "rms_z": 0.65
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00"
+    ],
+    "share": 0.0,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     1.049,
+     1.0819
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": false,
+     "detail": "weight of states with a pre-existing violation 1.00"
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.65 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": []
+  },
+  {
+   "id": "g_pre_existing_violation",
+   "letter": "g",
+   "title": "a limit already violated before the proposed installation",
+   "short": "existing PV over the limit",
+   "note": "Existing PV already pushes the network past the upper voltage limit. The assessment says so instead of judging the new installation on its own, and gives no hosting capacity.",
+   "record": {
+    "dt_kva": 160,
+    "customers": 76,
+    "lines": 114,
+    "line_m": 2974.1,
+    "pv_customers": 9,
+    "last_verified": "2026-09-01",
+    "proposed_kw": 16.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 56.0,
+    "pv_per_kva": "0.35"
+   },
+   "measured": {
+    "v_bus": [
+     1.03511,
+     1.03597,
+     1.0321
+    ],
+    "p_kw": -15.986,
+    "v_end": 1.0487,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00"
+    ],
+    "hc": {
+     "status": "not determined"
+    },
+    "line": "insufficient information for a reliable assessment (v_high); share feasible over the source spread 0.0; source 1.0368 pu, calibrated to busbar reading m_dt (1.0368 pu), 7 draws over its noise. Readings against the record: RMS z 0.25.",
+    "rms_z": 0.25
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "weight of states with a pre-existing violation 1.00"
+    ],
+    "share": 0.0,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     1.0579,
+     1.0922
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": false,
+     "detail": "weight of states with a pre-existing violation 1.00"
+    },
+    {
+     "check": "record recently verified",
+     "passed": true,
+     "detail": null
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.35 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": []
+  },
+  {
+   "id": "h_record_contradicted",
+   "letter": "h",
+   "title": "record contradicted by the readings (several error classes)",
+   "short": "record contradicted",
+   "note": "Several record errors at once and no verification date. The readings contradict the record as written (RMS z 9.98 against a limit of 3), so the outcome is insufficient information whatever HYB's corrections suggest.",
+   "record": {
+    "dt_kva": 160,
+    "customers": 100,
+    "lines": 150,
+    "line_m": 2740.3,
+    "pv_customers": 6,
+    "last_verified": null,
+    "proposed_kw": 16.0,
+    "three_phase": true,
+    "cumulative_pv_kw": 43.017,
+    "pv_per_kva": "0.2689"
+   },
+   "measured": {
+    "v_bus": [
+     1.00285,
+     1.00699,
+     0.99219
+    ],
+    "p_kw": 50.476,
+    "v_end": 0.97948,
+    "taken": "2026-12-01T12:00:00+05:30",
+    "tap_changes": [],
+    "excluded": {}
+   },
+   "record_only": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "best RMS standardised residual 9.98 (limit 3.0); the record or the uncertainty model is wrong in a way this method does not represent",
+     "weight of states with a pre-existing violation 1.00",
+     "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    ],
+    "hc": {
+     "status": "not determined"
+    },
+    "line": "insufficient information for a reliable assessment (v_high); share feasible over the source spread 0.0; source 1.0313 pu, calibrated to busbar reading m_dt (1.0313 pu), 7 draws over its noise. Readings against the record: RMS z 9.98.",
+    "rms_z": 9.98
+   },
+   "hyb": {
+    "outcome": "insufficient information",
+    "outcome_full": "insufficient information for a reliable assessment",
+    "reasons": [
+     "readings against the record as written: RMS z 9.98 (limit 3.0); the record is contradicted by the readings and the method's corrections may absorb a structural error it does not represent (EC2 finding 4); MVP01 rule, not part of EC3's HYB",
+     "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    ],
+    "share": 0.495,
+    "share_withheld": false,
+    "hc": {
+     "status": "not determined"
+    },
+    "vmax": [
+     1.01,
+     1.0217
+    ]
+   },
+   "checks": [
+    {
+     "check": "valid busbar voltage reading",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "existing PV stated in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "transformer data in the record",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "power flow solved at the decision condition",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "readings consistent with the model",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record as written consistent with the readings",
+     "passed": false,
+     "detail": "readings against the record as written: RMS z 9.98 (limit 3.0); the record is contradicted by the readings and the method's corrections may absorb a structural error it does not represent (EC2 finding 4); MVP01 rule, not part of EC3's HYB"
+    },
+    {
+     "check": "no modelled limit violated before the proposed installation",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "record recently verified",
+     "passed": false,
+     "detail": "record currency unknown: no record_metadata.last_verified given. EC2: measurements do not compensate a stale record, so no electrical verdict is issued on a record of unknown currency"
+    }
+   ],
+   "further_assessment": "yes",
+   "screening": {
+    "result": "pass",
+    "checks": [
+     {
+      "check": "cumulative PV on the DT",
+      "text": "0.2689 against 1.0 (pass)"
+     }
+    ],
+    "vs_model": "model undecided"
+   },
+   "variants": []
+  }
+ ],
+ "_sources": {
+  "cases[].title": "demo/expected/<id>.json: title",
+  "cases[].short, cases[].note": "written for the page from docs/mvp01/DEMOS.md (## Cases); the 5 kW limit in (e) from demo/expected/e_screening_vs_model.md (Regulatory screening); 9.98 in (h) from demo/expected/h_record_contradicted.json runs.HYB.readings_rms_z_against_record; 0.9 in (a) from the thresholds below",
+  "record.dt_kva": "demo/cases/<id>.json: network_record.dt_kva_recorded",
+  "record.customers": "count of demo/cases/<id>.json: network_record.customers",
+  "record.lines": "count of demo/cases/<id>.json: network_record.lines",
+  "record.line_m": "sum of network_record.lines[].length_m, rounded to 0.1 m (as WALKTHROUGH.md section 2 states 2740.3 m for h)",
+  "record.pv_customers": "count of demo/cases/<id>.json: network_record.existing_pv_kw entries",
+  "record.last_verified": "demo/cases/<id>.json: network_record.record_metadata.last_verified (null = not stated)",
+  "record.proposed_kw, three_phase": "demo/cases/<id>.json: proposed_installation.kw, .three_phase",
+  "record.cumulative_pv_kw, pv_per_kva": "demo/expected/<id>.md: line 'Proposed: ... Cumulative PV X kW ... (R kW/kVA)'",
+  "measured.v_bus, p_kw, taken": "demo/cases/<id>.json: measurements[id=m_dt].values.v_bus, .values.p_kw, .timestamp",
+  "measured.v_end": "demo/cases/<id>.json: measurements[id=m_end].values.v_end",
+  "measured.tap_changes": "demo/cases/<id>.json: operating_context.tap_changes",
+  "measured.excluded": "demo/expected/<id>.json: runs.HYB.measurements_excluded",
+  "record_only.outcome, reasons, hc, rms_z": "demo/expected/<id>.json: runs.deterministic.outcome, .reasons, .hosting_capacity_kw, .readings_rms_z_against_record",
+  "record_only.line": "demo/expected/<id>.md: paragraph under '## Record as written, without uncertainty'",
+  "hyb.outcome, reasons, hc": "demo/expected/<id>.json: runs.HYB.outcome, .reasons, .hosting_capacity_kw",
+  "hyb.share": "demo/expected/<id>.md: 'Experimental abstention score (NOT VALIDATED): X' (= runs.HYB.probability_feasible in the json; the key name is the code's, the value is NOT a probability)",
+  "hyb.vmax": "demo/expected/<id>.md: 'Maximum voltage: A to B pu (limit L).' under '## Modelled constraints' (absent for d: no valid busbar reading)",
+  "checks": "demo/expected/<id>.md: '### Evidence sufficiency' list",
+  "further_assessment": "demo/expected/<id>.md: 'Further assessment required: X.'",
+  "screening": "demo/expected/<id>.md: '## Regulatory screening' (Result, check lines); vs_model from runs.HYB.screening_vs_model",
+  "variants": "demo/expected/<id>.json: runs other than HYB and deterministic",
+  "thresholds": "demo/expected/<id>.md: 'Decision thresholds 0.9 / 0.1 from config/mvp01/assessment.json (a priori, not validated)' (identical in all eight)",
+  "band": "demo/expected/<id>.md: '## Voltage basis' line 'Limits 0.94 to 1.0158333 pu = 225.6 to 243.8 V line-to-neutral.' (identical in all eight)"
+ }
+}

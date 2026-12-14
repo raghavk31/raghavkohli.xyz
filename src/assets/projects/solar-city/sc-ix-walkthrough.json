@@ -1,0 +1,347 @@
+{
+ "evidence": "synthetic demonstration",
+ "case": "h_record_contradicted",
+ "record": {
+  "dt_kva": 160,
+  "customers": 100,
+  "lines": 150,
+  "line_m": 2740.3,
+  "pv_kw": 27.02,
+  "pv_customers": 6,
+  "last_verified": "not stated",
+  "proposed_kw": 16.0,
+  "three_phase": true,
+  "cumulative_pv_kw": 43.017
+ },
+ "early_readings": {
+  "busbar": [
+   1.00285,
+   1.00699,
+   0.99219
+  ],
+  "end": 0.97948
+ },
+ "sensing": {
+  "raw_samples": 5821,
+  "records": 24,
+  "flags": "calibration_simulated 24, device_fault 1, gap 1, outliers_removed 10",
+  "date": "2026-12-05",
+  "excluded_flags": [
+   "device_fault",
+   "gap"
+  ],
+  "not_new_information": "These sensing records are re-samples of this case's own simulated readings. They agree with the case by construction and are not new information."
+ },
+ "readings": [
+  {
+   "t": "06:00",
+   "kind": "busbar",
+   "v": [
+    1.00305,
+    1.007134,
+    0.992437
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:10",
+   "kind": "busbar",
+   "v": [
+    1.002733,
+    1.007063,
+    0.992279
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:20",
+   "kind": "busbar",
+   "v": [
+    1.002723,
+    1.006912,
+    0.99233
+   ],
+   "excluded": true
+  },
+  {
+   "t": "06:30",
+   "kind": "busbar",
+   "v": [
+    1.002752,
+    1.007083,
+    0.992202
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:40",
+   "kind": "busbar",
+   "v": [
+    1.002818,
+    1.007212,
+    0.992222
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:50",
+   "kind": "busbar",
+   "v": [
+    1.00262,
+    1.007229,
+    0.99221
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:00",
+   "kind": "busbar",
+   "v": [
+    1.002641,
+    1.006979,
+    0.992397
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:10",
+   "kind": "busbar",
+   "v": [
+    1.002787,
+    1.007024,
+    0.992336
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:20",
+   "kind": "busbar",
+   "v": [
+    1.002872,
+    1.007133,
+    0.992447
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:30",
+   "kind": "busbar",
+   "v": [
+    1.002686,
+    1.007152,
+    0.992346
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:40",
+   "kind": "busbar",
+   "v": [
+    1.002656,
+    1.007163,
+    0.992326
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:50",
+   "kind": "busbar",
+   "v": [
+    1.002766,
+    1.006891,
+    0.992354
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:00",
+   "kind": "end",
+   "v": [
+    0.979024
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:10",
+   "kind": "end",
+   "v": [
+    0.978941
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:20",
+   "kind": "end",
+   "v": [
+    0.98002
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:30",
+   "kind": "end",
+   "v": [
+    0.979771
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:40",
+   "kind": "end",
+   "v": [
+    0.979397
+   ],
+   "excluded": false
+  },
+  {
+   "t": "06:50",
+   "kind": "end",
+   "v": [
+    0.979564
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:00",
+   "kind": "end",
+   "v": [
+    0.979605
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:10",
+   "kind": "end",
+   "v": [
+    0.979481
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:20",
+   "kind": "end",
+   "v": [
+    0.979605
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:30",
+   "kind": "end",
+   "v": [
+    0.978816
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:40",
+   "kind": "end",
+   "v": [
+    0.979688
+   ],
+   "excluded": false
+  },
+  {
+   "t": "07:50",
+   "kind": "end",
+   "v": [
+    0.979582
+   ],
+   "excluded": false
+  }
+ ],
+ "band": {
+  "v_min_pu": 0.94,
+  "v_max_pu": 1.0158333,
+  "v_max_v": 243.8
+ },
+ "contradiction": {
+  "rms_z_record": 9.41,
+  "rms_z_best": 0.86,
+  "limit": 3.0,
+  "checks": [
+   {
+    "check": "valid busbar voltage reading",
+    "passed": true
+   },
+   {
+    "check": "existing PV stated in the record",
+    "passed": true
+   },
+   {
+    "check": "transformer data in the record",
+    "passed": true
+   },
+   {
+    "check": "power flow solved at the decision condition",
+    "passed": true
+   },
+   {
+    "check": "readings consistent with the model",
+    "passed": true
+   },
+   {
+    "check": "record as written consistent with the readings",
+    "passed": false
+   },
+   {
+    "check": "no modelled limit violated before the proposed installation",
+    "passed": true
+   },
+   {
+    "check": "record recently verified",
+    "passed": false
+   }
+  ]
+ },
+ "hyb": {
+  "share": 0.495,
+  "label": "experimental abstention score (NOT VALIDATED)",
+  "thresholds": [
+   0.1,
+   0.9
+  ]
+ },
+ "outcome": {
+  "outcome": "insufficient information",
+  "outcome_full": "insufficient information for a reliable assessment",
+  "further_assessment": true,
+  "vmax": [
+   1.0101,
+   1.0217
+  ],
+  "v_high_weight": 0.505,
+  "verify": [
+   {
+    "label": "feeder length scale",
+    "verification": "GIS or field measurement of span lengths"
+   },
+   {
+    "label": "record out of date (consumers, PV or lines added since)",
+    "verification": "update the record by field survey"
+   },
+   {
+    "label": "errors the method does not represent",
+    "verification": "utility field verification of phases and connections where the record is old"
+   }
+  ]
+ },
+ "_sources": {
+  "record.*": "demo/walkthrough/h_record_contradicted/WALKTHROUGH.md section 2 (checked against inputs/case.json network_record by assert)",
+  "record.proposed_kw, three_phase, cumulative_pv_kw": "assessment.json: proposed_installation.kw, .three_phase; units.cumulative_pv_kw",
+  "early_readings": "inputs/case.json: measurements m_dt.values.v_bus, m_end.values.v_end (timestamp_basis nominal)",
+  "sensing.raw_samples, records, flags": "WALKTHROUGH.md section 4 ('5821 simulated raw samples -> 24 ID-001 records', 'Record flags: ...')",
+  "sensing.not_new_information": "WALKTHROUGH.md section 4, paraphrased (A3-I44)",
+  "readings[]": "inputs/case.json: measurements with timestamp_basis 'measured' (values.v_bus, values.v_end; time hh:mm UTC from timestamp); excluded from assessment.json measurements.excluded",
+  "sensing.excluded_flags": "assessment.json: measurements.excluded[].quality.flags (device_fault, gap kept; the blocking ones per WALKTHROUGH.md section 5)",
+  "band": "assessment.json: modelled_constraints.limits.v_min, .v_max; voltage_basis.limits.applied.v_max_v",
+  "contradiction.rms_z_record": "assessment.json: deterministic_record_only.readings_rms_z_against_record",
+  "contradiction.rms_z_best": "assessment.json: assessment.evidence_sufficiency['readings consistent with the model'].detail",
+  "contradiction.limit": "assessment.json: uncertainty_assumptions.evidence_limits.misfit_rms_z_max",
+  "contradiction.checks": "assessment.json: assessment.evidence_sufficiency[].check, .passed",
+  "hyb.share, label": "assessment.json: probability_feasible.value, .label (NOT VALIDATED abstention score)",
+  "hyb.thresholds": "assessment.json: method.decision_thresholds (a priori, not validated)",
+  "outcome.*": "assessment.json: assessment.outcome, .further_assessment_required; modelled_constraints.v_max_pu.p10/.p90, .binding_weight.v_high; further_investigation[].label, .verification (cut before 'EC2')",
+  "excluded": "WALKTHROUGH.md section 11 and evaluator/ are not read"
+ }
+}
