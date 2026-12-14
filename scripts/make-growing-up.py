@@ -9,9 +9,8 @@ Every picture is a crop or a resize of an original; nothing is redrawn. The sour
   HOOD  the neighbourhood diagram of the same series
 
 The neighbourhood diagram's surrounding vignettes are assembled from other people's illustrations, so the public
-picture is its centre only (a circular crop of the drawing itself). The whole collage is written to
-.../growing-up-in-cities/private/, which .gitignore keeps out of the repository: the page shows it only where
-that file exists, that is, on this machine.
+picture was once its centre only. Since 2026-12-14 the whole diagram (hood-full.jpg) is public, his call;
+the centre crop (hood-centre.jpg) stays for the homepage card. 
 """
 import sys
 from pathlib import Path
@@ -92,7 +91,7 @@ def hood():
     ground = Image.new("RGB", sq.size, im.getpixel((round(60 * k), round(60 * k))))   # the diagram's own ground colour
     ground.paste(sq, mask=mask)
     save(ground, "hood-centre.jpg", 1800, 86)
-    save(im, "private/hood-collage.jpg", 2800, 84)
+    save(im, "hood-full.jpg", 2400, 84)   # the whole diagram, collage and all (public since 2026-12-14, his call)
 
 
 def covers():

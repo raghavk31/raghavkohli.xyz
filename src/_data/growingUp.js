@@ -11,8 +11,6 @@
 //           table. The internal presentation of 17 January 2024 ("Internal & Client use only") is not a source for
 //           anything here, and its breakdowns by socio-economic class, which the report does not print, are left out.
 //   maps    the five steps of the Udaipur series (14 February 2024). `legend` repeats the drawing's own key.
-const fs = require("fs");
-const path = require("path");
 
 const pairs = [
   { id: "poles", w: 835, h: 1078, what: "A traffic signal on a street corner",
@@ -112,7 +110,4 @@ const survey = {
   digital: { uses: 54, n: 5565, with: 7, without: 9 },
 };
 
-// The whole neighbourhood collage is on this machine only (see scripts/make-growing-up.py and .gitignore).
-const collage = fs.existsSync(path.join(__dirname, "..", "assets", "projects", "growing-up-in-cities", "private", "hood-collage.jpg"));
-
-module.exports = { pairs, maps, survey, collage };
+module.exports = { pairs, maps, survey };

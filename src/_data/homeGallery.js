@@ -74,19 +74,15 @@ function pagePics(file) {
   })(d);
   return out;
 }
-// Growing Up in Cities draws its page from growingUp.js, not front matter: the sheet, each place drawn
-// with adults and with children, the sketches, the five Udaipur maps, the neighbourhood centre. The
+// Growing Up in Cities draws its page from growingUp.js, not front matter: the sheet, the walk's
+// sketches, the five Udaipur maps, the neighbourhood diagram (not the sheet's close-ups, his call). The
 // survey figures are ICLEI's, not his, and are drawn in the page, so they are not here.
 const A = "/assets/projects/growing-up-in-cities/";
 const guPics = [
   { src: A + "ams-sheet-s.jpg", w: 1600, h: 1130, t: "Everyday Streets, the sheet as we submitted it." },
-  ...GU.pairs.flatMap((p) => [
-    { src: A + `ams-${p.id}-a.jpg`, w: p.w, h: p.h, t: `${p.what}, drawn with adults.` },
-    { src: A + `ams-${p.id}-c.jpg`, w: p.w, h: p.h, t: `${p.what}, drawn with children.` },
-  ]),
   { src: A + "ams-sketches.jpg", w: 2600, h: 239, t: "Sketches made on the walk, from the foot of the sheet." },
   ...GU.maps.map((m) => ({ src: A + `map-${m.n}-s.jpg`, w: 1100, h: 1100, t: `Udaipur. ${m.t}` })),
-  { src: A + "hood-centre.jpg", w: 1800, h: 1800, t: "(proposed) The centre of the neighbourhood diagram." },
+  { src: A + "hood-full.jpg", w: 2400, h: 2400, t: "(proposed) The neighbourhood diagram." },
 ];
 const E = (title, img, info, pics) => ({ title, img, info, pics });
 const early = [

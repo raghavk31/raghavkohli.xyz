@@ -279,18 +279,10 @@ layout: base.njk
     <div class="gu-txt">
       <p>The last drawing of the series takes one school and the streets around it, and asks what else a small child&rsquo;s day needs inside the same rings. It is a proposal. Nothing in it was built.</p>
     </div>
-    {%- if G.collage %}
     <figure class="gu-fig gu-collage">
-      <button type="button" class="gu-zoom" data-zoom="{{ A }}private/hood-collage.jpg" data-zw="2800" data-zh="2800" aria-label="Open the neighbourhood diagram at full size">
-        <img src="{{ A }}private/hood-collage.jpg" width="2800" height="2800" loading="lazy" alt="The neighbourhood diagram: rings of 500, 1,000 and 1,500 metres around a school, surrounded by illustrated play areas, parks, a covered market street and children playing." />
+      <button type="button" class="gu-zoom" data-zoom="{{ A }}hood-full.jpg" data-zw="2400" data-zh="2400" aria-label="Open the neighbourhood diagram at full size">
+        <img src="{{ A }}hood-full.jpg" width="2400" height="2400" loading="lazy" alt="The neighbourhood diagram: rings of 500, 1,000 and 1,500 metres (5, 10 and 15 minutes) around a school, a health centre and two parks at a crossroads, the blocks reached on foot in dark blue; around the rings, seven labelled needs and illustrated play areas, parks, a covered street and children playing." />
       </button>
-      <figcaption class="plate__cap"><span class="n">fig.11</span><span><b>(proposed)</b> The neighbourhood diagram, whole. <b>(local preview only)</b> The illustrations around the rings are collaged from other people&rsquo;s drawings and photographs, so this file is kept out of the repository and the public page shows fig.12 alone.</span></figcaption>
-    </figure>
-    {%- endif %}
-    <figure class="gu-fig gu-centre">
-      <div class="gu-centre__img">
-        <img src="{{ A }}hood-centre.jpg" width="1800" height="1800" loading="lazy" alt="The centre of the diagram: a school in magenta, a health centre in orange and two parks in yellow-green at a crossroads, the blocks reached on foot drawn in dark blue, inside rings labelled 500, 1,000 and 1,500 metres." />
-      </div>
       <ol class="gu-centre__list">
         <li>Play areas</li>
         <li>Safe, accessible spaces</li>
@@ -300,7 +292,7 @@ layout: base.njk
         <li>A child-friendly primary healthcare centre</li>
         <li>Sensory parks</li>
       </ol>
-      <figcaption class="plate__cap"><span class="n">fig.{{ "12" if G.collage else "11" }}</span><span><b>(proposed)</b> The centre of the neighbourhood diagram, with the seven things its labels name. School in magenta, health centre in orange, parks in yellow-green; the dark blocks are those within 500 and 1,000 metres along the streets. In the full drawing each element is pictured around the rings using reference images by other people, which are not mine to publish.</span></figcaption>
+      <figcaption class="plate__cap"><span class="n">fig.11</span><span><b>(proposed)</b> The neighbourhood diagram. School in magenta, health centre in orange, parks in yellow-green; the dark blocks are those within 500 and 1,000 metres along the streets. Around the rings, the seven things its labels name, pictured with reference images collaged from other people&rsquo;s drawings and photographs.</span></figcaption>
     </figure>
   </section>
 
