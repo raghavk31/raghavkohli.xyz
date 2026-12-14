@@ -29,7 +29,7 @@ chapters:
     name: the census
     title: Counting every roof by hand
     plates:
-      - { inline: /assets/projects/solar-city/fig-census.svg, fig: fig.01, cap: "The census grid: 1,053 cells of 40 m over Singh Nagar, Vijayawada. Each dot is one of the 63 PV installations counted by hand." }
+      - { inline: /assets/projects/solar-city/fig-census.svg, fig: fig.01, cap: "The census grid: 1,053 cells of 40 m over Singh Nagar, Vijayawada, each shaded by the number of PV installations I counted in it by hand, 63 in all. Shown at cell level only, as the data is released." }
     side: left
   - n: "02"
     name: off the shelf
