@@ -104,6 +104,13 @@ cites:
   - { a: "Berghauser Pont, M. and Haupt, P. (TU Delft)", y: 2010, t: "Spacematrix: Space, Density and Urban Form", in: "NAi Publishers" }
   - { a: "Mouret, J.-B. and Clune, J. (Pierre and Marie Curie, Wyoming)", y: 2015, t: "Illuminating search spaces by mapping elites", in: "arXiv:1504.04909", href: "https://arxiv.org/abs/1504.04909" }
   - { a: "Indian Roads Congress", y: 2018, t: "IRC:SP:118-2018, Manual for Planning and Development of Urban Roads and Streets", in: "Indian Roads Congress", href: "https://law.resource.org/pub/in/bis/irc/irc.gov.in.sp.118.2018.pdf" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(code & systems)"
+  at: 30
+  info: ["Five Indian sites", "2026–", "Computation"]
+  pics:
+    - { key: permutation-city, src: permutation-city/00.jpg, alt: "One generated plan for the Bengaluru site: blocks, open ground and water" }   # one generated plan, Bengaluru
 ---
 
 ## 00 the question

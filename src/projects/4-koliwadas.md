@@ -282,6 +282,13 @@ cites:
   - { a: "Roy, A. (UC Berkeley)", y: 2009, t: "Why India Cannot Plan Its Cities: Informality, Insurgence and the Idiom of Urbanization", in: "Planning Theory 8(1)", href: "https://doi.org/10.1177/1473095208099299" }
   - { a: "Appadurai, A.", y: 2001, t: "Deep democracy: urban governmentality and the horizon of politics", in: "Environment and Urbanization 13(2)", href: "https://doi.org/10.1177/095624780101300203" }
   - { a: "Mehrotra, R. (Harvard GSD)", y: 2008, t: "Negotiating the Static and Kinetic Cities", in: "in Huyssen, A. (ed.), Other Cities, Other Worlds, Duke University Press", href: "https://doi.org/10.1215/9780822389361-009" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 40
+  info: ["Worli, Mumbai", "2022", "Thesis"]
+  pics:
+    - { key: koliwadas, src: koliwadas/00.jpg, alt: "Worli Koliwada drawn as a commons, the fishing village at the tip of the peninsula" }
 ---
 
 ## 00 the city

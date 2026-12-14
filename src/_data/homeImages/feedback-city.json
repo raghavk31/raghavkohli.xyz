@@ -1,0 +1,14 @@
+{
+ "w": 1200,
+ "h": 800,
+ "src": "feedback-city/00.jpg",
+ "widths": [
+  640,
+  1280
+ ],
+ "real": [
+  640,
+  1200
+ ],
+ "alt": "Bar chart: the worst peak of a simulated summer month, as a share of the society's contract demand, under four ways of running it"
+}

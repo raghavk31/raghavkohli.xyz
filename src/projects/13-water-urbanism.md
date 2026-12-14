@@ -107,6 +107,13 @@ cites:
   - { a: "Ostrom, E. (Indiana)", y: 1990, t: "Governing the Commons: The Evolution of Institutions for Collective Action", in: "Cambridge University Press", href: "https://doi.org/10.1017/CBO9780511807763" }
   - { a: "Mathur, A. and da Cunha, D. (Penn)", y: 2009, t: "Soak: Mumbai in an Estuary", in: "Rupa & Co. / NGMA", href: "https://www.mathurdacunha.com/about" }
   - { a: "McHarg, I.L. (Penn)", y: 1969, t: "Design with Nature", in: "Natural History Press" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(computational & spatial)"
+  at: 10
+  info: ["Rajgir, Bihar", "2021", "Studio"]
+  pics:
+    - { key: water-urbanism, src: water-urbanism/00.jpg, alt: "Rajgir across the centuries: the plan drawn over the aahar-pyne water system" }
 ---
 
 ## 00 rajgir

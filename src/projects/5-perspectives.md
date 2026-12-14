@@ -43,4 +43,11 @@ cites:
   - { a: "Li, C.J., Wu, J., Mo, Z., ... Zhao, J., Liang, P., Pastor, L. and Larson, K. (MIT)", y: 2025, t: "Simulating Society Requires Simulating Thought", in: "NeurIPS 2025, Position Paper Track", href: "https://arxiv.org/abs/2506.06958" }
   - { a: "Chen, A. (Andreessen Horowitz)", y: 2021, t: "The Cold Start Problem: How to Start and Scale Network Effects", in: "Harper Business" }
   - { a: "Harari, Y.N. (Hebrew University of Jerusalem)", y: 2024, t: "Nexus: A Brief History of Information Networks from the Stone Age to AI", in: "Random House" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 10
+  info: ["Delhi, Bangalore", "2025–2026", "Venture"]   # kind confirmed (Venture) · cover: scripts/make-perspectives-cover.py
+  pics:
+    - { key: perspectives, src: perspectives/cover-2400.jpg, alt: "A field of overlapping diagrams, each one a map drawn for a single conversation: circles, cycles, scales, grids and rings in soft colours" }   # a field of the maps drawn for conversations (make-perspectives-cover.py)
 ---

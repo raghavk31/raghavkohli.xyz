@@ -33,6 +33,13 @@ outcome:
   built: "A sheet of paired drawings of Amsterdam's streets, with four others (2019). A five-step series of accessibility maps of Udaipur and a neighbourhood diagram (2024). The boards for a workshop's group exercise (2024), not shown."
   credits: "Everyday Streets: Raghav Kohli, Shriya Dhir, Shivani Bakhru, Gayatri Agrawal and Garima Sinha, CEPT University Summer School 2019. The survey: ICLEI South Asia with Ipsos Research, supported by the Van Leer Foundation."
   notshown: "The survey's internal presentation and any figure the report does not print. The illustrations collaged around the neighbourhood diagram, which are other people's work."
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(early work)"
+  at: 40
+  info: ["Amsterdam, Udaipur", "2019–2024", "Drawings, maps"]
+  pics:
+    - { key: growing-up, src: growing-up-in-cities/map-4.jpg, box: [0.3, 0.16, 0.86, 0.58], alt: "A map of Udaipur: pale circles drawn around each school, and inside them the darker, smaller areas that can be reached along the streets" }   # Udaipur: circles around schools, and what the streets reach
 ---
 
 {#- Nothing in this body is rendered: the page is src/_includes/growing-up.njk. -#}

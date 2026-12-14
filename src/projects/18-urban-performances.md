@@ -107,6 +107,13 @@ cites:
   - { a: "Smith, L.", y: 2006, t: "Uses of Heritage", in: "Routledge", href: "https://doi.org/10.4324/9780203602263" }
   - { a: "Livingston, M.", y: 2002, t: "Steps to Water: The Ancient Stepwells of India", in: "Princeton Architectural Press" }
   - { a: "Whyte, W.H.", y: 1980, t: "The Social Life of Small Urban Spaces", in: "The Conservation Foundation" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 60
+  info: ["Walled city, Ahmedabad", "2018", "Three performances"]
+  pics:
+    - { key: urban-performances, src: urban-performances/00.jpg, alt: "The screen: a face projected large on a cloth hung between old walls, in black and white" }
 ---
 
 ## 00 the vav

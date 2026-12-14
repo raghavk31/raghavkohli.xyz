@@ -31,6 +31,13 @@ lead: "Between June and November 2026 I worked with Resilience AI as a research 
 outcome:
   built: "A 13-page field study of the Bahraich visit, turned into product actions and a re-specification of the programme's seven deliverables; a review of the platform's resilience assessment for Gram Panchayats and a proposed record structure keyed to government codes; a database of 63 government schemes routed from hazard to action to fund; 43 requirements from three BSES teams, logged and sorted. The changes to the product were the product team's work."
   next: "Go back to one Panchayat with a single focal point, to take the measures a group on a riverbank could not, and to find out whether anyone has opened the platform since."
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(participatory)"
+  at: 30
+  info: ["Bahraich, Delhi", "2026", "Field research"]
+  pics:
+    - { key: resilience-ai, src: resilience-ai/00.jpg, box: [0, 0.3, 1, 1], alt: "Young crop standing in floodwater in a field by the Ghaghara, Bahraich, the wide river beyond under a grey sky" }   # sky cut: the water and the crop fill the card; floodwater in a field by the Ghaghara, Bahraich, 18 Aug 2026
 ---
 
 {#- Nothing in this body is rendered: the page is src/_includes/resilience-ai.njk. -#}

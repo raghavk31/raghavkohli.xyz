@@ -83,6 +83,13 @@ cites:
   - { a: "Klopp, J.M. and Petretta, D.L. (Columbia)", y: 2017, t: "The urban sustainable development goal: Indicators, complexity and the politics of measuring cities", in: "Cities 63", href: "https://doi.org/10.1016/j.cities.2016.12.019" }
   - { a: "Bai, X., Dawson, R.J., Ürge-Vorsatz, D., et al.", y: 2018, t: "Six research priorities for cities and climate change", in: "Nature 555", href: "https://doi.org/10.1038/d41586-018-02409-z" }
   - { a: "Sirko, W., Kashubin, S., Ritter, M., et al. (Google Research)", y: 2021, t: "Continental-Scale Building Detection from High Resolution Satellite Imagery", in: "arXiv:2107.12283", href: "https://arxiv.org/abs/2107.12283" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(plans & policy)"
+  at: 40
+  info: ["Fifteen Indian cities", "2023", "Report"]
+  pics:
+    - { key: state-of-cities, src: state-of-cities/00.jpg, alt: "Cities at crossroads: a strip of drawn city scenes from the State of Cities report" }
 ---
 
 ## 00 the unit

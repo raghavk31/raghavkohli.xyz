@@ -34,6 +34,13 @@ cites:
   - { a: "Nearing, G., Cohen, D., Dube, V., Gauch, M., et al. (Google Research)", y: 2024, t: "Global prediction of extreme floods in ungauged watersheds", in: "Nature 627", href: "https://doi.org/10.1038/s41586-024-07145-1" }
   - { a: "Sirko, W., Kashubin, S., Ritter, M., et al. (Google Research)", y: 2021, t: "Continental-Scale Building Detection from High Resolution Satellite Imagery", in: "arXiv:2107.12283", href: "https://arxiv.org/abs/2107.12283" }
   - { a: "Rolnick, D., Donti, P.L., Kaack, L.H., ... Hassabis, D., Platt, J.C., Chayes, J. and Bengio, Y.", y: 2022, t: "Tackling Climate Change with Machine Learning", in: "ACM Computing Surveys 55(2)", href: "https://doi.org/10.1145/3485128" }
+# the homepage card (lib/home-cards.js): its group, its place in it, the line under its name, its pictures
+home:
+  group: "(code & systems)"
+  at: 40
+  info: ["World, city, household", "2026", "Tools"]   # [confirm] place
+  pics:
+    - { key: climate-code, src: climate-code/01.jpg, alt: "Central Bengaluru drawn as a 150 m grid, each cell shaded blue by its floor area, with the main roads and rail over it" }   # the 150 m city grid: buildings, Bengaluru
 ---
 
 {#- The page is the explorer: src/_includes/climate-code.njk lays it out from src/_data/climateCode.js
