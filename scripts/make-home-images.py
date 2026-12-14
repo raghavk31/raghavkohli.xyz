@@ -34,6 +34,7 @@ PICKS = {
     "plans-ahmedabad":        ("ahmedabad-crcap/00.jpg", None),          # feel-like temperature, May 2021
     "plans-vadodara":         ("vadodara-crcap/15.jpg", (0.5, 0, 1, 1)), # the map page of a spread
     "plans-surat":            ("surat-crcap/00.jpg", None),
+    "loss-and-damage":        ("loss-and-damage/00.jpg", None),          # the exploded drawing: the layers above the ground (make-loss-and-damage.py)
     "gcap":                   ("gcap/00.jpg", None),
     "state-of-cities":        ("state-of-cities/00.jpg", None),
     "urban-greening":         ("urban-greening/24.jpg", None),           # an aerial from the policy book
@@ -64,6 +65,7 @@ ALT = {
     'plans-ahmedabad': 'Ahmedabad: feel-like temperature by ward, May 2021',
     'plans-vadodara': 'Vadodara: flood-prone areas mapped ward by ward',
     'plans-surat': 'Surat: every hazard against every fragile system, by zone',
+    'loss-and-damage': 'An exploded drawing of a city: coloured building volumes, a land use plan and a mobility network lifted off a block of towers, river and forest',
     'gcap': 'Langkawi, Malaysia: land use, 2022',
     'state-of-cities': 'Cities at crossroads: a strip of drawn city scenes from the State of Cities report',
     'urban-greening': 'The Ahmedabad riverfront promenade and its terraced garden, from above',

@@ -133,6 +133,20 @@
   ],
   "alt": "Surat: every hazard against every fragile system, by zone"
  },
+ "loss-and-damage": {
+  "w": 1200,
+  "h": 1600,
+  "src": "loss-and-damage/00.jpg",
+  "widths": [
+   640,
+   1280
+  ],
+  "real": [
+   640,
+   1200
+  ],
+  "alt": "An exploded drawing of a city: coloured building volumes, a land use plan and a mobility network lifted off a block of towers, river and forest"
+ },
  "gcap": {
   "w": 855,
   "h": 1200,
