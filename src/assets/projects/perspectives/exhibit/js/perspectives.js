@@ -340,15 +340,32 @@ const TOOL={
   stems:["What's the story behind your relationship with","Share a moment when you felt","Tell me about a time when you","When did you last feel truly","What would you want someone to know about your experience of"],
   pal:["#F4978E","#8CB369","#7EB2DD","#B8B8D1","#F9C74F","#83D0C9","#E8A0BF","#6B7B8C"]};
 const PAIR={hand:33,soft:3};
-const LEAD={G1:1,G2:30,G3:26,G6:35,G9:5,G8:6,G4:8,G5:9,G7:37}, REPEAT=new Set([38,39]);
-const famOf=()=>FAM.map(([g,name,use])=>({g,name,use,pages:P.pages.filter(p=>p.g===g&&!REPEAT.has(p.n)).sort((a,b)=>(b.n===LEAD[g])-(a.n===LEAD[g])),
-  nw:(S12.handNew||[]).filter(h=>h.g===g), gen:AF.fw.filter(f=>f.g===g), tool:(S12.tool||[]).filter(t=>t.g===g)}));
+const LEAD={G1:1,G2:30,G3:26,G6:35,G9:5,G8:6,G4:8,G5:9,G7:37}, REPEAT=new Set([38]);
+const SUP={G1:["a5","nstory","t008015"],G2:["h2","h46","t001787"],G3:["h3","h31","h50"],G4:["h28","a11","t007926"],G5:["h15","h33","a1"],
+  G6:["h16","h40","a13"],G7:["h14","h21","h18"],G8:["h36"],G9:["h7","h10"]};
+const DOES={G1:"place a story in a quadrant",G2:"compare two sides of one thing",G3:"find themselves on a scale",G4:"decide how close something sits",
+  G5:"enter a process at any point",G6:"pick their stage",G7:"take one part each, a small group to a part",G8:"assemble an idea from its parts",G9:"fill it in, each for themselves"};
+let FWC=null;
+function fwAll(){
+  if(FWC)return FWC;
+  const out=[];
+  P.pages.filter(p=>!REPEAT.has(p.n)).forEach(p=>{const fi=FIn[p.n]||{w:720,h:540}, q=QI[p.conv];
+    out.push({key:"h"+p.n,g:p.g,ar:fi.w/fi.h,src:isoSrc(p.n),full:fwSrc(p.n),t:(q?q.t:p.title)+(p.n===39?" (second layout)":""),d:q&&q.d||"",qid:q&&prim(q.id),by:"hand",how:"a framework page, by hand"});});
+  (S12.handNew||[]).forEach(x=>{const q=Q.find(q=>(q.fwn||[]).includes(x.id));
+    out.push({key:"n"+x.id,g:x.g,ar:x.w/x.h,src:fniSrc(x.id),full:fnSrc(x.id),t:x.t,d:q&&q.d||"",qid:q&&prim(q.id),by:"hand",how:"a framework page, by hand · the initiator's name is removed"});});
+  AF.fw.forEach(a=>{const sz=AFC["a"+k2(a.k)]||[600,500];
+    out.push({key:"a"+a.k,g:a.g,ar:sz[0]/sz[1],src:afcSrc(a.k),full:afSrc(a.k),t:a.t,d:a.d,by:"app",how:"drawn with the framework tool, in the Dots app"});});
+  (S12.tool||[]).forEach(t=>out.push({key:"t"+t.id,g:t.g,ar:(t.w||4)/(t.h||3),src:tiSrc(t.id),full:twSrc(t.id),t:t.t,d:t.d||"",by:"tool",how:"drawn with the framework tool"}));
+  const ord={hand:0,app:1,tool:2};
+  out.sort((a,b)=>(a.d||"9")<(b.d||"9")?-1:(a.d||"9")>(b.d||"9")?1:(ord[a.by]-ord[b.by])||(a.key<b.key?-1:1));
+  return FWC=out;
+}
 function plate2(){
   const s=$("#p2");
   s.innerHTML=`<div class="w">${head("(ii)","h-II","Designing human interaction","Every evening followed the same plan. Every question got its own map.")}
-    <div class="sec"><p class="lab">(a map for every question) grouped by shape, afterwards · <b>hover</b> for its question</p><div class="fld" id="fld"></div></div>
-    <p class="src">(sources) the framework pages, 2025–26 · maps drawn with the framework tool we built for Dots, 2026 · grouping by shape is our reading, made afterwards · host names are removed.</p></div>`;
-  s.addEventListener("click",e=>{const b=e.target.closest(".sp>button"); if(b&&b.closest("#fld")){openFieldSeq(+b.dataset.i);}});
+    <div class="sec"><p class="lab">(how the maps worked) the shapes a question was given, grouped afterwards · for each, one map drawn large and a few beside it · <b>click</b> to read one · every map, in order of date, is in <a class="lnk2" href="#fmx">(iii) evolution</a></p><div class="atlas" id="fld"></div></div>
+    <p class="src">(sources) the framework pages, 2025–26 · maps drawn with the framework tool we built for Dots, 2026 · grouping by shape and what each shape asks of the room are our reading, made afterwards (the visual review of the framework pages) · host names are removed.</p></div>`;
+  s.addEventListener("click",e=>{const b=e.target.closest("#fld [data-i]"); if(b)openFieldSeq(+b.dataset.i);});
   fields();
 }
 function epilogue(){
@@ -359,40 +376,22 @@ function epilogue(){
 }
 let FLD=[];
 function fieldItems(){
-  const out=[];
-  famOf().forEach(f=>{
-    const it=[];
-    f.pages.forEach(p=>{const fi=FIn[p.n]||{w:720,h:540}, q=QI[p.conv]; it.push({f,ar:fi.w/fi.h,src:isoSrc(p.n),full:fwSrc(p.n),lead:p.n===LEAD[f.g],t:q?q.t:p.title,d:q&&q.d||"",qid:q&&prim(q.id),how:"framework page"});});
-    f.nw.forEach(x=>{const q=Q.find(q=>(q.fwn||[]).includes(x.id)); it.push({f,ar:x.w/x.h,src:fniSrc(x.id),full:fnSrc(x.id),t:x.t,d:q&&q.d||"",qid:q&&prim(q.id),how:"framework page · the initiator's name is removed"});});
-    f.gen.forEach(a=>{const sz=AFC["a"+k2(a.k)]||[600,500]; it.push({f,ar:sz[0]/sz[1],src:afcSrc(a.k),full:afSrc(a.k),t:a.t,d:a.d,how:"drawn with the framework tool, in the Dots app"});});
-    f.tool.forEach(t=>it.push({f,ar:(t.w||4)/(t.h||3),src:tiSrc(t.id),full:twSrc(t.id),t:t.t,d:t.d||"",how:"drawn with the framework tool"}));
-    it.sort((a,b)=>(b.lead|0)-(a.lead|0)||((a.d||"9")<(b.d||"9")?-1:1));
-    it.forEach((x,i)=>{x.first=i===0; x.sc=x.lead?1.9:1;});
-    out.push(...it);});
+  const by=Object.fromEntries(fwAll().map(x=>[x.key,x])), out=[];
+  FAM.forEach(([g,name,use])=>{const f={g,name,use};
+    [("h"+LEAD[g]),...(SUP[g]||[])].map(k=>by[k]).filter(Boolean).forEach((x,i)=>out.push({...x,f,lead:i===0}));});
   out.forEach((x,i)=>x.i=i); return out;
 }
 function fields(){
-  const W=$("#fld").clientWidth, h=W>1100?118:W>700?96:W>480?76:60;
   FLD=fieldItems();
-  $("#fld").innerHTML=pack(FLD.map(x=>({...x,src:x.lead?x.src:T(x.src),bb:[0,0,1,1],attr:`data-i="${x.i}" aria-label="${esc(x.t)}${x.d?", "+dshort(x.d):""}"`,n:esc(x.t)})),W,h,true);
+  const fig=(x,cls)=>`<figure class="${cls}"><button data-i="${x.i}" aria-label="${esc(x.t)}${x.d?", "+dshort(x.d):""}: open larger"><img src="${x.lead?x.src:T(x.src)}" alt="" loading="lazy"></button>
+    <figcaption><span class="t">${esc(x.t)}</span><span class="m">${x.d?dshort(x.d).toLowerCase():"undated"} · ${x.by==="hand"?"by hand":x.by==="app"?"by the tool, in the app":"by the tool"}</span></figcaption></figure>`;
+  $("#fld").innerHTML=FAM.map(([g,name,use])=>{const it=FLD.filter(x=>x.f.g===g), L=it.find(x=>x.lead);
+    return `<article class="fam" aria-labelledby="fam-${g}"><header class="fam-h"><svg viewBox="0 0 44 44" aria-hidden="true">${GG[g]}</svg><div><h3 id="fam-${g}">${name}</h3><p>${esc(use)}</p><p class="does">the room is asked to <b>${esc(DOES[g])}</b></p></div></header>
+      ${L?fig(L,"fam-lead"):""}<div class="fam-sup">${it.filter(x=>!x.lead).map(x=>fig(x,"fam-s")).join("")}</div></article>`;}).join("")
+    +`<a class="fam fam-end" href="#fmx"><span class="lab">(all of them)</span><span class="t">Every map, once, under the month of its question and the place it was drawn for</span><span class="lab">→ (iii) Evolution of Perspectives</span></a>`;
 }
 function openFieldSeq(i){const g=FLD[i].f.g, items=FLD.filter(x=>x.f.g===g);
   lbSeq(items.map(x=>({src:x.full,cap:`${x.t}${x.d?" · "+dshort(x.d):""} · ${x.how}`,qid:x.qid})),items.indexOf(FLD[i]));}
-function pack(items,W,h0,lab){
-  const g=W>700?12:6, fg=W>700?44:18, rows=[]; let cur=[], wsum=0;
-  const gapOf=(it,i)=>i===0?0:(it.first?fg:g);
-  const kk=it=>it.sc||1;
-  items.forEach(it=>{const add=it.ar*kk(it)*h0+gapOf(it,cur.length); if(cur.length&&(wsum+add>W||(W<700&&it.first))){rows.push(cur);cur=[];wsum=0;} wsum+=it.ar*kk(it)*h0+gapOf(it,cur.length); cur.push(it);});
-  if(cur.length)rows.push(cur);
-  return rows.map((r,ri)=>{const gaps=r.reduce((s,it,i)=>s+gapOf(it,i),0), sar=r.reduce((s,it)=>s+it.ar*kk(it),0);
-    let h=(W-gaps)/sar; if(ri===rows.length-1&&h>h0*1.12)h=h0; h=Math.min(h,h0*1.3);
-    let x=0; const nx=rows[ri+1]&&rows[ri+1].some(it=>it.first); return `<div class="fr" style="--rg:${lab?(nx?80:56):(nx?60:40)}px">${r.map((it,i)=>{const w=it.ar*h*kk(it), gp=gapOf(it,i); x+=gp; const L=x; x+=w;
-      const bw=it.bb[2]-it.bb[0], bh=it.bb[3]-it.bb[1];
-      const img=`<img src="${it.src}" alt="" loading="lazy" style="width:${(100/bw).toFixed(2)}%;height:${(100/bh).toFixed(2)}%;left:${(-it.bb[0]/bw*100).toFixed(2)}%;top:${(-it.bb[1]/bh*100).toFixed(2)}%">`;
-      const fh=it.first?`<div class="fh" style="${L>W-240?"left:auto;right:0;flex-direction:row-reverse;text-align:right":""}"><svg viewBox="0 0 44 44" aria-hidden="true">${GG[it.f.g]}</svg><div><b>${it.f.name}</b>${lab?`<span>${esc(it.f.use)}</span>`:""}</div></div>`:"";
-      return `<figure class="sp${it.first?" first":""}${kk(it)>1?" lead":""}" style="width:${w.toFixed(1)}px;height:${(h*kk(it)).toFixed(1)}px;margin-left:${i===0?0:gp}px">${fh}<button ${it.attr}>${img}</button><span class="n" style="${L+Math.max(w,170)>W?"left:auto;right:0;text-align:right":""}">${it.n}</span></figure>`}).join("")}</div>`}).join("");
-}
-
 const FB={step:0,t:"",why:"",a:"",b:"",dims:[],core:"",shape:null,rel:null,ov:{}};
 const FBDEMO={t:"Balancing Work and Life",why:"the two keep trading places",a:"work",b:"life",dims:["focus time","work friends","good breaks","people who matter"],core:"ease",shape:"G2"};
 const FREL=[["PART","side by side",["G7","G4","G2","G3"]],["OPPOSE","against each other",["G2"]],["ORDER","one after another",["G5","G6","G3","G7","G4","G2"]],["NEST","one inside another",["G4"]],["CROSS","across two questions",["G1","G2"]],["COMPOSE","adding up",["G8"]]];
@@ -570,9 +569,9 @@ const XN={
  X15:{a:{t:"none"},why:"How fast could this grow in a month?",saw:"The tracker stayed empty."}};
 const SYS=[
  {id:"ops",label:"luma · whatsapp · a workbook",a:"2025-03-23",b:"2025-12-31",cls:"used"},
- {id:"fw",label:"framework pages, drawn by hand",a:"2025-03-23",b:"2026-02-28",cls:"used",ticks:()=>P.pages.map(p=>QI[p.conv]&&QI[p.conv].d).filter(Boolean)},
+ {id:"fw",label:"framework pages, drawn by hand",a:"2025-03-23",b:"2026-02-28",cls:"used"},
  {id:"app",label:"the Dots app: a day, its sessions, a QR code at the door",a:"2025-12-04",b:"2026-03-14",cls:"used",s:true,ticks:()=>DP.ev.map(e=>e.d)},
- {id:"tool",label:"the framework tool, inside the app",a:"2026-02-23",b:"2026-04-30",cls:"used",s:true,ticks:()=>AF.fw.map(f=>f.d)},
+ {id:"tool",label:"the framework tool, inside the app",a:"2026-02-23",b:"2026-04-30",cls:"used",s:true},
  {id:"re",label:"the rebuilt app (documented, not shown in use)",a:"2026-04-10",b:"2026-05-12",cls:"proposed"}];
 const FCOL={circle:"#1C1B18",arc:"#C4166F",square:"#E58CB4",dot:"#8E8C83",dash:"#3B3A34",triangle:"#1C1B18",sphere:"#5F5E55"};
 function scale(W){
@@ -586,10 +585,11 @@ function plate3(){
   const s=$("#p3");
   s.innerHTML=`<div class="w">${head("(iii)","h-III","Evolution of Perspectives","From living rooms in Delhi to a house of our own, a daily programme, and online.")}
     <div class="mini" aria-hidden="true"></div>
-    <div class="sky-wrap"><div class="sky-sc"><div class="sky" aria-label="Fourteen months on one time axis. Photographs above; questions, posters and maps below; then the Dots programme, the system and the experiments."></div></div></div>
+    <div class="sky-wrap"><div class="sky-sc"><div class="sky" aria-label="Fourteen months on one time axis. Photographs above, with the Dots programme; questions and posters below; then the system and the experiments."></div></div></div>
+    <div class="sec fmx-s"><p class="lab"><b>the frameworks</b> · every map once, under the month of its question, within its place · by hand; from February 2026 mostly with the framework tool, <span class="sw-k">underlined</span> · <b>hover</b> to read, <b>click</b> to enlarge and step through them in order</p><div class="fmx" id="fmx" aria-label="Every framework, by month and place"></div></div>
     <div class="sky-more"><button class="lnk2" data-panel="app">(how the Dots app worked)</button><button class="lnk2" data-panel="prog">(the Dots programme, January – March 2026)</button>${WH?"":`<button class="lnk2" data-panel="photos">(all photographs)</button>`}<button class="lnk2" data-panel="ill">(illustrations made with our poster generator: not records)</button></div>
-    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · in each period the photographs stand in order of date, and the magnifier gives each one's day · online, screenshots of the calls, names on them softened · maps: a mark for each at the date of its question, a few drawn · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
-  sky();
+    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · in each period the photographs stand in order of date, and the magnifier gives each one's day · online, screenshots of the calls, names on them softened · frameworks: each once, under the month of its question; undated ones apart · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
+  sky(); loupe($("#fmx"));
   s.addEventListener("click",e=>{const x=e.target.closest("[data-x]"); if(x){openX(x.dataset.x,x);return}
     const dd=e.target.closest("[data-day]"); if(dd){openProg(dd.dataset.day,dd);return}
     const b=e.target.closest("[data-panel]"); if(b){const k=b.dataset.panel; k==="app"?openApp(b):k==="prog"?openProg(null,b):k==="ill"?openIll(b):openPhotos(b);}});
@@ -627,15 +627,23 @@ function sky(){
   const BW=narrow?24:Math.max(20,Math.min(27,W/54)), TH=Math.round(BW*.74), PS=BW-3;
   const bucket=d=>Math.floor(x(d)/BW), NB=Math.ceil(W/BW)+2;
   let html="", svg="", HB=0;
-  const R0="2026-01-01", R1="2026-03-15", HH=narrow?8:Math.max(8,Math.min(10.5,W/140)), progH=(22-10)*HH;
-  const acts=ACT.filter(([,re])=>DP.ev.some(e=>re.test(e.ti))).map(([k])=>k), cpl=Math.max(20,Math.floor((x(R1)-x(R0)-8)/6.1));
-  const legL=Math.ceil(57/cpl)+Math.ceil(acts.join(" · ").length/cpl), legH=legL*13.5+16, progB=DP.ev.length?progH+14+legH+10:0;
+  const R0="2026-01-01", R1="2026-03-15", HH=narrow?8:Math.max(8,Math.min(10.5,W/140)), progH=(22-11)*HH;
+  const acts=ACT.filter(([,re])=>DP.ev.some(e=>re.test(e.ti))).map(([k])=>k), cpl=Math.max(20,Math.floor((x(R1)-x(R0)-4)/6.2));
+  const legL=Math.ceil(38/cpl)+Math.ceil(44/cpl)+Math.ceil(acts.join(" · ").length/cpl), legH=legL*15+8, progB=DP.ev.length?progH+20+legH+22:0;
   SKY=[]; GRP={};
   const all=skyItems(); all.forEach(p=>skyReg({...p,full:p.src,m:M(p.src),th:T(p.src)}));
   const FLDS=[["2025-03-08","2025-06-06",0,0,.7],["2025-06-07","2025-11-09",0,0,.7],["2025-11-10","2025-12-31",DP.ev.length?44:0,0,.7],[R0,R1,0,progB,.7],["2026-03-16",T1,0,0,.5625]];
-  const FH=narrow?330:Math.max(300,Math.min(430,W*.3)), GP=3, Ytop=58, tiles=[]; let need=progB;
+  const FH=narrow?330:Math.max(300,Math.min(430,W*.3)), GP=3, Ytop=58, tiles=[], dlab=[]; let need=progB;
   FLDS.forEach(([a,b,padR,bs,ta])=>{const its=SKY.filter(p=>{const d=p.d||p.dx; return d>=a&&d<=b;}).sort((p,q)=>(p.d||p.dx)<(q.d||q.dx)?-1:(p.d||p.dx)>(q.d||q.dx)?1:0), N=its.length; if(!N)return;
     const xa=x(a)+(a===T0?0:7), xb=x(b)-7-padR, fw=Math.max(40,xb-xa), h=Math.max(80,FH-bs);
+    if(a===R0){const days=[...new Set(its.map(p=>p.d||p.dx))], grp=days.map(d=>({d,its:its.filter(p=>(p.d||p.dx)===d)})), GAPC=10;
+      let w=narrow?60:72, th, rows;
+      for(;w>=26;w-=2){th=w*ta; rows=Math.max(1,Math.floor((h+GP)/(th+GP))); grp.forEach(g=>{g.c=Math.ceil(g.its.length/rows); g.w=g.c*(w+GP)-GP;}); if(grp.reduce((s,g)=>s+g.w,0)+GAPC*(grp.length-1)<=fw)break;}
+      grp.forEach(g=>{g.L=Math.max(xa,Math.min(xb-g.w,x(g.d)-g.w/2));});
+      for(let i=1;i<grp.length;i++)grp[i].L=Math.max(grp[i].L,grp[i-1].L+grp[i-1].w+GAPC);
+      for(let i=grp.length-1;i>=0;i--){const lim=i===grp.length-1?xb:grp[i+1].L-GAPC; if(grp[i].L+grp[i].w>lim)grp[i].L=lim-grp[i].w;}
+      grp.forEach(g=>{const r0=Math.ceil(g.its.length/g.c); g.its.forEach((p,k)=>{const c=Math.floor(k/r0), r=k%r0; tiles.push({p,L:g.L+c*(w+GP),up:bs+(r+1)*(th+GP),w,h:th});}); need=Math.max(need,bs+Math.min(g.its.length,r0)*(th+GP)); dlab.push({L:g.L,up:bs+Math.min(g.its.length,r0)*(th+GP),d:g.d});});
+      return;}
     const WM=narrow?66:86; let cols=1, w=WM;
     for(cols=1;cols<=N;cols++){w=Math.min(WM,(fw-GP*(cols-1))/cols); if(Math.ceil(N/cols)*(w*ta+GP)<=h||w<=22)break;}
     const th=w*ta; let i=0;
@@ -643,18 +651,19 @@ function sky(){
   const Y0=Ytop+need+10;
   const tile=(p,L,Tp,w,h,cls="")=>`<button class="th ph${p.vid?" vid":""}${cls}" style="left:${L.toFixed(1)}px;top:${Tp.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" ${p.d?`data-d="${p.d}"`:""} data-s="${p.ix}" aria-label="${p.vid?"Video":p.call?"Screenshot of a call":"Photograph"}, ${esc(p.cap)}"><img src="${p.th}" alt="" loading="lazy"></button>`;
   tiles.forEach(t=>{html+=tile(t.p,t.L,Y0-5-t.up,t.w,t.h);});
+  dlab.forEach(l=>{html+=`<span class="ann dl" style="left:${l.L.toFixed(1)}px;top:${(Y0-5-l.up-16).toFixed(1)}px">${dshort(l.d).replace(/ \d{4}$/,"").toLowerCase()}</span>`;});
   PH.forEach(ph=>{const a=x(ph.a),b=x(ph.b); html+=`<p class="ph-l" style="left:${a+6}px;top:0;width:${Math.max(90,b-a-16)}px">${ph.place}<span>${esc(ph.what)}</span></p>`;
     svg+=`<line class="tick" x1="${a}" x2="${a}" y1="2" y2="${Y0}" stroke-dasharray="1 3"/>`; if(ph.id==="dots")svg=`<rect class="band" x="${a}" y="0" width="${b-a}" height="__HB__"/>`+svg;});
   if(DP.ev.length){
-    const Yb=Y0-14, hy=h=>Yb-progH+(h-10)*HH, dayW=Math.max(2,(x("2026-01-02")-x("2026-01-01"))-1);
+    const Yb=Y0-14, hy=h=>Yb-progH+(h-11)*HH, dayW=Math.max(2,(x("2026-01-02")-x("2026-01-01"))-1);
     [12,15,18,21].forEach(h=>{svg+=`<line class="grid" x1="${x(R0)-2}" x2="${x(R1)}" y1="${hy(h)}" y2="${hy(h)}"/><text x="${x(R0)-8}" y="${hy(h)+3}" text-anchor="end">${h}:00</text>`;});
     const byDay={}; DP.ev.forEach(e=>(byDay[e.d]=byDay[e.d]||[]).push(e));
     Object.entries(byDay).forEach(([d,es])=>{ if(d<R0)return; const L=x(d)-dayW/2;
       es.filter(e=>e.f==="dot").forEach(()=>{svg+=`<rect x="${L.toFixed(1)}" y="${hy(16.8).toFixed(1)}" width="${dayW.toFixed(1)}" height="${(hy(21.2)-hy(16.8)).toFixed(1)}" fill="#C4166F" fill-opacity=".09"/>`;});
       es.filter(e=>e.f!=="dot").forEach(e=>{const [hh,mm]=(e.t||"18:00").split(":").map(Number), Y=hy(hh+mm/60);
         svg+=`<rect x="${L.toFixed(1)}" y="${(Y-2).toFixed(1)}" width="${dayW.toFixed(1)}" height="${e.f==="square"?6:4}" fill="${FCOL[e.f]||"#1C1B18"}"/>`;});
-      html+=`<button class="dayb" data-day="${d}" data-d="${d}" style="left:${L}px;top:${hy(10)}px;width:${dayW+1}px;height:${hy(22)-hy(10)}px" aria-label="The programme at Dots, ${dshort(d)}" title="${dshort(d)} · ${es.filter(e=>e.f!=="dot").map(e=>e.t+" "+e.ti).join(" · ")||es.map(e=>e.ti).join(" · ")}"></button>`;});
-    html+=`<span class="ann pa" style="left:${x(R0)+1}px;top:${hy(10)-legH-4}px;width:${x(R1)-x(R0)-4}px"><b>the day at Dots</b> · <b style="color:var(--p)">arc</b> · <b style="color:#D9779F">square</b> · <b>circle</b> · <i>open house</i><br>${acts.map(esc).join(" · ")}</span>`;
+      html+=`<button class="dayb" data-day="${d}" data-d="${d}" style="left:${L}px;top:${hy(11)}px;width:${dayW+1}px;height:${hy(22)-hy(11)}px" aria-label="The programme at Dots, ${dshort(d)}" title="${dshort(d)} · ${es.filter(e=>e.f!=="dot").map(e=>e.t+" "+e.ti).join(" · ")||es.map(e=>e.ti).join(" · ")}"></button>`;});
+    html+=`<span class="ann pa" style="left:${x(R0)+1}px;top:${hy(11)-legH-14}px;width:${x(R1)-x(R0)-2}px"><b class="pt">the day at Dots</b> <span class="pd">january – march 2026, from the app</span><span class="pk"><i style="--c:var(--p)"></i>arc <i style="--c:#E58CB4"></i>square <i style="--c:var(--ink)"></i>circle <i class="o"></i>open house</span><span class="pa-a">${acts.map(esc).join(" · ")}</span></span>`;
   }
   svg+=`<line class="ax" x1="0" x2="${W}" y1="${Y0}" y2="${Y0}"/>`;
   for(let t=Date.parse("2025-03-10");t<Date.parse(T1);t+=7*864e5){const xx=x(new Date(t).toISOString().slice(0,10)); svg+=`<line class="wk" x1="${xx}" x2="${xx}" y1="${Y0}" y2="${Y0+3}"/>`;}
@@ -668,20 +677,7 @@ function sky(){
   ALLPOST.filter(r=>!r.sens).forEach(r=>{const b=pick(bucket(r.date),PS+2), t=place(b,b,PS,2); const q=qOfPoster(r.id);
     const ix=skyReg({k:"po",g:"p"+r.date,d:r.date,full:r.src,m:M(r.src),th:T(r.src),cap:`${r.title} · ${dshort(r.date)}`,qid:q?prim(q.id):null});
     html+=`<button class="th po" style="left:${b*BW+1.5}px;top:${t}px;width:${PS}px;height:${PS}px" data-d="${r.date}" data-s="${ix}" aria-label="Poster: ${esc(r.title)}, ${dshort(r.date)}"><img src="${T(r.src)}" alt="" loading="lazy"></button>`;});
-  const maps=[...P.pages.filter(p=>!REPEAT.has(p.n)).map(p=>({p,q:QI[p.conv]})).filter(o=>o.q&&o.q.d).map(o=>({d:o.q.d,src:isoSrc(o.p.n),full:fwSrc(o.p.n),t:o.q.t,qid:prim(o.q.id)})),
-    ...(S12.handNew||[]).map(h=>{const q=Q.find(q=>(q.fwn||[]).includes(h.id)); return q&&q.d?{d:q.d,src:fniSrc(h.id),full:fnSrc(h.id),t:h.t,qid:prim(q.id)}:null}).filter(Boolean),
-    ...AF.fw.map(a=>({d:a.d,src:afcSrc(a.k),full:afSrc(a.k),t:a.t})),
-    ...(S12.tool||[]).filter(t=>t.d).map(t=>({d:t.d,src:tiSrc(t.id),full:twSrc(t.id),t:t.t}))].sort((a,b)=>a.d<b.d?-1:1);
-  const Ym=Math.max(...col)+46, mw=narrow?76:Math.max(66,Math.min(88,W/17)), mh=Math.round(mw*.74), leadSrc=new Set(Object.values(LEAD).map(isoSrc)), firstSoft=maps.find(m=>!m.qid);
-  svg+=`<line class="grid" x1="0" x2="${W}" y1="${Ym}" y2="${Ym}"/>`;
-  [...new Set(maps.map(m=>m.d))].forEach(d=>{const t=x(d); svg+=`<line class="lnk${d>="2026-02-23"?" p":""}" x1="${t}" x2="${t}" y1="${Ym-4}" y2="${Ym+4}"/>`;});
-  const shown=[]; [...maps].sort((a,b)=>((leadSrc.has(b.src)|0)*2+(b===firstSoft|0))-((leadSrc.has(a.src)|0)*2+(a===firstSoft|0))).forEach(m=>{const cx=Math.max(mw/2,Math.min(W-mw/2,x(m.d))); if(shown.every(o=>Math.abs(o.cx-cx)>=mw+8))shown.push({m,cx});});
-  shown.sort((a,b)=>a.cx-b.cx).forEach(({m,cx})=>{const xd=x(m.d);
-    const ix=skyReg({k:"mp",g:"maps",d:m.d,full:m.full,m:m.src,th:T(m.src),cap:`${m.t} · ${dshort(m.d)}`,qid:m.qid});
-    svg+=`<path class="rail" d="M${xd.toFixed(1)} ${Ym+4}L${cx.toFixed(1)} ${Ym+14}"/>`;
-    html+=`<button class="th mp" style="left:${(cx-mw/2).toFixed(1)}px;top:${Ym+18}px;width:${mw.toFixed(1)}px;height:${mh}px" data-s="${ix}" data-d="${m.d}" aria-label="Map: ${esc(m.t)}, ${dshort(m.d)}"><img src="${T(m.src)}" alt="" loading="lazy"></button>`;});
-  html+=`<span class="ann" style="left:2px;top:${Ym-20}px"><b>maps</b> · a mark for each, at the date of its question · ${shown.length} of ${maps.length} drawn here · all of them are in (ii)</span>`;
-  HB=Ym-30; const endM=Ym+18+mh+6; for(let b=0;b<NB;b++)col[b]=Math.max(col[b],endM);
+  HB=Math.max(...col)+8;
   const Ys=Math.max(...col)+34;
   SYS.forEach((l,i)=>{const yy=Ys+i*17, a=x(l.a), b=x(l.b); svg+=`<line class="ln${l.cls==="proposed"?" c":""}${l.s?" s":""}" x1="${a}" x2="${b}" y1="${yy}" y2="${yy}"/>`;
     if(l.ticks) [...new Set(l.ticks())].forEach(d=>{const t=x(d); if(t!=null)svg+=`<line class="${l.s?"lnk p":"lnk"}" x1="${t}" x2="${t}" y1="${yy-3}" y2="${yy+3}"/>`;});
@@ -703,8 +699,50 @@ function sky(){
   sk.innerHTML=`<svg class="ov" width="${W}" height="${H}" aria-hidden="true">${svg}</svg>${html}`;
   loupe(sk);
   mini(W,H,x);
+  matrix();
+}
+function fmxGroups(){
+  const all=fwAll(), mk=d=>d.slice(0,7), mlab=k=>MO[+k.slice(5)-1].toLowerCase()+" "+k.slice(0,4);
+  const G=PH.map(ph=>{const cells=[]; let gap=null;
+    for(let t=new Date(ph.a.slice(0,7)+"-01T00:00:00Z"); t.toISOString().slice(0,10)<=ph.b; t=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,1))){
+      const k=t.toISOString().slice(0,7), its=all.filter(x=>x.d&&mk(x.d)===k&&inPh(x.d,ph));
+      if(its.length){ if(gap){cells.push(gap); gap=null;} cells.push({label:mlab(k),its}); }
+      else if(gap) gap.label=gap.a+" – "+mlab(k); else gap={a:mlab(k),label:mlab(k),empty:1};}
+    if(gap)cells.push(gap);
+    while(cells.length&&cells[0].empty&&!/–/.test(cells[0].label))cells.shift();
+    while(cells.length&&cells[cells.length-1].empty&&!/–/.test(cells[cells.length-1].label))cells.pop();
+    cells.forEach(c=>{if(c.empty)c.label=c.label.replace(/^(\w+) (\d{4}) – (\w+) \2$/,(m,a,y,b)=>`${a} – ${b} ${y}`);});
+    return {id:ph.id,place:ph.place,span:`${MO[+ph.a.slice(5,7)-1].toLowerCase()}${ph.a.slice(0,4)===ph.b.slice(0,4)?"":" "+ph.a.slice(0,4)} – ${MO[+ph.b.slice(5,7)-1].toLowerCase()} ${ph.b.slice(0,4)}`,cells};});
+  const und=all.filter(x=>!x.d);
+  if(und.length)G.push({id:"und",place:"Undated",span:"no date on record",cells:[{label:"by hand",its:und.filter(x=>x.by==="hand")},{label:"by the tool",its:und.filter(x=>x.by!=="hand")}].filter(c=>c.its.length)});
+  return G;
+}
+function matrix(){
+  const box=$("#fmx"); if(!box)return;
+  const groups=fmxGroups(), W=box.clientWidth, cap=x=>`${x.t} · ${x.d?dshort(x.d):x.by==="tool"?"undated (the tool, spring 2026)":"undated"} · ${x.how}`;
+  groups.forEach(g=>g.cells.forEach(c=>(c.its||[]).forEach(x=>{x.ix=skyReg({k:"mp",g:"fw",d:x.d,full:x.full,m:x.src,th:T(x.src),cap:cap(x),qid:x.qid});})));
+  const cell=x=>`<button class="th fm${x.by!=="hand"?" sw":""}" data-s="${x.ix}" ${x.d?`data-d="${x.d}"`:""} aria-label="Framework: ${esc(x.t)}, ${x.d?dshort(x.d):"undated"}, ${x.by==="hand"?"by hand":"drawn with the framework tool"}"><img src="${T(x.src)}" alt="" loading="lazy"></button>`;
+  const ghead=g=>`<header class="fg-h"><b>${g.place}</b><span>${g.span}</span></header>`;
+  if(W<980){ box.classList.add("st"); box.style.removeProperty("--w");
+    box.innerHTML=groups.map(g=>`<section class="fg" aria-label="${g.place}">${ghead(g)}${g.cells.map(c=>c.empty?`<p class="fm-n"><span>${c.label}</span>no dated map</p>`:`<p class="fm-h">${c.label}</p><div class="fm-g">${c.its.map(cell).join("")}</div>`).join("")}</section>`).join("");
+    return; }
+  box.classList.remove("st");
+  const gp=8, GG2=30, hh=24, nh=44;
+  const flow=(g,H,h)=>{const cols=[[]]; let used=0; const brk=()=>{cols.push([]); used=0;};
+    g.cells.forEach(c=>{ if(c.empty){ if(used+nh>H&&cols[cols.length-1].length)brk(); cols[cols.length-1].push({n:c}); used+=nh; return; }
+      if(used+hh+h>H&&cols[cols.length-1].length)brk(); cols[cols.length-1].push({h:c}); used+=hh;
+      c.its.forEach(x=>{ if(used+h>H&&cols[cols.length-1].length)brk(); cols[cols.length-1].push({x}); used+=h+gp; }); });
+    return cols;};
+  let best=null;
+  for(let w=150;w>=72&&!best;w-=2){const h=Math.round(w*.72);
+    for(let H=h*4;H<=880;H+=10){const C=groups.map(g=>flow(g,H,h)), tot=C.reduce((s,c)=>s+c.length*w+(c.length-1)*gp,0)+GG2*(groups.length-1);
+      if(tot<=W){best={w,h,H,C}; break;}}}
+  if(!best){const w=72,h=52; best={w,h,H:880,C:groups.map(g=>flow(g,880,h))};}
+  const {w,h,C}=best; box.style.setProperty("--w",w+"px"); box.style.setProperty("--h",h+"px");
+  box.innerHTML=groups.map((g,i)=>`<section class="fg" aria-label="${g.place}" style="width:${C[i].length*w+(C[i].length-1)*gp}px">${ghead(g)}<div class="fg-c">${C[i].map(col=>`<div class="fc">${col.map(e=>e.n?`<p class="fm-n"><span>${e.n.label}</span>no dated map</p>`:e.h?`<p class="fm-h">${e.h.label}</p>`:cell(e.x)).join("")}</div>`).join("")}</div></section>`).join("");
 }
 function loupe(sk){
+  if(sk.__lp)return; sk.__lp=1;
   let lp=$(".lp"); if(!lp){lp=document.createElement("div"); lp.className="lp"; lp.setAttribute("aria-hidden","true"); ROOT.append(lp);}
   let cur=null, hideT=null;
   const grpOf=ix=>GRP[SKY[ix].g]||[ix];
