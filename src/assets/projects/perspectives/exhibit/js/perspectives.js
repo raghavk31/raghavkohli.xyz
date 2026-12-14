@@ -340,8 +340,8 @@ const TOOL={
   stems:["What's the story behind your relationship with","Share a moment when you felt","Tell me about a time when you","When did you last feel truly","What would you want someone to know about your experience of"],
   pal:["#F4978E","#8CB369","#7EB2DD","#B8B8D1","#F9C74F","#83D0C9","#E8A0BF","#6B7B8C"]};
 const PAIR={hand:33,soft:3};
-const LEAD={G1:1,G2:30,G3:26,G6:35,G9:5,G8:6,G4:8,G5:9,G7:37}, REPEAT=new Set([38]);
-const SUP={G1:["a5","nstory","t008015"],G2:["h2","h46","t001787"],G3:["h3","h31","h50"],G4:["h28","a11","t007926"],G5:["h15","h33","a1"],
+const LEAD={G1:1,G2:2,G3:26,G6:35,G9:5,G8:6,G4:8,G5:9,G7:37}, REPEAT=new Set([38]);
+const SUP={G1:["a5","nstory","t008015"],G2:["h30","h46","t001787"],G3:["h3","h31","h50"],G4:["h28","a11","t007926"],G5:["h15","h33","a1"],
   G6:["h16","h40","a13"],G7:["h14","h21","h18"],G8:["h36"],G9:["h7","h10"]};
 const DOES={G1:"place a story in a quadrant",G2:"compare two sides of one thing",G3:"find themselves on a scale",G4:"decide how close something sits",
   G5:"enter a process at any point",G6:"pick their stage",G7:"take one part each, a small group to a part",G8:"assemble an idea from its parts",G9:"fill it in, each for themselves"};
@@ -786,6 +786,19 @@ function mini(W,H,x){
   sc.onscroll=upd; upd(); m.onclick=e=>{const r=m.getBoundingClientRect(); sc.scrollTo({left:(e.clientX-r.left)/k-sc.clientWidth/2,behavior:"smooth"});};
 }
 
+const LEARN=[
+ ["Pinches > crunches","Vulnerability only comes when we share ours with others.","Every evening began with the person who brought the question saying why it mattered to them. They went first."],
+ ["1×1, then 3, then 5","Grouping of one to one, three and five lets people find a safer space of interaction.","On the maps, a story was told in pairs, then in threes, then to the whole room."],
+ ["I feel > I think","Don't assume with thinking. Share what's obvious for you: how you feel.","From June 2025 a ground rule: stories over opinions and advice."],
+ ["Simple, yet reflective","The question needs to be super simple yet super reflective, so one can go deeper in their mind.","Every evening had one question, and a map drawn for that question alone."],
+ ["Presence > content","Be in the here and now, not there and then. Emotional connection is where safe space is.","A few minutes of grounding before anyone spoke; phones away."],
+ ["Shared threads","Shared threads form stronger connections. Find resonance in people across their experiences in life.","Each evening closed on ripples: what each person carried away from the others' stories."]];
+function learnings(){
+  let s=$("#learn"); if(!s){s=document.createElement("section"); s.id="learn"; s.className="pl"; s.setAttribute("aria-labelledby","h-L"); const c=$("#credit"); c?c.before(s):$("main",ROOT).append(s);}
+  s.innerHTML=`<div class="w">${head("(closing)","h-L","What I learned","Notes from a T-group, and where the circles had already shown them.")}
+    <ol class="lrn">${LEARN.map(([k,q,p])=>`<li><p class="lk">${esc(k)}</p><blockquote>${esc(q)}</blockquote><p class="lp2"><span>in Perspectives</span>${esc(p)}</p></li>`).join("")}</ol>
+    <p class="src">(sources) my notes after a T-group weekend, 2026, in my words · the framework pages and session plans, 2025–26 · the circles came first; the T-group gave them words.</p></div>`;
+}
 function credit(){
   $("#credit").innerHTML=`<div class="w cr"><p>I co-founded Perspectives with Himanshu Gupta. My work involved designing conversation formats and frameworks, facilitating conversations, developing the product and experimenting with different ways of bringing people together.</p>
   <p class="cr-t">Perspectives was made by the Perspectives team.</p>
@@ -923,7 +936,7 @@ document.addEventListener("click",e=>{const z=e.target.closest("img.zoom");if(z)
 async function boot(){
   try{await Promise.all(["400 12px 'Inter Tight'","500 100px 'Inter Tight'","500 12px 'Inter Tight'","400 11px 'IBM Plex Mono'"].map(f=>document.fonts.load(f)));await document.fonts.ready}catch(e){}
   {const x14=XP.find(e=>e.id==="X14"); if(x14&&AF.fw.length) x14.span=[AF.fw[0].d,"2026-04-30"];}
-  header(); opening(); drawer(); plate2(); plate3(); epilogue(); credit();
+  header(); opening(); drawer(); plate2(); plate3(); epilogue(); learnings(); credit();
   kgDraw();
   const fromHash=()=>{const h=location.hash.match(/^#q=(.+)$/); if(h&&QI[decodeURIComponent(h[1])]) openQ(decodeURIComponent(h[1]));};
   fromHash(); addEventListener("hashchange",fromHash);

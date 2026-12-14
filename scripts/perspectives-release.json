@@ -1,6 +1,6 @@
 {
 "what": "Perspectives exhibit: files cleared by the release procedure (PERSPECTIVES_CURATED/17_SCRIPTS_AND_METHODS/108_release.py). Do not edit by hand.",
-"made": "2026-12-14 18:15",
+"made": "2026-12-14 18:40",
 "mode": "full rebuild",
 "photographs": {
 "files": 594,
@@ -207,7 +207,7 @@
 "assets/frameworks/fw-p49.jpg": "41263d44d74570fc70d5a6e4a5937c33b4be5e254020381fbb72aee3fae6a0aa",
 "assets/frameworks/fw-p50.jpg": "d34fa54de11acb5da7ac6b40cd2409bf007f527413a675d94a047d11c4f4cf02",
 "assets/fwiso/p01.png": "97957e150a08d9cdb4afc39acdb5e382fc945f4525453c4f179cb0fcd21d9305",
-"assets/fwiso/p02.png": "631330df5d9630dc7bc283f9e57464668dbcb8a843b8a26d12d0b1da604c6a40",
+"assets/fwiso/p02.png": "e8e679d0be700e7c3856c84bd44e3f19c2d0c084673589923faf5f827bbc6302",
 "assets/fwiso/p03.png": "840e7da771fa9a50bd428e2b857e93efd4bc81e1dc095b17a0e5b75171e4156e",
 "assets/fwiso/p04.png": "80c58d00046e0180a311c62c1c9ca62cddbb38be77edf90118818904b6874e92",
 "assets/fwiso/p05.png": "8e4e3a012070e3d38090f3ec110bfd03ff576550754d3fee1b744e60033f6663",
@@ -993,7 +993,7 @@
 "assets/t/calls/oc-p2-23.jpg": "e0a8ad2f18607c6cc30fbb9b721ba748d34439a1ef11b9423ae0b5ea1a0dba09",
 "assets/t/calls/oc-p2-9.jpg": "ad62ff72bcde06311a95417778bdfa6540395b5bacc61281afcec224671e18b1",
 "assets/t/fwiso/p01.png": "d06e404dbd90593aaf7a43076dedc297093c1aca9bd10f7045a65d74a6221f98",
-"assets/t/fwiso/p02.png": "5a8d132a72f10472f627a7f3afd5c93566822dfeea2c58ebfeb9eb9e693e2ab0",
+"assets/t/fwiso/p02.png": "bdd0741ac37c899d9a598286ddce10178f77627affc8c000aa4cab26c635454f",
 "assets/t/fwiso/p03.png": "70309c71553e65586000c6ccccdbbf39f0f1e5333c91863113331de9de9bb426",
 "assets/t/fwiso/p04.png": "21111b78bdb5962008a1a1df38ffe1d94b11f55bbbbc8061dcebdf8e4d9b19bc",
 "assets/t/fwiso/p05.png": "931b0e490193dca04a60d640098271363e6d115637c58bc3be5f99708711ec6e",
@@ -1403,8 +1403,8 @@
 "assets/toolfw/tw-007993.jpg": "5cd4487c8d0ab1514cfc10afea42ad79e916f04899ea72bd81fd9532ab18754d",
 "assets/toolfw/tw-008015.jpg": "a16441ff6562662b9bdcc898bab2d2a127b0da3182eb35a5a1836680f21599ea",
 "assets/toolfw/tw-008041.jpg": "2c0e08be805d00b584fa9083a4496634a7976a16f989866ab0f94d866ce06b69",
-"css/perspectives.css": "830076520ac9f42e7e95f67b6881a3ee0d859d8291db814b6427448be5b3e51f",
-"js/perspectives-data.js": "fdd55fa10de596a73ec370ce1022913a976bef1896797b5a7f3c0e54a25e957b",
-"js/perspectives.js": "4b710644ae1e88c99f0484269ebededccfaae834f5cb64dca6fad61d7d4bb081"
+"css/perspectives.css": "57965419033b190fabc9ff48b67269d852d2cfe678659b6fa6ea5a9a9e288818",
+"js/perspectives-data.js": "5f9ca7dd224906a8d4373ffddcf54cc8ca3d1f557c304f79212cd48ef7a98058",
+"js/perspectives.js": "75493e803a492faf9aba63527d8c3104d48f84521fe322220f2f5f57d36ab111"
 }
 }

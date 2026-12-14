@@ -445,3 +445,12 @@ html{scroll-behavior:smooth}
 .pz .sky .ann.pa .pk i.o{background:#c4166f26;box-shadow:inset 0 0 0 .5px #c4166f80}
 .pz .sky .ann.pa .pa-a{display:block;margin-top:3px}
 .pz .lab .sw-k{color:var(--ink);box-shadow:inset 0 -2px 0 #c4166f59}
+
+.pz .lrn{list-style:none;margin:clamp(30px,4vh,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(36px,4vw,56px) clamp(28px,3vw,48px)}
+.pz .lrn li{border-top:.5px solid var(--ink);padding-top:12px;display:flex;flex-direction:column}
+.pz .lrn .lk{font:400 10.5px/1.4 var(--hand);color:var(--p);margin:0 0 10px}
+.pz .lrn blockquote{margin:0;font:500 clamp(19px,1.6vw,23px)/1.22 var(--nh);letter-spacing:-.022em;color:var(--ink);quotes:none;border:0;padding:0;background:none}
+.pz .lrn .lp2{margin:16px 0 0;font:400 13.5px/1.45 var(--nh);color:var(--ink-2);letter-spacing:-.008em}
+.pz .lrn .lp2 span{display:block;font:400 10px/1.4 var(--hand);color:var(--mute);margin-bottom:3px}
+@media(max-width:980px){.pz .lrn{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pz .lrn{grid-template-columns:1fr;gap:30px}}
