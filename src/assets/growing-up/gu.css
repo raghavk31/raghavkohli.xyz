@@ -219,6 +219,8 @@ html:not(.js) .gu-cmp__range{display:none;}
 /* ---------- 04 · the neighbourhood ---------- */
 .gu-collage .gu-zoom{background:var(--gu-ground);}
 .gu-collage img{width:100%;}
+.gu-collage .gu-centre__list{margin-top:21px;columns:2 220px;column-gap:clamp(20px,4vw,56px);}
+.gu-collage .gu-centre__list li{break-inside:avoid;}
 .gu-centre{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr);gap:clamp(20px,4vw,56px);align-items:center;}
 .gu-centre .plate__cap{grid-column:1 / -1;}
 .gu-centre__img{background:var(--gu-ground);padding:clamp(10px,2vw,28px);}
