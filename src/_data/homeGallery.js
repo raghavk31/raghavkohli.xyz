@@ -45,12 +45,32 @@ const items = [
   P("Generative Techniques", ["generative-techniques"], ["Ahmedabad", "2020", "Studio"]),
   P("One is to One", ["one-is-to-one"], ["CEPT, Ahmedabad", "2018", "Built"]),
   P("Eco-Machine", ["eco-machine"], ["Mumbai", "2020", "Studio"]),
-
-  { group: "(early work)" },
-  P("Utopias to Heterotopias", ["utopias"], ["Surat", "2019", "Studio"]),
-  P("Exploring Majuli", ["majuli"], ["Majuli, Assam", "2017", "Documentation"]),
-  P("Pune Metro", ["pune-metro"], ["Pune", "2021", "Internship"]),
 ];
+
+// (early work): a small archive under the grid, not a group (2026-12-14). Three small pictures with a name
+// and place · year; each opens the lightbox on a few pictures from its page (main.js), not the page itself.
+// The pages stay at their URLs. pics: [file, w, h, the start of its caption on the page].
+const E = (title, img, info, url, pics) => ({ title, img, info, url,
+  pics: pics.map(([f, w, h, t]) => ({ src: `/assets/projects/${url}/${f}`, w, h, t })) });
+const early = [
+  E("Utopias to Heterotopias", "utopias", ["Surat", "2019"], "utopias", [
+    ["01.jpg", 1800, 1200, "The final model. Clusters of seven to eight units around shared courts."],
+    ["17.jpg", 1800, 1200, "The clusters up close. Terraces on every level, the courts open to the sky."],
+    ["14.jpg", 1800, 1800, "The site plan. Seven clusters around courts, trees kept, the creek edge opened."],
+    ["09.jpg", 1762, 1800, "Study model. The site fitted with clusters, in card."],
+  ]),
+  E("Exploring Majuli", "majuli", ["Majuli, Assam", "2017"], "majuli", [
+    ["01.jpg", 1800, 1321, "The homestead, axonometric. The chang ghar on its stilts at the centre."],
+    ["06.jpg", 1595, 1800, "Detail. The chang ghar: the bamboo-and-timber platform on stilts."],
+    ["02.jpg", 1800, 1403, "The compound in plan. The house and its verandah on the bamboo platform."],
+  ]),
+  E("Pune Metro", "pune-metro", ["Pune", "2021"], "pune-metro", [
+    ["01.jpg", 1800, 985, "A typical Line 3 station in section."],
+    ["02.jpg", 1800, 1041, "Line 3 on the city. Megapolis Circle in Hinjewadi to Shivajinagar civil court, 23.33 km, twenty-three stations."],
+    ["17.jpg", 1800, 1057, "Material isometric. The station with each material called out."],
+  ]),
+];
+for (const e of early) e.r = +(IMG[e.img].w / IMG[e.img].h).toFixed(4);
 
 // width over height of an exhibit's pictures side by side (a type tile is 4:3)
 const ratio = (it) => it.imgs.length ? it.imgs.reduce((r, k) => r + IMG[k].w / IMG[k].h, 0) : 4 / 3;
@@ -128,9 +148,8 @@ const noteGroups = {
   mv50n97hls9281: "(computational & spatial)",   // how can cities function like nature? …
   mv6bob55103kuq: "(computational & spatial)",   // ecology, education and economy are the three loops …
   mv81qhvhlutyaf: "(computational & spatial)",   // how could shared autonomous micro-mobility systems manifest …
-  // (early work)
-  mxd7s95k18nhdq: "(early work)",       // cities of the past
-  mwhvqpppeu8lfv: "(early work)",       // the world is now a network of network states …
+  // the two that sat with (early work) — "cities of the past", "the world is now a network of network
+  // states …" — go to the notebook under the work: the archive carries no notes
 };
 
-module.exports = { items, noteGroups };
+module.exports = { items, early, noteGroups };
