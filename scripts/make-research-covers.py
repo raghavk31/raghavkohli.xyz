@@ -104,4 +104,4 @@ def feedback_city():
 
 if __name__ == "__main__":
     solar_city()
-    feedback_city()
+    # feedback_city(): retired 2026-12-14; the Feedback City cover is drawn by make-feedback-city-cover.py
