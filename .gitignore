@@ -17,3 +17,6 @@ reference/
 # design review screenshots: kept on disk, not in history
 review-screenshots/**/*.png
 __pycache__/
+
+# Growing Up in Cities: the whole neighbourhood collage carries third-party illustrations; local preview only
+src/assets/projects/growing-up-in-cities/private/
