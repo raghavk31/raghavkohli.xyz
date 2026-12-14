@@ -6,7 +6,7 @@ desc: coordination · observation · synthetic experiments
 topics: [energy, economy]
 card: L
 qsize: 19.25px
-fig: fig.06 · the value of one check, 14 conditions
+fig: fig.03 · the reference society, an illustration
 role: Research · Experiments · Python
 period: 2026, ongoing
 context: A simulated society · One observed site · Synthetic coordination models
@@ -14,8 +14,8 @@ status: Exploratory · Synthetic workbench public
 live: true
 date: 2026-10-13
 layout: feedback-city.njk
-# Words, figures and captions: src/_data/feedbackCity.js. Cover drawn by scripts/make-feedback-city-cover.py
-# from the H4 figure (synthetic, C-FC003a2-05).
+# Words, figures and captions: src/_data/feedbackCity.js. Cover (14 Dec 2026): the society axonometric of
+# entry 01 without its labels, from scripts/make-feedback-city-visuals.py --cover (an illustration, assumed data).
 thumb: /assets/projects/feedback-city/00.jpg
 thumbw: 1200
 thumbh: 800

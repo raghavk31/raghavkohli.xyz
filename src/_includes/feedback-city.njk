@@ -10,9 +10,34 @@ layout: base.njk
     brings it along. -#}
 {%- set fc = feedbackCity -%}
 {%- set F = fc.figs -%}
+{#- One figure macro for every kind: an inline drawing (with an optional phone composition, `narrow`),
+    a sequence of small drawings (`seq`), a strip of workbench screenshots (`shots`) and a pair (`pair`) of
+    drawings, images or a printed output. One number and one caption per figure. -#}
+{%- macro cell(f) -%}
+{%- if f.img %}<div class="plate__img fc-cellimg"><img src="{{ f.img }}" width="{{ f.w }}" height="{{ f.h }}" loading="lazy" decoding="async" alt="{{ f.alt }}" /></div>
+{%- elif f.pre %}<pre class="fc-pre">{{ f.pre }}</pre>
+{%- else %}<div class="plate__img plate__svg fc-cellsvg" role="group" aria-label="{{ f.label }}">{{ f.inline | inlineSvg | safe }}</div>{% endif %}
+{%- endmacro -%}
 {%- macro fig(k) -%}
 {%- set f = F[k] -%}
-<figure class="plate fc-fig{% if f.narrow %} fc-fig--twin{% endif %}">
+{%- if f.kind == "seq" %}
+<figure class="plate fc-fig fc-seq{% if f.spread %} fc-spread{% endif %}" style="--cols:{{ f.cols }}">
+  <ol class="fc-seq__grid">{% for p in f.panels %}<li><div class="plate__svg fc-cellsvg">{{ p.svg | inlineSvg | safe }}</div><span class="fc-seq__l"><b>({{ loop.index }})</b> {{ p.label }}</span></li>{% endfor %}</ol>
+  <figcaption class="plate__cap"><span class="n">{{ fc.num(k) }}</span><span>{{ f.cap }} <span class="fc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "shots" %}
+<figure class="plate fc-fig fc-shots fc-spread">
+  <ol class="fc-shots__row" tabindex="0" aria-label="{{ fc.num(k) }}: {{ f.items.length }} screenshots, scroll sideways">{% for s in f.items %}<li><a href="{{ tool.href }}" target="_blank" rel="noopener"><img src="{{ s.src }}" width="{{ s.w }}" height="{{ s.h }}" loading="lazy" decoding="async" alt="Workbench screenshot: {{ s.label }}" /></a><span class="fc-seq__l"><b>({{ loop.index }})</b> {{ s.label }}</span></li>{% endfor %}</ol>
+  <span class="fc-shots__hint" aria-hidden="true">({{ f.items.length }} states · scroll sideways)</span>
+  <figcaption class="plate__cap"><span class="n">{{ fc.num(k) }}</span><span>{{ f.cap }} <span class="fc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- elif f.kind == "pair" %}
+<figure class="plate fc-fig fc-pair">
+  <div class="fc-pair__grid">{{ cell(f.a) }}{{ cell(f.b) }}</div>
+  <figcaption class="plate__cap"><span class="n">{{ fc.num(k) }}</span><span>{{ f.cap }} <span class="fc-src">{{ f.src }}</span></span></figcaption>
+</figure>
+{%- else %}
+<figure class="plate fc-fig{% if f.narrow %} fc-fig--twin{% endif %}{% if f.spread %} fc-spread{% endif %}"{% if f.minw %} style="--minw:{{ f.minw }}px"{% endif %}>
   {%- if f.narrow %}
   <div class="plate__img plate__svg fc-wide" role="group" aria-label="{{ fc.num(k) }}">{{ f.inline | inlineSvg | safe }}</div>
   <div class="plate__img plate__svg fc-narrow" role="group" aria-label="{{ fc.num(k) }}">{{ f.narrow | inlineSvg | safe }}</div>
@@ -21,6 +46,7 @@ layout: base.njk
   {%- endif %}
   <figcaption class="plate__cap"><span class="n">{{ fc.num(k) }}</span><span>{{ f.cap }} <span class="fc-src">{{ f.src }}</span></span></figcaption>
 </figure>
+{%- endif -%}
 {%- endmacro -%}
 {%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) -%}
 <article class="detail fc">
@@ -48,7 +74,7 @@ layout: base.njk
       <div class="fc-main">{{ fig("sequence") }}</div>
     </section>
     {% for c in fc.chapters %}
-    <section class="fc-entry{% if c.proposed %} fc-entry--proposed{% endif %}" id="ch-{{ c.n }}">
+    <section class="fc-entry{% if c.proposed %} fc-entry--proposed{% endif %}{% if c.spread %} fc-entry--spread{% endif %}" id="ch-{{ c.n }}">
       <aside class="fc-margin" aria-label="entry record">
         <span class="fc-no">(entry {{ c.n }})</span>
         <dl>
@@ -65,7 +91,7 @@ layout: base.njk
           {% for it in part.list %}<li><span class="fc-held__s">({{ it.s }})</span><span class="fc-held__t">{{ it.t }}</span><span class="fc-held__c">{{ it.c }}</span></li>{% endfor %}
         </ol>
         {% elif part.notes %}<p class="fc-notes">{{ part.notes }}</p>
-        {% elif part.bench %}<p class="fc-cta"><a class="fc-bench" href="{{ tool.href }}" target="_blank" rel="noopener">({{ part.bench }} &rarr;)</a></p>
+        {% elif part.bench %}<p class="fc-cta"><a class="fc-bench" href="{{ tool.href }}" target="_blank" rel="noopener"><span class="fc-bench__l">(live)</span><span class="fc-bench__t">Open the workbench &rarr;</span><span class="fc-bench__u">feedback-city-workbench.vercel.app · environments D and E · synthetic</span></a></p>
         {% else %}<div class="chap__body">{{ part.html | safe }}</div>{% endif %}
         {% endfor %}
       </div>
