@@ -1,0 +1,191 @@
+{#- fig.38 (illustrative): the city, the operating map and the network, stacked over the same ground. Generated
+    geometry, invented: not BSES's network, wards or divisions. c-delhi.js (RA_REG.geo) adds the plane buttons. -#}
+<div class="rd-geo" data-geo>
+<div class="ra-scroll">
+<svg viewBox="0 0 1000 640" class="ra-svg rd-geo__svg" role="img" aria-label="Illustrative drawing, not BSES's network. Three planes stacked over the same ground. Bottom, the city: districts, wards and colonies. Middle, the operating map: division, sub-divisional office, zone and pocket boundaries that cut across the wards. Top, the network: an EHV station feeding grid substations, 11 kV feeders out to distribution transformers, and low-tension lines to connections. Dashed lines drop from network nodes to the ground beneath them.">
+<text x="998" y="632" text-anchor="end" class="t-cap t-risk">(illustrative · not BSES's network)</text>
+<g class="rd-geo__p" data-plane="city">
+<polygon points="360,420 698,517.5 360,615 22,517.5" class="rd-geo__ground"/>
+<polygon points="360,435.6 393.8,445.4 360,455.1 326.2,445.4" class="rd-geo__colony"/>
+<polygon points="376.9,493.1 417.5,504.8 383.7,514.6 343.1,502.9" class="rd-geo__colony"/>
+<polygon points="569.6,499.9 613.5,512.6 579.7,522.4 535.8,509.7" class="rd-geo__colony"/>
+<polygon points="164,496.1 204.5,507.8 177.5,515.5 136.9,503.9" class="rd-geo__colony"/>
+<polygon points="224.8,546.8 268.7,559.4 238.3,568.2 194.4,555.5" class="rd-geo__colony"/>
+<polygon points="387,564.3 427.6,576 393.8,585.8 353.2,574" class="rd-geo__colony"/>
+<polygon points="468.2,466.8 502,476.6 474.9,484.4 441.1,474.6" class="rd-geo__colony"/>
+<polygon points="522.2,537 556,546.8 522.2,556.5 488.4,546.8" class="rd-geo__colony"/>
+<polyline points="265.4,447.3 373.5,474.6 461.4,507.8 606.7,543.8" class="rd-geo__ward"/>
+<polyline points="82.8,499.9 245.1,550.6 431,594.5" class="rd-geo__ward"/>
+<polyline points="461.4,449.3 380.3,476.6 262,502.9" class="rd-geo__ward"/>
+<polyline points="579.7,483.4 485.1,514.6 373.5,539" class="rd-geo__ward"/>
+<polyline points="278.9,513.6 194.4,532.1 143.7,552.6" class="rd-geo__ward"/>
+<polyline points="397.2,545.8 336.3,569.2 258.6,585.8" class="rd-geo__ward"/>
+<polyline points="164,476.6 241.7,493.1 278.9,517.5 370.1,534.1 417.5,559.4 495.2,576" class="rd-geo__district"/>
+<text x="183.0" y="462.8" class="t-cap rd-geo__name" text-anchor="end">(the city)</text>
+<text x="441.1" y="557.3" class="rd-geo__small">district</text>
+<text x="387.0" y="437.5" class="rd-geo__small">colony</text>
+<text x="420.8" y="492.1" class="rd-geo__small">ward</text>
+</g>
+<g class="rd-geo__p" data-plane="ops">
+<polygon points="360,230 698,327.5 360,425 22,327.5" class="rd-geo__ground"/>
+<polyline points="265.4,257.3 373.5,284.6 461.4,317.8 606.7,353.8" class="rd-geo__ghost"/>
+<polyline points="82.8,309.9 245.1,360.6 431,404.5" class="rd-geo__ghost"/>
+<polyline points="461.4,259.3 380.3,286.6 262,312.9" class="rd-geo__ghost"/>
+<polyline points="579.7,293.4 485.1,324.6 373.5,348.9" class="rd-geo__ghost"/>
+<polyline points="278.9,323.6 194.4,342.1 143.7,362.6" class="rd-geo__ghost"/>
+<polyline points="397.2,355.8 336.3,379.2 258.6,395.8" class="rd-geo__ghost"/>
+<polyline points="164,286.6 241.7,303.1 278.9,327.5 370.1,344.1 417.5,369.4 495.2,386" class="rd-geo__ghost"/>
+<polyline points="630.4,308 502,354.8" class="rd-geo__pocket"/>
+<polyline points="207.9,273.9 268.7,295.3" class="rd-geo__pocket"/>
+<polyline points="187.6,338.2 278.9,374.3" class="rd-geo__pocket"/>
+<polyline points="454.6,374.3 488.4,387.9" class="rd-geo__pocket"/>
+<polyline points="360,317.8 251.8,335.3" class="rd-geo__pocket"/>
+<polyline points="360,317.8 562.8,288.5" class="rd-geo__zone"/>
+<polyline points="449.2,340.8 292.4,405.5" class="rd-geo__zone"/>
+<polyline points="201.1,310.9 309.3,355.8" class="rd-geo__zone"/>
+<polyline points="360,317.8 556,368.4" class="rd-geo__sdo"/>
+<polyline points="334,280.4 201.1,310.9 116.6,354.8" class="rd-geo__sdo"/>
+<polyline points="309.3,244.6 360,317.8 258.6,395.8" class="rd-geo__division"/>
+<text x="183.0" y="272.8" class="t-cap rd-geo__name" text-anchor="end">(the operating map)</text>
+<text x="336.3" y="246.4" class="rd-geo__small rd-geo__opsl">division</text>
+<text x="495.2" y="344.9" class="rd-geo__small rd-geo__opsl">SDO</text>
+<text x="516.1" y="293.4" class="rd-geo__small rd-geo__opsl">zone</text>
+<text x="587.1" y="329.4" class="rd-geo__small rd-geo__opsl">pocket</text>
+</g>
+<g class="rd-geo__p" data-plane="net">
+<polygon points="360,40 698,137.5 360,235 22,137.5" class="rd-geo__ground"/>
+<polyline points="522.2,110.2 525.6,117" class="rd-geo__lt"/>
+<circle cx="525.6" cy="117" r="1.6" class="rd-geo__con"/>
+<polyline points="522.2,110.2 495.2,112.1" class="rd-geo__lt"/>
+<circle cx="495.2" cy="112.1" r="1.6" class="rd-geo__con"/>
+<polyline points="522.2,110.2 549.3,110.2" class="rd-geo__lt"/>
+<circle cx="549.3" cy="110.2" r="1.6" class="rd-geo__con"/>
+<polyline points="620.3,130.7 627,138.5" class="rd-geo__lt"/>
+<circle cx="627" cy="138.5" r="1.6" class="rd-geo__con"/>
+<polyline points="620.3,130.7 593.2,132.6" class="rd-geo__lt"/>
+<circle cx="593.2" cy="132.6" r="1.6" class="rd-geo__con"/>
+<polyline points="620.3,130.7 644.6,129.9" class="rd-geo__lt"/>
+<circle cx="644.6" cy="129.9" r="1.6" class="rd-geo__con"/>
+<polyline points="420.8,120 427.6,127.8" class="rd-geo__lt"/>
+<circle cx="427.6" cy="127.8" r="1.6" class="rd-geo__con"/>
+<polyline points="420.8,120 395.8,122.5" class="rd-geo__lt"/>
+<circle cx="395.8" cy="122.5" r="1.6" class="rd-geo__con"/>
+<polyline points="420.8,120 447.9,120" class="rd-geo__lt"/>
+<circle cx="447.9" cy="120" r="1.6" class="rd-geo__con"/>
+<polyline points="157.2,137.5 160.6,144.3" class="rd-geo__lt"/>
+<circle cx="160.6" cy="144.3" r="1.6" class="rd-geo__con"/>
+<polyline points="157.2,137.5 130.2,139.4" class="rd-geo__lt"/>
+<circle cx="130.2" cy="139.4" r="1.6" class="rd-geo__con"/>
+<polyline points="157.2,137.5 184.2,137.5" class="rd-geo__lt"/>
+<circle cx="184.2" cy="137.5" r="1.6" class="rd-geo__con"/>
+<polyline points="89.6,147.3 96.4,155.1" class="rd-geo__lt"/>
+<circle cx="96.4" cy="155.1" r="1.6" class="rd-geo__con"/>
+<polyline points="89.6,147.3 113.9,146.5" class="rd-geo__lt"/>
+<circle cx="113.9" cy="146.5" r="1.6" class="rd-geo__con"/>
+<polyline points="248.5,159.9 255.2,167.7" class="rd-geo__lt"/>
+<circle cx="255.2" cy="167.7" r="1.6" class="rd-geo__con"/>
+<polyline points="248.5,159.9 223.4,162.5" class="rd-geo__lt"/>
+<circle cx="223.4" cy="162.5" r="1.6" class="rd-geo__con"/>
+<polyline points="248.5,159.9 275.5,159.9" class="rd-geo__lt"/>
+<circle cx="275.5" cy="159.9" r="1.6" class="rd-geo__con"/>
+<polyline points="258.6,186.3 262,193.1" class="rd-geo__lt"/>
+<circle cx="262" cy="193.1" r="1.6" class="rd-geo__con"/>
+<polyline points="258.6,186.3 231.6,188.2" class="rd-geo__lt"/>
+<circle cx="231.6" cy="188.2" r="1.6" class="rd-geo__con"/>
+<polyline points="258.6,186.3 285.6,186.3" class="rd-geo__lt"/>
+<circle cx="285.6" cy="186.3" r="1.6" class="rd-geo__con"/>
+<polyline points="522.2,164.8 529,172.6" class="rd-geo__lt"/>
+<circle cx="529" cy="172.6" r="1.6" class="rd-geo__con"/>
+<polyline points="522.2,164.8 495.2,166.8" class="rd-geo__lt"/>
+<circle cx="495.2" cy="166.8" r="1.6" class="rd-geo__con"/>
+<polyline points="522.2,164.8 546.6,164" class="rd-geo__lt"/>
+<circle cx="546.6" cy="164" r="1.6" class="rd-geo__con"/>
+<polyline points="583.1,162.8 558.1,165.4" class="rd-geo__lt"/>
+<circle cx="558.1" cy="165.4" r="1.6" class="rd-geo__con"/>
+<polyline points="400.6,184.3 403.9,191.1" class="rd-geo__lt"/>
+<circle cx="403.9" cy="191.1" r="1.6" class="rd-geo__con"/>
+<polyline points="400.6,184.3 373.5,186.3" class="rd-geo__lt"/>
+<circle cx="373.5" cy="186.3" r="1.6" class="rd-geo__con"/>
+<polyline points="400.6,184.3 427.6,184.3" class="rd-geo__lt"/>
+<circle cx="427.6" cy="184.3" r="1.6" class="rd-geo__con"/>
+<polyline points="376.9,210.6 383.7,218.4" class="rd-geo__lt"/>
+<circle cx="383.7" cy="218.4" r="1.6" class="rd-geo__con"/>
+<polyline points="376.9,210.6 349.9,212.6" class="rd-geo__lt"/>
+<circle cx="349.9" cy="212.6" r="1.6" class="rd-geo__con"/>
+<polyline points="376.9,210.6 401.2,209.8" class="rd-geo__lt"/>
+<circle cx="401.2" cy="209.8" r="1.6" class="rd-geo__con"/>
+<polyline points="360,160.9 366.8,168.7" class="rd-geo__lt"/>
+<circle cx="366.8" cy="168.7" r="1.6" class="rd-geo__con"/>
+<polyline points="360,160.9 335,163.4" class="rd-geo__lt"/>
+<circle cx="335" cy="163.4" r="1.6" class="rd-geo__con"/>
+<polyline points="360,160.9 387,160.9" class="rd-geo__lt"/>
+<circle cx="387" cy="160.9" r="1.6" class="rd-geo__con"/>
+<polyline points="441.1,98.5 522.2,110.2 620.3,130.7" class="rd-geo__feeder"/>
+<polyline points="441.1,98.5 420.8,120" class="rd-geo__feeder"/>
+<polyline points="251.8,129.7 157.2,137.5 89.6,147.3" class="rd-geo__feeder"/>
+<polyline points="251.8,129.7 248.5,159.9 258.6,186.3" class="rd-geo__feeder"/>
+<polyline points="441.1,157 522.2,164.8 583.1,162.8" class="rd-geo__feeder"/>
+<polyline points="441.1,157 400.6,184.3 376.9,210.6" class="rd-geo__feeder"/>
+<polyline points="441.1,157 360,160.9" class="rd-geo__feeder"/>
+<polyline points="343.1,74.1 441.1,98.5" class="rd-geo__ehvline"/>
+<polyline points="343.1,74.1 251.8,129.7" class="rd-geo__ehvline"/>
+<polyline points="343.1,74.1 441.1,157" class="rd-geo__ehvline"/>
+<circle cx="522.2" cy="110.2" r="3" class="rd-geo__dt"/>
+<circle cx="620.3" cy="130.7" r="3" class="rd-geo__dt"/>
+<circle cx="420.8" cy="120" r="3" class="rd-geo__dt"/>
+<circle cx="157.2" cy="137.5" r="3" class="rd-geo__dt"/>
+<circle cx="89.6" cy="147.3" r="3" class="rd-geo__dt"/>
+<circle cx="248.5" cy="159.9" r="3" class="rd-geo__dt"/>
+<circle cx="258.6" cy="186.3" r="3" class="rd-geo__dt"/>
+<circle cx="522.2" cy="164.8" r="3" class="rd-geo__dt"/>
+<circle cx="583.1" cy="162.8" r="3" class="rd-geo__dt"/>
+<circle cx="400.6" cy="184.3" r="3" class="rd-geo__dt"/>
+<circle cx="376.9" cy="210.6" r="3" class="rd-geo__dt"/>
+<circle cx="360" cy="160.9" r="3" class="rd-geo__dt"/>
+<polygon points="441.1,94.2 456,98.5 441.1,102.8 426.2,98.5" class="rd-geo__gss"/>
+<polygon points="251.8,125.4 266.7,129.7 251.8,134 237,129.7" class="rd-geo__gss"/>
+<polygon points="441.1,152.7 456,157 441.1,161.3 426.2,157" class="rd-geo__gss"/>
+<polygon points="343.1,67.5 366.1,74.1 343.1,80.8 320.1,74.1" class="rd-geo__ehv"/>
+<text x="183.0" y="82.8" class="t-cap rd-geo__name" text-anchor="end">(the network)</text>
+<text x="372" y="74" class="rd-geo__small">EHV</text>
+<text x="462" y="150" class="rd-geo__small">grid substation</text>
+<text x="560" y="100" class="rd-geo__small">11 kV feeder</text>
+</g>
+<g class="rd-geo__drops" data-plane="drops">
+<line x1="343.1" y1="74.1" x2="343.1" y2="454.1" class="rd-geo__drop"/>
+<circle cx="343.1" cy="454.1" r="3.2" class="rd-geo__foot"/>
+<line x1="251.8" y1="129.7" x2="251.8" y2="509.7" class="rd-geo__drop"/>
+<circle cx="251.8" cy="509.7" r="3.2" class="rd-geo__foot"/>
+<line x1="441.1" y1="157" x2="441.1" y2="537" class="rd-geo__drop"/>
+<circle cx="441.1" cy="537" r="3.2" class="rd-geo__foot"/>
+<line x1="248.5" y1="159.9" x2="248.5" y2="539.9" class="rd-geo__drop"/>
+<circle cx="248.5" cy="539.9" r="3.2" class="rd-geo__foot"/>
+</g>
+<g class="rd-geo__legend">
+<text x="740" y="54" class="t-cap">(the network) · power flows down the list</text>
+<rect x="742" y="68" width="12" height="12" class="rd-geo__ehv"/><text x="764" y="78">EHV station <tspan class="t-mute">66/220 kV</tspan></text>
+<path d="M748,81v7" class="s-line"/>
+<rect x="743.5" y="91.5" width="9" height="9" class="rd-geo__gss"/><text x="764" y="100">grid substation <tspan class="t-mute">66/11 or 33/11 kV</tspan></text>
+<path d="M748,103v7" class="s-line"/>
+<line x1="740" x2="756" y1="118" y2="118" class="rd-geo__feeder"/><text x="764" y="122">11 kV feeder</text>
+<path d="M748,125v7" class="s-line"/>
+<circle cx="748" cy="140" r="3" class="rd-geo__dt"/><text x="764" y="144">distribution transformer</text>
+<path d="M748,147v7" class="s-line"/>
+<line x1="740" x2="756" y1="162" y2="162" class="rd-geo__lt"/><text x="764" y="166">low-tension line</text>
+<path d="M748,169v7" class="s-line"/>
+<circle cx="748" cy="184" r="1.8" class="rd-geo__con"/><text x="764" y="188">connections · consumers</text>
+<text x="740" y="270" class="t-cap">(the operating map) · how the utility runs it</text>
+<line x1="740" x2="756" y1="290" y2="290" class="rd-geo__division"/><text x="764" y="294">division</text>
+<line x1="740" x2="756" y1="312" y2="312" class="rd-geo__sdo"/><text x="764" y="316">sub-divisional office (SDO)</text>
+<line x1="740" x2="756" y1="334" y2="334" class="rd-geo__zone"/><text x="764" y="338">zone</text>
+<line x1="740" x2="756" y1="356" y2="356" class="rd-geo__pocket"/><text x="764" y="360">pocket</text>
+<text x="740" y="386" class="rd-geo__small t-mute">do not follow ward boundaries</text>
+<text x="740" y="460" class="t-cap">(the city) · how the city is mapped</text>
+<line x1="740" x2="756" y1="480" y2="480" class="rd-geo__district"/><text x="764" y="484">district</text>
+<line x1="740" x2="756" y1="502" y2="502" class="rd-geo__ward"/><text x="764" y="506">ward</text>
+<rect x="742" y="518" width="12" height="10" class="rd-geo__colony"/><text x="764" y="528">colony</text>
+<line x1="740" x2="756" y1="552" y2="552" class="rd-geo__drop"/><text x="764" y="556">a network node, over the ground it stands on</text>
+</g>
+</svg>
+</div>
+</div>

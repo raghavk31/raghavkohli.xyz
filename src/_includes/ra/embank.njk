@@ -1,0 +1,100 @@
+{#- fig.22 · the embankment, as a cross-section. Illustrative only: no levels were measured. Three states share one
+    drawing; without script the "with the embankment" state shows, with the terrain-only water line dashed across the
+    field. RA_REG.embank (c-bahraich.js) adds the three buttons and cross-fades between [data-st] groups.
+    Levels (y): river bed 340 · field 290 · crest 175 · river in flood 205. -#}
+<div class="ra-btns rab-emb__btns" data-btns role="group" aria-label="what the drawing shows"></div>
+<div class="ra-scroll">
+<svg class="ra-svg rab-emb" viewBox="0 0 1000 380" role="img" aria-labelledby="rab-emb-t" data-svg>
+  <title id="rab-emb-t">Illustrative cross-section, not to scale and not a model of Nandwal. On the left, the river in flood; then a stone-pitched embankment; behind it low farmland with two kuccha houses and a hand pump; the ground rises on the right to the village. A score built from terrain alone extends the river's level across the low ground and reads it as high risk. With the embankment, the water is held at the bank and the field behind is protected while it holds. If the bank is overtopped or fails, the water reaches the field again: protection depends on its condition.</title>
+  <defs>
+    <pattern id="rab-earth" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="s-line" stroke-width="1"/></pattern>
+    <pattern id="rab-fill" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r=".7" class="f-ink" opacity=".35"/></pattern>
+    <pattern id="rab-stone" width="12" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-62.5)"><path d="M0,.5 H12 M0,4.5 H12 M3,.5 V4.5 M9,4.5 V8.5" class="s-ink" stroke-width=".8"/></pattern>
+    <pattern id="rab-thatch" width="4" height="4" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="4" y2="0" class="s-ink" stroke-width=".6"/></pattern>
+    <marker id="rab-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ra-water)"/></marker>
+  </defs>
+
+  {#- the ground, cut -#}
+  <polygon points="0,340 200,340 250,300 450,292 720,290 850,200 1000,190 1000,380 0,380" fill="url(#rab-earth)"/>
+  <polyline points="0,340 200,340 250,300 450,292 720,290 850,200 1000,190" class="s-ink" stroke-width="1.5"/>
+
+  {#- what stands on it: crop, two kuccha houses, a hand pump; brick houses and a tree on the higher ground -#}
+  <g class="rab-emb__crop s-ink" stroke-width=".8">
+    {%- for x in range(462, 500, 6) %}<line x1="{{ x }}" y1="291.5" x2="{{ x + 2 }}" y2="282"/>{% endfor %}
+    {%- for x in range(624, 656, 6) %}<line x1="{{ x }}" y1="290.5" x2="{{ x + 2 }}" y2="281"/>{% endfor %}
+    {%- for x in range(694, 716, 6) %}<line x1="{{ x }}" y1="290" x2="{{ x + 2 }}" y2="281"/>{% endfor %}
+  </g>
+  {%- for hx in [520, 580] %}
+  <g class="rab-emb__hut">
+    <rect x="{{ hx - 17 }}" y="267" width="34" height="24" class="f-paper s-ink"/>
+    <rect x="{{ hx - 4 }}" y="277" width="8" height="14" class="s-ink" stroke-width=".8"/>
+    <polygon points="{{ hx - 23 }},269 {{ hx }},250 {{ hx + 23 }},269" fill="url(#rab-thatch)" style="stroke:var(--ink)"/>
+  </g>
+  {%- endfor %}
+  <g class="s-ink" stroke-width="1.2">
+    <line x1="670" y1="290" x2="670" y2="266"/><rect x="666" y="262" width="8" height="8" class="f-paper"/>
+    <line x1="674" y1="264" x2="690" y2="256"/><line x1="666" y1="271" x2="659" y2="274"/>
+  </g>
+  <g class="s-ink">
+    <rect x="868" y="166" width="40" height="32" class="f-paper"/><line x1="868" y1="174" x2="908" y2="174" stroke-width=".8"/>
+    <rect x="924" y="160" width="40" height="34" class="f-paper"/><line x1="924" y1="168" x2="964" y2="168" stroke-width=".8"/>
+    <line x1="830" y1="214" x2="830" y2="192"/><circle cx="830" cy="180" r="14" class="f-paper"/>
+  </g>
+
+  {#- state 1 · what the score reads: the river's level carried across the low ground; the bank not in it -#}
+  <g class="rab-st is-off" data-st="score" aria-hidden="true">
+    <polygon points="0,205 842.8,205 720,290 450,292 250,300 200,340 0,340" class="f-water2" opacity=".85"/>
+    <line x1="0" y1="205" x2="842.8" y2="205" class="s-water" stroke-width="1.5"/>
+    <polygon points="250,300 315,175 385,175 450,292" class="rab-emb__ghost"/>
+    <polyline points="452,292 720,290 842.8,205" class="s-risk" stroke-width="4"/>
+    {%- for hx in [520, 580] %}<rect x="{{ hx - 17 }}" y="267" width="34" height="24" class="s-risk" stroke-width="1.5"/>{% endfor %}
+    <text x="394" y="166" class="t-cap t-risk rab-mx">(not in the score)</text>
+    <text x="640" y="104" text-anchor="middle" class="rab-emb__say t-risk rab-mx">low ground near water → high risk</text>
+    <text x="640" y="124" text-anchor="middle" class="t-cap rab-mx">(what the score reads: terrain only)</text>
+  </g>
+
+  {#- state 2 · with the embankment (the default): the river held at the bank, the field dry -#}
+  <g class="rab-st" data-st="bank">
+    <polygon points="0,205 299.4,205 250,300 200,340 0,340" class="f-water2"/>
+    <line x1="0" y1="205" x2="299.4" y2="205" class="s-water" stroke-width="1.5"/>
+    <polygon points="250,300 315,175 385,175 450,292" class="f-paper"/>
+    <polygon points="250,300 315,175 385,175 450,292" fill="url(#rab-fill)" style="stroke:var(--ink)" stroke-width="1.5"/>
+    <polygon points="250,300 315,175 331,175 266,300" fill="url(#rab-stone)" style="stroke:var(--ink)"/>
+    <line x1="401.7" y1="205" x2="842.8" y2="205" class="s-water" stroke-dasharray="5 4"/>
+    <text x="790" y="198" text-anchor="end" class="t-cap rab-emb__w rab-mx">(the level a terrain-only score assumes)</text>
+    <text x="640" y="104" text-anchor="middle" class="rab-emb__say rab-mx">protected while it holds</text>
+    <text x="640" y="124" text-anchor="middle" class="t-cap rab-mx">(with the embankment)</text>
+  </g>
+
+  {#- state 3 · overtopped or failed: a breach in the crest, the water back in the field -#}
+  <g class="rab-st is-off" data-st="fail" aria-hidden="true">
+    <polygon points="0,205 299.4,205 250,300 200,340 0,340" class="f-water2"/>
+    <line x1="0" y1="205" x2="299.4" y2="205" class="s-water" stroke-width="1.5"/>
+    <line x1="0" y1="165" x2="318" y2="165" class="s-water" stroke-dasharray="5 4"/>
+    <text x="20" y="158" class="t-cap rab-emb__w rab-mx">(or the river rises over the crest)</text>
+    <polygon points="250,300 315,175 340,175 350,232 362,232 372,175 385,175 450,292" class="f-paper"/>
+    <polygon points="250,300 315,175 340,175 350,232 362,232 372,175 385,175 450,292" fill="url(#rab-fill)" style="stroke:var(--ink)" stroke-width="1.5"/>
+    <polygon points="250,300 315,175 331,175 266,300" fill="url(#rab-stone)" style="stroke:var(--ink)"/>
+    <polygon points="345.3,205 366.7,205 362,232 350,232" class="f-water2"/>
+    <path d="M364,214 C398,218 420,248 440,280" class="s-water" stroke-width="2.5" marker-end="url(#rab-ahe)"/>
+    <polygon points="433.4,262 760.4,262 720,290 450,292" class="f-water2" opacity=".85"/>
+    <line x1="433.4" y1="262" x2="760.4" y2="262" class="s-water" stroke-width="1.5"/>
+    <text x="356" y="164" text-anchor="middle" class="t-cap rab-mx">(a breach)</text>
+    <text x="640" y="104" text-anchor="middle" class="rab-emb__say rab-mx">protection depends on its condition</text>
+    <text x="640" y="124" text-anchor="middle" class="t-cap rab-mx">(if it is overtopped or fails)</text>
+  </g>
+
+  {#- names of things, over everything -#}
+  <g class="rab-emb__lbl">
+    <text x="40" y="275" class="t-cap rab-emb__w rab-m-river">river</text>
+    <text x="300" y="132" text-anchor="end" class="t-cap rab-m-bank">embankment,</text>
+    <text x="300" y="146" text-anchor="end" class="t-cap rab-mx">stone-pitched</text>
+    <line x1="303" y1="142" x2="318" y2="168" class="s-ink" stroke-width=".8"/>
+    <text x="550" y="240" text-anchor="middle" class="t-cap">kuccha houses</text>
+    <text x="694" y="254" class="t-cap rab-mx">hand pump</text>
+    <text x="585" y="318" text-anchor="middle" class="t-cap rab-halo rab-mx">low farmland</text>
+    <text x="916" y="148" text-anchor="middle" class="t-cap rab-m-village">village, on higher ground</text>
+  </g>
+</svg>
+</div>
+<p class="rab-emb__now" data-now aria-live="polite"></p>

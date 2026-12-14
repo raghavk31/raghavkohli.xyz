@@ -752,6 +752,14 @@
     window.addEventListener("keydown", function (e) {
       if (!lb.classList.contains("open")) return;
       if (e.key === "Escape") { e.stopPropagation(); closeLightbox(); }
+      else if (e.key === "Tab") {
+        // keep Tab inside the open lightbox (close, prev, next)
+        var f = Array.prototype.filter.call(lb.querySelectorAll("button"), function (el) { return el.getClientRects().length && getComputedStyle(el).display !== "none"; });
+        if (!f.length) return;
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault(); e.stopPropagation();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
       else if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
     }, true);
@@ -815,9 +823,12 @@
     showLightbox(i);
     document.body.classList.add("lb-open");
     lb.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(function () { requestAnimationFrame(function () { lb.classList.add("open"); }); });
+    // focus moves in once the lightbox is visible (a hidden button cannot take it)
     var closeBtn = lb.querySelector(".lb__nav");
-    if (closeBtn) closeBtn.focus({ preventScroll: true });
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      lb.classList.add("open");
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }); });
   }
   function closeLightbox() {
     if (!lb || !lb.classList.contains("open")) return;
@@ -826,6 +837,15 @@
     lb.setAttribute("aria-hidden", "true");
     if (lbLastFocus && lbLastFocus.focus) { try { lbLastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
+
+  /* (early work) on the homepage (2026-12-14): each small picture opens the lightbox on a few pictures from
+     its page (data-ew, from homeGallery.js `early`), the project's name beside each caption */
+  document.querySelectorAll("[data-ew]").forEach(function (b) {
+    var pics; try { pics = JSON.parse(b.getAttribute("data-ew")); } catch (e) { return; }
+    var title = b.getAttribute("data-ew-title") || "";
+    var items = pics.map(function (p) { return { src: p.src, w: p.w, h: p.h, alt: title + ": " + p.t, n: title, t: p.t }; });
+    b.addEventListener("click", function () { openLightbox(items, 0, b); });
+  });
 
   /* ---------- city carousel — one spread at full width; the ledger beside the text is its index ----------
      Prev / next links, the fifteen-segment rule and the ledger rows all turn to a city; arrow keys

@@ -1,0 +1,64 @@
+{#- fig.27 · the proposed operating model (FS §3.8, §3.9, §5.4). Not an existing network. Tiers from the text: a few
+    operate it, a few more carry what it says, everyone else contributes. Left, information going down; right, what the
+    village tells the system, going up. RA_REG.network adds a toggle that lights one direction. -#}
+{%- set ops = ["Panchayat secretary", "Rozgar Sevak", "Pradhan"] -%}
+{%- set car = ["ASHA and ANM", "disaster teacher", "Aapda Mitra", "ration shop"] -%}
+{%- set down = ["SMS alert", "printed pamphlet", "spoken warning", "map on the panchayat wall"] -%}
+{%- set up = ["photographs of damage", "where the water stands", "corrections: the embankment", "wildlife sightings"] -%}
+<div class="ra-btns rab-net__btns" data-btns role="group" aria-label="which direction to show"></div>
+<div class="ra-scroll">
+<svg class="ra-svg rab-net" viewBox="0 0 1000 440" role="img" aria-labelledby="rab-net-t" data-svg>
+  <title id="rab-net-t">Proposed operating model, not an existing network. The platform at the top. Below it the people who would operate it: the Panchayat secretary, the Rozgar Sevak and the Pradhan. Below them the people who carry what it says: ASHA and ANM workers, the disaster teacher, Aapda Mitra volunteers and the ration shop. At the bottom, households. Information goes down by SMS alert, printed pamphlet, spoken warning and a map on the panchayat wall. Observations come up: photographs of damage, where the water stands, corrections such as the embankment, and wildlife sightings.</title>
+  <defs>
+    <marker id="rab-nah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ink)"/></marker>
+    <marker id="rab-nahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--ra-water)"/></marker>
+  </defs>
+
+  {#- structure: who sits under whom -#}
+  <path d="M500,76 V136 M500,172 V236 M500,272 V336" class="s-line"/>
+
+  {#- the platform -#}
+  <rect x="420" y="36" width="160" height="40" class="f-ink"/>
+  <text x="500" y="61" text-anchor="middle" class="rab-net__sys">the platform</text>
+
+  {#- operators -#}
+  <text x="260" y="128" class="t-cap">(operate it)</text>
+  {%- for o in ops %}
+  <rect x="{{ 265 + loop.index0 * 160 }}" y="136" width="150" height="36" class="f-paper s-ink"/>
+  <text x="{{ 340 + loop.index0 * 160 }}" y="158" text-anchor="middle">{{ o }}</text>
+  {%- endfor %}
+
+  {#- carriers -#}
+  <text x="260" y="228" class="t-cap">(carry what it says)</text>
+  {%- for c in car %}
+  <rect x="{{ 260 + loop.index0 * 122 }}" y="236" width="112" height="36" class="f-paper s-ink"/>
+  <text x="{{ 316 + loop.index0 * 122 }}" y="258" text-anchor="middle">{{ c }}</text>
+  {%- endfor %}
+
+  {#- households -#}
+  <text x="260" y="328" class="t-cap">(contribute to it)</text>
+  <rect x="260" y="336" width="480" height="40" class="f-paper2 s-ink"/>
+  <text x="500" y="361" text-anchor="middle">households</text>
+
+  {#- information down -#}
+  <g class="rab-net__dir" data-dir="down">
+    <text x="232" y="28" text-anchor="middle" class="t-cap">(information down)</text>
+    <path d="M420,56 H232 V356 H256" class="s-ink" stroke-width="1.5" marker-end="url(#rab-nah)"/>
+    {%- for d in down %}
+    <line x1="227" x2="237" y1="{{ 120 + loop.index0 * 60 }}" y2="{{ 120 + loop.index0 * 60 }}" class="s-ink"/>
+    <text x="220" y="{{ 124 + loop.index0 * 60 }}" text-anchor="end">{{ d }}</text>
+    {%- endfor %}
+  </g>
+
+  {#- observations up -#}
+  <g class="rab-net__dir rab-net__dir--up" data-dir="up">
+    <text x="768" y="28" text-anchor="middle" class="t-cap rab-net__w">(observations up)</text>
+    <path d="M742,356 H768 V56 H584" class="s-water" stroke-width="1.5" marker-end="url(#rab-nahw)"/>
+    {%- for u in up %}
+    <line x1="763" x2="773" y1="{{ 120 + loop.index0 * 60 }}" y2="{{ 120 + loop.index0 * 60 }}" class="s-water"/>
+    <text x="780" y="{{ 124 + loop.index0 * 60 }}" class="rab-net__w">{{ u }}</text>
+    {%- endfor %}
+  </g>
+
+</svg>
+</div>
