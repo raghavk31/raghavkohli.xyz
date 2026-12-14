@@ -46,41 +46,37 @@ def svg(w, h, body, label):
 
 # ---------- Solar City ----------
 def census(src):
-    cells = rows(src / "data/census/grid.csv")
-    objs = [o for o in rows(src / "data/labels/census_objects.csv") if o["object"] == "pv"]
-    splits = {r["tile_id"]: r["parts"] for r in rows(src / "data/labels/groups_splits.csv")}
-    groups = defaultdict(list)
-    for o in objs:
-        groups[o["group"] or o["object_id"]].append((float(o["easting"]), float(o["northing"])))
-    pts = []
-    for g, ms in groups.items():
-        if g in splits:   # one roof, two installations: the marks split in his recorded order
-            for part in splits[g].split(";"):
-                a, b = (int(x) for x in part.split("-"))
-                sub = ms[a - 1:b]
-                pts.append((sum(p[0] for p in sub) / len(sub), sum(p[1] for p in sub) / len(sub)))
-        else:
-            pts.append((sum(p[0] for p in ms) / len(ms), sum(p[1] for p in ms) / len(ms)))
-    x0 = min(float(c["core_minx"]) for c in cells); x1 = max(float(c["core_maxx"]) for c in cells)
-    y0 = min(float(c["core_miny"]) for c in cells); y1 = max(float(c["core_maxy"]) for c in cells)
-    W = 680; s = (W - 40) / (x1 - x0); H = round((y1 - y0) * s + 70)
-    X = lambda e: 20 + (e - x0) * s
-    Y = lambda n: 20 + (y1 - n) * s
+    # 15 Dec 2026: drawn from the PUBLIC cell-level census only (solar-city-public data/public_labels/
+    # census_cells.csv), each 40 m cell shaded by its count. The earlier version placed a dot at each
+    # installation's own census position, finer than the 40 m cells the data may leave the project at.
+    pub = Path(src).parent / "solar-city-public"
+    cells = rows(pub / "data/public_labels/census_cells.csv")
+    r0 = min(int(c["row"]) for c in cells); r1 = max(int(c["row"]) for c in cells)
+    c0 = min(int(c["col"]) for c in cells); c1 = max(int(c["col"]) for c in cells)
+    W = 680; s = (W - 40) / (c1 - c0 + 1); H = round((r1 - r0 + 1) * s + 70)
+    X = lambda c: 20 + (c - c0) * s
+    Y = lambda r: 20 + (r - r0) * s
     b = []
-    # every cell as one path (a square each), so 1,053 cells stay a few kilobytes
-    cw = f"{40 * s:.1f}"
-    d = "".join(f'M{X(float(c["core_minx"])):.1f} {Y(float(c["core_maxy"])):.1f}h{cw}v{cw}h-{cw}z' for c in cells)
+    cw = f"{s:.1f}"
+    d = "".join(f'M{X(int(c["col"])):.1f} {Y(int(c["row"])):.1f}h{cw}v{cw}h-{cw}z' for c in cells)
     b.append(f'<path d="{d}" style="fill:none;stroke:var(--line);stroke-width:1"/>')
-    for e, n in pts:
-        b.append(f'<circle cx="{X(e):.1f}" cy="{Y(n):.1f}" r="3" style="{INK}"/>')
-    # a 200 m scale bar, bottom left
+    n_pv = 0
+    for k, op in ((1, 0.35), (2, 0.65), (3, 1.0)):
+        sel = [c for c in cells if (min(int(c["pv_installations"]), 3) == k)]
+        n_pv += sum(int(c["pv_installations"]) for c in sel)
+        d = "".join(f'M{X(int(c["col"])):.1f} {Y(int(c["row"])):.1f}h{cw}v{cw}h-{cw}z' for c in sel)
+        if d:
+            b.append(f'<path d="{d}" style="fill:var(--ink);fill-opacity:{op};stroke:none"/>')
     sx, sy = 20, H - 18
-    b.append(f'<rect x="{sx}" y="{sy}" width="{200 * s:.1f}" height="2" style="{INK}"/>')
+    b.append(f'<rect x="{sx}" y="{sy}" width="{5 * s:.1f}" height="2" style="{INK}"/>')
     b.append(f'<text x="{sx}" y="{sy - 8}" style="{MONO};{MUTE}">200 m</text>')
-    b.append(f'<circle cx="{sx + 200 * s + 30:.1f}" cy="{sy - 4}" r="3" style="{INK}"/>'
-             f'<text x="{sx + 200 * s + 42:.1f}" y="{sy}" style="{MONO};{MUTE}">a PV installation ({len(pts)})</text>')
-    assert len(cells) == 1053 and len(pts) == 63, (len(cells), len(pts))
-    return svg(W, H, "".join(b), f"Census grid of {len(cells)} cells in Singh Nagar with {len(pts)} PV installations marked")
+    lx = sx + 5 * s + 30
+    for i, (lab, op) in enumerate((("1", 0.35), ("2", 0.65), ("3+", 1.0))):
+        b.append(f'<rect x="{lx + i * 46:.1f}" y="{sy - 12}" width="12" height="12" style="fill:var(--ink);fill-opacity:{op}"/>'
+                 f'<text x="{lx + i * 46 + 17:.1f}" y="{sy}" style="{MONO};{MUTE}">{lab}</text>')
+    b.append(f'<text x="{lx + 150:.1f}" y="{sy}" style="{MONO};{MUTE}">PV installations in a 40 m cell ({n_pv} in all)</text>')
+    assert len(cells) == 1053 and n_pv == 63, (len(cells), n_pv)
+    return svg(W, H, "".join(b), f"Census grid of {len(cells)} cells of 40 m in Singh Nagar, each shaded by the number of PV installations counted in it, {n_pv} in all")
 
 
 def f1(src):
