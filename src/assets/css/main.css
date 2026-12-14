@@ -1766,12 +1766,12 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(-
 }
 
 /* (early work), 2026-12-14: a small archive after the groups, not a group of its own (the second of three
-   arrangements tried, his choice). One strip, the three pictures at a shared height across about two cards'
-   width, a name and place · year under each in the caption size; no number, note or hover question. Each
+   arrangements tried, his choice). One strip, the pictures at a shared height, two columns of twelve for each
+   (--k), a name and place · year under each in the caption size; no number, note or hover question. Each
    opens the lightbox (main.js [data-ew]). The same rule and label as a group's, a little more air above. */
 .ew{grid-column:1 / -1;margin-top:calc(var(--sec) - var(--row) + 21px);}
 .ew__h{display:block;padding-top:10.5px;border-top:1px solid var(--line);margin-bottom:21px;}
-.ew__list{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start;gap:14px;width:calc((100% - 11 * 21px) / 12 * 6 + 5 * 21px);}
+.ew__list{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start;gap:14px;width:calc((100% - 11 * 21px) / 12 * var(--k,6) + (var(--k,6) - 1) * 21px);}
 .ew__it{flex:var(--r) 1 0;min-width:0;}
 .ew__open{display:flex;flex-direction:column;width:100%;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in;}
 .ew__pic{display:block;background:var(--paper);}
@@ -1783,7 +1783,7 @@ body.set-on .pin { opacity: .14; pointer-events: none; transition: opacity var(-
 .ew__open:focus-visible{outline:none;}
 .ew__open:focus-visible .ew__pic{outline:1.5px solid var(--ink);outline-offset:4px;}
 .gal.filtering .ew,.gal.peek .ew{opacity:.3;transition:opacity var(--dur) ease;}
-@media(max-width:1179px){ .ew__list{width:calc((100% - 11 * 21px) / 12 * 8 + 7 * 21px);} }
+@media(max-width:1179px){ .ew__list{width:min(100%, calc((100% - 11 * 21px) / 12 * (var(--k,6) + 2) + (var(--k,6) + 1) * 21px));} }
 @media(max-width:717px){
   .ew{margin-top:calc(var(--sec) - var(--row) + 14px);}
   .ew__list{width:100%;gap:10.5px;}

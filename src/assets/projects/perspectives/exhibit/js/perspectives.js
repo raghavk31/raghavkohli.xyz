@@ -148,7 +148,7 @@ window.X={PUB,Q,X,T,TN,co,LANES,LINKS,EVENTS,camByDate,phoneByDate,norm,UNLINKED
 })();
 
 (function(){
-const P=window.P, PM=window.PM, XD=window.X, {Q,X:XP}=XD, FI=window.FI||[], PL=window.PL||[], DI=window.DI||[], DR=window.DR||[], DP=window.DP||{ev:[]}, AF=window.AF||{fw:[]}, AFC=window.AFC||{}, G=window.G||{terr:[],links:[],alts:{},t2:{}}, S12=window.S12||{op:[],tool:[],handNew:[],ph2:[]};
+const P=window.P, PM=window.PM, XD=window.X, {Q,X:XP}=XD, FI=window.FI||[], PL=window.PL||[], DI=window.DI||[], DR=window.DR||[], DP=window.DP||{ev:[]}, AF=window.AF||{fw:[]}, AFC=window.AFC||{}, G=window.G||{terr:[],links:[],alts:{},t2:{}}, S12=window.S12||{op:[],tool:[],handNew:[],ph2:[]}, CALLS=window.CALLS||[];
 const ROOT=document.querySelector(".pz")||document.body;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -159,7 +159,7 @@ const fwSrc=n=>`${A}frameworks/fw-p${k2(n)}.jpg`, isoSrc=n=>`${A}fwiso/p${k2(n)}
   phSrc=id=>`${A}photos/${id}.jpg`, ppSrc=id=>`${A}phone/photos/${id}.jpg`, poSrc=id=>`${A}phone/posters/${id}.jpg`, plSrc=id=>`${A}plib/${id}.jpg`,
   vdSrc=id=>`${A}phone/video/${id}.mp4`, vpSrc=id=>`${A}phone/video/${id}.jpg`, diSrc=id=>`${A}dotsill/${id}.jpg`,
   afSrc=k=>`${A}appfw/a${k2(k)}.jpg`, afcSrc=k=>`${A}appfwc12/a${k2(k)}.png`,
-  opSrc=id=>`${A}online/${id}.jpg`, twSrc=id=>`${A}toolfw/tw-${id}.jpg`, tiSrc=id=>`${A}toolfw/ti-${id}.png`, p2Src=id=>`${A}phone2/${id}.jpg`, fnSrc=id=>`${A}fwnew/${id}.jpg`, fniSrc=id=>`${A}fwnew/${id}-iso.png`;
+  opSrc=id=>`${A}online/${id}.jpg`, twSrc=id=>`${A}toolfw/tw-${id}.jpg`, tiSrc=id=>`${A}toolfw/ti-${id}.png`, p2Src=id=>`${A}phone2/${id}.jpg`, fnSrc=id=>`${A}fwnew/${id}.jpg`, fniSrc=id=>`${A}fwnew/${id}-iso.png`, ocSrc=id=>`${A}calls/${id}.jpg`;
 const roomSrc=p=>p.src==="cam"?phSrc(p.id):ppSrc(p.id);
 const MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], MOL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const dshort=d=>{const m=(d||"").match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`${+m[3]} ${MO[+m[2]-1]} ${m[1]}`:"undated"};
@@ -588,7 +588,7 @@ function plate3(){
     <div class="mini" aria-hidden="true"></div>
     <div class="sky-wrap"><div class="sky-sc"><div class="sky" aria-label="Fourteen months on one time axis. Photographs above; questions, posters and maps below; then the Dots programme, the system and the experiments."></div></div></div>
     <div class="sky-more"><button class="lnk2" data-panel="app">(how the Dots app worked)</button><button class="lnk2" data-panel="prog">(the Dots programme, January – March 2026)</button>${WH?"":`<button class="lnk2" data-panel="photos">(all photographs)</button>`}<button class="lnk2" data-panel="ill">(illustrations made with our poster generator: not records)</button></div>
-    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · in each period the photographs stand in order of date, and the magnifier gives each one's day · maps: a mark for each at the date of its question, a few drawn · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
+    <p class="src">(sources) photographs, posters and framework pages, dated; the first house at Dots by period · the Dots programme from the app's event records · the axis is marked in weeks: where they widen, the record is denser · in each period the photographs stand in order of date, and the magnifier gives each one's day · online, screenshots of the calls, names on them softened · maps: a mark for each at the date of its question, a few drawn · threads: solid used, dotted documented only · arcs: an experiment that led to the next.</p></div>`;
   sky();
   s.addEventListener("click",e=>{const x=e.target.closest("[data-x]"); if(x){openX(x.dataset.x,x);return}
     const dd=e.target.closest("[data-day]"); if(dd){openProg(dd.dataset.day,dd);return}
@@ -611,7 +611,9 @@ function skyItems(){
   first.forEach((f,i)=>{const t=Date.parse("2025-11-12")+i*(Date.parse("2025-12-28")-Date.parse("2025-11-12"))/Math.max(1,first.length-1);
     ph.push({...f,d:"",dx:new Date(t).toISOString().slice(0,10),g:"dots1",place:"Dots, the first house",when:"november – december 2025, date approximate"});});
   PM.video.forEach(v=>ph.push({id:v.id,d:v.date,src:vpSrc(v.id),vid:v.id,place:city(v.date)}));
-  ph.forEach(p=>{p.k="ph"; p.g=p.g||("d"+p.d); p.cap=[p.place,p.d?dshort(p.d):p.when].filter(Boolean).join(" · ")+(p.vid?" · a few seconds, without sound":""); const q=PHQ[p.id]; if(q)p.qid=prim(q.id);});
+  CALLS.forEach(c=>{const q=c.q&&QI[c.q]; ph.push({id:c.id,d:c.d||"",dx:c.dx,when:c.when,g:c.d?undefined:"oc-"+c.id,src:ocSrc(c.id),call:1,ar:16/9,
+    place:c.d&&c.d<"2026-03-20"?"Online · on a call, before the first Sphere on record":"Online · a Sphere, on a call",qc:q&&!q.sens?q:null});});
+  ph.forEach(p=>{p.k="ph"; p.g=p.g||("d"+p.d); p.cap=[p.place,p.d?dshort(p.d):p.when].filter(Boolean).join(" · ")+(p.vid?" · a few seconds, without sound":""); const q=PHQ[p.id]||p.qc; if(q)p.qid=prim(q.id);});
   return SKYC=ph;
 }
 let SKY=[], GRP={};
@@ -630,16 +632,16 @@ function sky(){
   const legL=Math.ceil(57/cpl)+Math.ceil(acts.join(" · ").length/cpl), legH=legL*13.5+16, progB=DP.ev.length?progH+14+legH+10:0;
   SKY=[]; GRP={};
   const all=skyItems(); all.forEach(p=>skyReg({...p,full:p.src,m:M(p.src),th:T(p.src)}));
-  const FLDS=[["2025-03-08","2025-06-06",0,0],["2025-06-07","2025-11-09",0,0],["2025-11-10","2025-12-31",DP.ev.length?44:0,0],[R0,R1,0,progB],["2026-03-16",T1,0,0]];
+  const FLDS=[["2025-03-08","2025-06-06",0,0,.7],["2025-06-07","2025-11-09",0,0,.7],["2025-11-10","2025-12-31",DP.ev.length?44:0,0,.7],[R0,R1,0,progB,.7],["2026-03-16",T1,0,0,.5625]];
   const FH=narrow?330:Math.max(300,Math.min(430,W*.3)), GP=3, Ytop=58, tiles=[]; let need=progB;
-  FLDS.forEach(([a,b,padR,bs])=>{const its=SKY.filter(p=>{const d=p.d||p.dx; return d>=a&&d<=b;}).sort((p,q)=>(p.d||p.dx)<(q.d||q.dx)?-1:(p.d||p.dx)>(q.d||q.dx)?1:0), N=its.length; if(!N)return;
+  FLDS.forEach(([a,b,padR,bs,ta])=>{const its=SKY.filter(p=>{const d=p.d||p.dx; return d>=a&&d<=b;}).sort((p,q)=>(p.d||p.dx)<(q.d||q.dx)?-1:(p.d||p.dx)>(q.d||q.dx)?1:0), N=its.length; if(!N)return;
     const xa=x(a)+(a===T0?0:7), xb=x(b)-7-padR, fw=Math.max(40,xb-xa), h=Math.max(80,FH-bs);
     const WM=narrow?66:86; let cols=1, w=WM;
-    for(cols=1;cols<=N;cols++){w=Math.min(WM,(fw-GP*(cols-1))/cols); if(Math.ceil(N/cols)*(w*.7+GP)<=h||w<=22)break;}
-    const th=w*.7; let i=0;
+    for(cols=1;cols<=N;cols++){w=Math.min(WM,(fw-GP*(cols-1))/cols); if(Math.ceil(N/cols)*(w*ta+GP)<=h||w<=22)break;}
+    const th=w*ta; let i=0;
     for(let c=0;c<cols;c++){const n=Math.floor((c+1)*N/cols)-Math.floor(c*N/cols); for(let r=0;r<n;r++)tiles.push({p:its[i++],L:xa+c*(w+GP),up:bs+(r+1)*(th+GP),w,h:th}); need=Math.max(need,bs+n*(th+GP));}});
   const Y0=Ytop+need+10;
-  const tile=(p,L,Tp,w,h,cls="")=>`<button class="th ph${p.vid?" vid":""}${cls}" style="left:${L.toFixed(1)}px;top:${Tp.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" ${p.d?`data-d="${p.d}"`:""} data-s="${p.ix}" aria-label="${p.vid?"Video":"Photograph"}, ${esc(p.cap)}"><img src="${p.th}" alt="" loading="lazy"></button>`;
+  const tile=(p,L,Tp,w,h,cls="")=>`<button class="th ph${p.vid?" vid":""}${cls}" style="left:${L.toFixed(1)}px;top:${Tp.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px" ${p.d?`data-d="${p.d}"`:""} data-s="${p.ix}" aria-label="${p.vid?"Video":p.call?"Screenshot of a call":"Photograph"}, ${esc(p.cap)}"><img src="${p.th}" alt="" loading="lazy"></button>`;
   tiles.forEach(t=>{html+=tile(t.p,t.L,Y0-5-t.up,t.w,t.h);});
   PH.forEach(ph=>{const a=x(ph.a),b=x(ph.b); html+=`<p class="ph-l" style="left:${a+6}px;top:0;width:${Math.max(90,b-a-16)}px">${ph.place}<span>${esc(ph.what)}</span></p>`;
     svg+=`<line class="tick" x1="${a}" x2="${a}" y1="2" y2="${Y0}" stroke-dasharray="1 3"/>`; if(ph.id==="dots")svg=`<rect class="band" x="${a}" y="0" width="${b-a}" height="__HB__"/>`+svg;});
@@ -824,7 +826,7 @@ window.openX=(id,ret)=>{
 };
 function openPhotos(ret){
   const w=Math.min(780,innerWidth)-56;
-  show(`<p class="ey">(photographs)</p><h3>In the rooms</h3>${PH.map(ph=>{const s=skyItems().filter(p=>!p.vid&&inPh(p.d||p.dx,ph)); return s.length?`<p class="ey" style="margin:18px 0 6px">${ph.place.toLowerCase()}</p>${justify(s.map(p=>({ar:4/3,html:`<img src="${M(p.src)}" data-full="${p.src}" alt="Photograph, ${esc(p.cap)}" class="zoom" data-cap="${esc(p.cap)}" loading="lazy">`})),w,110,4)}`:""}).join("")}`,ret,true);
+  show(`<p class="ey">(photographs)</p><h3>In the rooms</h3>${PH.map(ph=>{const s=skyItems().filter(p=>!p.vid&&inPh(p.d||p.dx,ph)); return s.length?`<p class="ey" style="margin:18px 0 6px">${ph.place.toLowerCase()}</p>${justify(s.map(p=>({ar:p.ar||4/3,html:`<img src="${M(p.src)}" data-full="${p.src}" alt="${p.call?"Screenshot of a call":"Photograph"}, ${esc(p.cap)}" class="zoom" data-cap="${esc(p.cap)}" loading="lazy">`})),w,110,4)}`:""}).join("")}`,ret,true);
 }
 function openVideo(id,ret){const v=PM.video.find(v=>v.id===id); show(`<p class="ey">(a few seconds, without sound) · ${dshort(v.date)}</p><video muted playsinline loop autoplay poster="${vpSrc(id)}" style="width:100%;margin-top:14px"><source src="${vdSrc(id)}" type="video/mp4"></video>`,ret);}
 function openIll(ret){

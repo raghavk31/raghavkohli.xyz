@@ -160,12 +160,12 @@ gallery: true
         {%- endif %}
       {%- endfor %}
 
-      {#- (early work), 2026-12-14: a small archive after the groups, not one of them. Three small pictures,
+      {#- (early work), 2026-12-14: a small archive after the groups, not one of them. Small pictures,
           a name and place · year; each opens the lightbox on a few pictures from its page (main.js
           [data-ew]). No number, note or way to the page from here: the pages stay at their URLs. -#}
       <section class="ew" aria-labelledby="ew-h" data-early>
         <h3 class="ew__h eyebrow" id="ew-h">(early work)</h3>
-        <ul class="ew__list">
+        <ul class="ew__list" style="--k:{{ homeGallery.early.length * 2 }}">
           {%- for e in homeGallery.early %}
           {%- set im = homeImages[e.img] %}
           <li class="ew__it" style="--r:{{ e.r }}">

@@ -1,0 +1,331 @@
+---
+layout: base.njk
+---
+{#- Growing Up in Cities (/work/growing-up-in-cities/). Three separate pieces of work on one page, by scale: a street
+    (Amsterdam, a CEPT summer school, 2019, a team of five), eighteen cities (ICLEI South Asia's published survey, 2024,
+    not his study), one city and one neighbourhood (his Udaipur drawings, February 2024). They are not presented as one
+    project: each chapter opens with whose work it is.
+    Words are here; structured material is src/_data/growingUp.js; pictures are crops and resizes of the originals
+    (scripts/make-growing-up.py). Everything is readable without scripts: the pairs sit side by side, the maps run as a
+    list, the charts are plain markup. src/assets/growing-up/gu.js turns the pairs into a switch and the maps into a
+    stepper and a comparison.
+    Labels that matter: (from the sheet) = the 2019 sheet's own words · (published) = the report's figure ·
+    (proposed) = drawn, not built · (my reading) = interpretation. -#}
+{%- set G = growingUp -%}
+{%- set S = G.survey -%}
+{%- set A = "/assets/projects/growing-up-in-cities/" -%}
+<link rel="stylesheet" href="/assets/growing-up/gu.css?v={{ v }}" />
+<article class="detail gu" data-gu-page>
+  <a class="detail__back" href="/#work">(&larr; selected work)</a>
+  <span class="detail__qlabel">(growing up in cities)</span>
+  <h1 class="detail__q">{{ question }}</h1>
+  <div class="detail__head">
+    <div class="detail__headtext">
+      <p class="detail__sub">{{ subtitle }}</p>
+      <p class="detail__lead">{{ lead }}</p>
+    </div>
+    <dl class="detail__index">
+      <div><dt>(my part)</dt><dd>{{ role }}</dd></div>
+      <div><dt>(with)</dt><dd>{{ organisation }}</dd></div>
+      <div><dt>(period)</dt><dd>{{ period }}</dd></div>
+      <div><dt>(places)</dt><dd>{{ context }}</dd></div>
+      <div><dt>(status)</dt><dd class="status">{{ status }}</dd></div>
+    </dl>
+  </div>
+
+  {#- the three studies, by scale: also the way in -#}
+  <nav class="gu-scales" aria-label="the three studies">
+    <a href="#gu-01">
+      <img src="{{ A }}ams-racks-c.jpg" width="1200" height="1135" alt="A pen drawing of bicycle racks by a canal, children in pink climbing through them." />
+      <span class="gu-scales__k">(01) a street</span>
+      <span class="gu-scales__t">Amsterdam, 2019</span>
+      <span class="gu-scales__d">Student work, a team of five. Drawn.</span>
+    </a>
+    <a href="#gu-02">
+      <span class="gu-scales__fig" aria-hidden="true">
+        {%- for c in S.enough %}<i style="--v:{{ 100 - c[1] }}"></i>{% endfor -%}
+      </span>
+      <span class="gu-scales__k">(02) eighteen cities</span>
+      <span class="gu-scales__t">India, 2023 to 2024</span>
+      <span class="gu-scales__d">ICLEI South Asia&rsquo;s survey, not mine. Asked.</span>
+    </a>
+    <a href="#gu-03">
+      <img src="{{ A }}map-4-s.jpg" width="1100" height="1100" alt="A map of Udaipur with circles around its schools and darker blocks inside them." />
+      <span class="gu-scales__k">(03) one city, one neighbourhood</span>
+      <span class="gu-scales__t">Udaipur, 2024</span>
+      <span class="gu-scales__d">My drawings at ICLEI South Asia. Measured, then proposed.</span>
+    </a>
+  </nav>
+
+  <nav class="gu-rail" aria-label="parts of this project" data-rail>
+    <a href="#gu-01" data-go="gu-01">01 <span>a street</span></a>
+    <a href="#gu-02" data-go="gu-02">02 <span>eighteen cities</span></a>
+    <a href="#gu-03" data-go="gu-03">03 <span>the walk to school</span></a>
+    <a href="#gu-04" data-go="gu-04">04 <span>a neighbourhood</span></a>
+  </nav>
+
+  {# ================================================================ 01 · Amsterdam #}
+  <section class="gu-s gu-ams" id="gu-01">
+    <p class="gu-lbl">(01) a street · Amsterdam, summer 2019 · CEPT Summer School, a team of five</p>
+    <h2 class="gu-h">The same street, drawn twice.</h2>
+    <div class="gu-txt">
+      <p>In the summer of 2019 I was in Amsterdam with a CEPT summer school on Aldo van Eyck, who built hundreds of playgrounds into the leftover corners of that city. Five of us looked at the ordinary streets instead. We walked a route through the centre and drew each place twice: once with adults, in purple, and once with children, in pink.</p>
+      <p>The adults stand, sit and pass through. The children are on the pole, under the rack, along the edge of the bench.</p>
+    </div>
+
+    <figure class="gu-fig gu-sheet">
+      <button type="button" class="gu-zoom" data-zoom="{{ A }}ams-sheet.jpg" data-zw="4200" data-zh="2967" aria-label="Open the whole sheet at full size">
+        <img src="{{ A }}ams-sheet-s.jpg" width="1600" height="1130" alt="The whole Everyday Streets sheet: the route across the top, the paired drawings joined to it by yellow dashed lines, a row of sketches along the foot." />
+      </button>
+      <figcaption class="plate__cap"><span class="n">fig.01</span><span>Everyday Streets, the sheet as we submitted it: the route dotted in yellow over a model of the city, the drawings hung from it, our sketches along the foot. Raghav Kohli, Shriya Dhir, Shivani Bakhru, Gayatri Agrawal and Garima Sinha. CEPT University Summer Winter School, Summer School 2019. <a href="{{ A }}ams-sheet.jpg">(open at full size)</a></span></figcaption>
+    </figure>
+
+    <figure class="gu-fig gu-wall" data-gu="wall" data-view="both">
+      <div class="gu-switch" role="group" aria-label="drawn with">
+        <span class="gu-switch__l">(drawn with)</span>
+        <button type="button" data-view="adult" aria-pressed="false"><i class="a"></i>adults</button>
+        <button type="button" data-view="child" aria-pressed="false"><i class="c"></i>children</button>
+        <button type="button" data-view="both" aria-pressed="true">both</button>
+      </div>
+      <ol class="gu-wall__grid">
+        {%- for p in G.pairs %}
+        <li class="gu-pair gu-pair--{{ p.id }}{% if p.h > p.w * 1.2 %} is-tall{% endif %}{% if p.said %} has-said{% endif %}" style="--ar:{{ p.w }}/{{ p.h }}">
+          <button type="button" class="gu-pair__flip" aria-label="{{ p.what }}: turn over">
+            <span class="gu-pair__frame">
+              <img class="a" src="{{ A }}ams-{{ p.id }}-a.jpg" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="{{ p.what }}, drawn with adults in purple." />
+              <img class="c" src="{{ A }}ams-{{ p.id }}-c.jpg" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="{{ p.what }}, drawn with children in pink." />
+            </span>
+          </button>
+          <p class="gu-pair__cap"><b>{{ p.what }}</b>{% if p.said %}<span class="gu-said">{{ p.said }} <i>from the sheet</i></span>{% endif %}</p>
+        </li>
+        {%- endfor %}
+      </ol>
+      <figcaption class="plate__cap"><span class="n">fig.02</span><span>The eleven places on the sheet, taken off it, each drawn twice over the same lines. The sheet does not record where on the route each was, so they are not pinned to it. Switch the whole street, or choose one drawing to turn it over. The yellow notes are the sheet&rsquo;s own, shown only against the drawing the sheet ties them to.</span></figcaption>
+    </figure>
+
+    <figure class="gu-fig gu-pan">
+      <div class="gu-pan__scroll" tabindex="0" role="group" aria-label="Field sketches, a wide strip: scroll sideways">
+        <img src="{{ A }}ams-sketches.jpg" width="2600" height="239" loading="lazy" alt="Eight quick ink sketches of streets, steps, squares and people sitting, in a row." />
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.03</span><span>Sketches made on the walk, from the foot of the sheet.</span></figcaption>
+    </figure>
+
+  </section>
+
+  {# ================================================================ 02 · the survey #}
+  <section class="gu-s gu-sur" id="gu-02">
+    <p class="gu-lbl">(02) eighteen cities · India · a study by ICLEI South Asia, published February 2024</p>
+    <h2 class="gu-h">Most of it happens on the street outside the house.</h2>
+    <div class="gu-txt">
+      <p>By January 2024 I was working at ICLEI South Asia, which that month presented a survey of how children under five, the people who look after them, and pregnant women use public space in Indian cities. Ipsos did the fieldwork and the Van Leer Foundation paid for it: 11,194 interviews at people&rsquo;s homes in eighteen cities, and 21 with city officials.</p>
+      <p>I was not on the study team. I drew the boards for the group exercise at the Delhi workshop where it was presented. Everything below is from the published report, redrawn; what I make of it is my reading.</p>
+    </div>
+
+    <figure class="gu-fig gu-frame">
+      <table>
+        <thead><tr><th scope="col"><span class="vh">region</span></th>{% for b in S.frame.bands %}<th scope="col">{{ b }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {%- for r in S.frame.rows %}
+          <tr><th scope="row">{{ r[0] }}</th>{% for i in [1, 2, 3] %}<td>{% for c in r[i] %}<span>{{ c }}</span>{% endfor %}</td>{% endfor %}</tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+      <figcaption class="plate__cap"><span class="n">fig.04</span><span>Where it asked: eighteen cities, picked by region and by population (Census 2011, in lakh; a lakh is 100,000), about 600 households in each. Surat is larger than its column and was placed there to stand for the west. <i>published, table 6</i></span></figcaption>
+    </figure>
+
+    <div class="gu-find">
+      <h3 class="gu-h3">Six in ten of those who use their street are on it every day.</h3>
+      <figure class="gu-fig gu-often">
+        <ol class="gu-bars">
+          {%- for r in S.often.rows %}
+          <li>
+            <span class="k">{{ r.k }}<small>{{ r.nf }} people{% if r.note %}, {{ r.note }}{% endif %}</small></span>
+            <span class="b" role="img" aria-label="{% for v in r.v %}{{ S.often.keys[loop.index0] }} {{ v }}%{% if not loop.last %}, {% endif %}{% endfor %}">
+              {%- for v in r.v %}<i class="s{{ loop.index }}" style="flex:{{ v }}"><em>{% if v >= 6 %}{{ v }}{% endif %}</em></i>{% endfor -%}
+            </span>
+            <span class="v">{{ r.v[0] + r.v[1] }}% daily</span>
+          </li>
+          {%- endfor %}
+        </ol>
+        <ul class="gu-key" aria-hidden="true">{% for k in S.often.keys %}<li><i class="s{{ loop.index }}"></i>{{ k }}</li>{% endfor %}</ul>
+        <figcaption class="plate__cap"><span class="n">fig.05</span><span>How often people said they go, with the child where they are a caregiver. Each bar is the people who answered for that kind of space, so the bars are different crowds. Daily is morning and evening together. <i>published, figure 17</i></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="gu-find">
+      <h3 class="gu-h3">They walk.</h3>
+      <figure class="gu-fig gu-travel">
+        <table>
+          <thead><tr><th scope="col"><span class="vh">mode</span></th>{% for p in S.travel.places %}<th scope="col">{{ p[0] }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {%- for m in S.travel.modes %}
+            <tr{% if loop.first %} class="is-walk"{% endif %}><th scope="row">{{ m[0] }}</th>{% for v in m[1] %}<td><i style="--v:{{ v }}" aria-hidden="true"></i><span>{{ v }}</span></td>{% endfor %}</tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+        <figcaption class="plate__cap"><span class="n">fig.06</span><span>How people said they get to each place, as a percentage of those who go there. More than one answer was allowed, so a column adds to more than 100. Fewer than one in thirty took a bus to a park. <i>published, figure 18</i></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="gu-find">
+      <h3 class="gu-h3">Having a place nearby was rarely the complaint.</h3>
+      <div class="gu-txt">
+        <p>Asked whether there were enough public spaces within ten or fifteen minutes&rsquo; walk, 83% said yes. Three cities stand apart. Then the same people were asked what the street itself has.</p>
+      </div>
+      <div class="gu-two">
+        <figure class="gu-fig gu-enough">
+          <ol>
+            {%- for c in S.enough %}
+            <li{% if c[1] >= 40 %} class="hi"{% endif %}><span class="k">{{ c[0] }}</span><span class="b"><i style="width:{{ c[1] }}%"></i></span><span class="v">{{ c[1] }}</span></li>
+            {%- endfor %}
+          </ol>
+          <figcaption class="plate__cap"><span class="n">fig.07</span><span>Percentage in each city who said there were not enough public spaces within 10 to 15 minutes&rsquo; walk. 17% overall. <i>published, figure 15</i></span></figcaption>
+        </figure>
+        <figure class="gu-fig gu-street">
+          <ol>
+            {%- for r in S.street %}
+            <li>
+              <span class="k">{{ r.k }}</span>
+              <span class="b" role="img" aria-label="streets {{ r.street }}%{% if r.park %}, parks {{ r.park }}%{% endif %}">
+                {%- if r.park %}<i class="ln" style="left:{{ r.street }}%;width:{{ r.park - r.street }}%"></i><i class="p" style="left:{{ r.park }}%"></i>{% endif -%}
+                <i class="s" style="left:{{ r.street }}%"></i>
+              </span>
+              <span class="v">{{ r.street }}{% if r.park %} <small>/ {{ r.park }}</small>{% endif %}</span>
+            </li>
+            {%- endfor %}
+          </ol>
+          <ul class="gu-key" aria-hidden="true"><li><i class="dot s"></i>streets</li><li><i class="dot p"></i>parks</li></ul>
+          <figcaption class="plate__cap"><span class="n">fig.08</span><span>What people said the street has, against the same question for parks, in percent. Footpaths were asked of streets only: 43% overall, 95% in Surat, 8% in Jhansi. <i>published, figures 19, 21, 23, 26 and p.50</i></span></figcaption>
+        </figure>
+      </div>
+      <div class="gu-txt">
+        <p>The place a small child is most often taken is the one with the fewest seats, the least green and, for more than half of the people asked, no footpath worth the name. Officials in the cities told the interviewers that public space is planned for teenagers and for the elderly, and that nobody had asked them for anything for children under five.</p>
+      </div>
+    </div>
+
+    <div class="gu-find gu-find--small">
+      <h3 class="gu-h3">A phone, and two hours fewer outside.</h3>
+      <div class="gu-txt">
+        <p>{{ S.digital.uses }}% of caregivers said their child under five uses a phone, tablet or television. Those children were reported to spend {{ S.digital.with }} hours a week in public space; the rest, {{ S.digital.without }}. The report calls this a link, at 10% significance. It does not show that one causes the other, and its authors ask for a separate study. <i>published, figure 29 and table 11</i></p>
+      </div>
+    </div>
+
+    <aside class="gu-limits" aria-label="what the survey is">
+      <p class="gu-lbl">(what it is)</p>
+      <p>What people said, not what anyone watched. The report notes that answers lean to what sounds acceptable, that families with children under two were hard to reach, and that it did not compare boys with girls or ask about disability. The sample is better off than the cities: 45% of respondents were in the highest of its socio-economic classes and 7% in the fourth.</p>
+      <p class="gu-src">Source: <a href="{{ S.url }}" rel="noopener">{{ S.cite }}</a>. Conducted by ICLEI South Asia with Ipsos Research, supported by the <a href="{{ S.vlf }}" rel="noopener">Van Leer Foundation</a>; the study team is named in the report. Text and data quoted with acknowledgement, as the report allows.</p>
+    </aside>
+  </section>
+
+  {# ================================================================ 03 · Udaipur #}
+  <section class="gu-s gu-udr" id="gu-03">
+    <p class="gu-lbl">(03) one city · Udaipur, Rajasthan · February 2024 · my drawings, at ICLEI South Asia</p>
+    <h2 class="gu-h">How far is 500 metres?</h2>
+    <div class="gu-txt">
+      <p>One of the study&rsquo;s recommendations was to map safe public spaces, and the way to them, neighbourhood by neighbourhood. The month after the workshop I drew a series of maps of one city, Udaipur, that starts from its schools.</p>
+      <p>A planning standard draws a circle around a school and counts everything inside it as served. Nobody walks to school in a straight line. I measured the same distances along the streets and drew what was left.</p>
+    </div>
+
+    <figure class="gu-fig gu-steps" data-gu="steps">
+      <div class="gu-steps__stage">
+        <ol class="gu-steps__maps">
+          {%- for m in G.maps %}
+          <li data-step="{{ m.n }}"{% if loop.first %} class="on"{% endif %}>
+            <img src="{{ A }}map-{{ m.n }}-s.jpg" srcset="{{ A }}map-{{ m.n }}-s.jpg 1100w, {{ A }}map-{{ m.n }}.jpg 2200w" sizes="(max-width: 900px) 100vw, 720px" width="2200" height="2200"{% if not loop.first %} loading="lazy"{% endif %} alt="Map {{ m.n }} of 5, {{ m.name }}. {{ m.t }}" />
+            <p class="gu-steps__nojs"><b>{{ m.n }} · {{ m.name }}</b> {{ m.t }} {{ m.d }}</p>
+          </li>
+          {%- endfor %}
+        </ol>
+        <button type="button" class="gu-zoom gu-steps__zoom" data-zoom-current aria-label="Open this map at full size">(enlarge)</button>
+      </div>
+      <div class="gu-steps__side">
+        <ol class="gu-steps__list" role="tablist" aria-label="steps of the analysis">
+          {%- for m in G.maps %}
+          <li><button type="button" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" data-go="{{ m.n }}"><span class="n">{{ m.n }}</span><span class="t">{{ m.name }}</span></button></li>
+          {%- endfor %}
+        </ol>
+        <div class="gu-steps__txt" aria-live="polite">
+          {%- for m in G.maps %}
+          <div data-for="{{ m.n }}"{% if not loop.first %} hidden{% endif %}><p class="t">{{ m.t }}</p><p>{{ m.d }}</p></div>
+          {%- endfor %}
+        </div>
+        <p class="gu-steps__nav"><button type="button" data-prev aria-label="previous step">&larr;</button><button type="button" data-next aria-label="next step">&rarr;</button><span>or the arrow keys</span></p>
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.09</span><span>Five drawings on one frame, about 12 km across, north up. The key on each drawing is its own. Streets, water and open land from OpenStreetMap; contours from an elevation model.</span></figcaption>
+    </figure>
+
+    <figure class="gu-fig gu-cmp" data-gu="compare">
+      <div class="gu-cmp__stage" style="--x:50%">
+        <img class="gu-cmp__a" src="{{ A }}map-3-s.jpg" srcset="{{ A }}map-3-s.jpg 1100w, {{ A }}map-3.jpg 2200w" sizes="(max-width: 1000px) 100vw, 900px" width="2200" height="2200" loading="lazy" alt="Udaipur with circles of 500, 1,000 and 1,500 metres around each school, overlapping to cover most of the city." />
+        <div class="gu-cmp__clip"><img class="gu-cmp__b" src="{{ A }}map-5-s.jpg" srcset="{{ A }}map-5-s.jpg 1100w, {{ A }}map-5.jpg 2200w" sizes="(max-width: 1000px) 100vw, 900px" width="2200" height="2200" loading="lazy" alt="The same map with only the areas reached along streets: smaller, irregular patches around each school, with gaps between them." /></div>
+        <span class="gu-cmp__bar" aria-hidden="true"></span>
+        <span class="gu-cmp__tag gu-cmp__tag--a" aria-hidden="true">in a straight line</span>
+        <span class="gu-cmp__tag gu-cmp__tag--b" aria-hidden="true">along the streets</span>
+        <input class="gu-cmp__range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare: circles on the left, areas reached along streets on the right" />
+      </div>
+      <figcaption class="plate__cap"><span class="n">fig.10</span><span>The same schools and the same distances. Drag the line, or use the arrow keys. Left of it, circles; right of it, what the streets allow.</span></figcaption>
+    </figure>
+
+    <aside class="gu-limits" aria-label="what the maps are">
+      <p class="gu-lbl">(what they are)</p>
+      <p>Distances along mapped streets. They say nothing about traffic, footpaths, shade, or whether a parent would let a child walk there. The key gives minutes as well as metres, at 100 metres a minute; that is a brisk adult&rsquo;s pace and I have no record of testing it, least of all with a three-year-old, so I read the maps in metres. The schools are the ones plotted in my files, which do not record the list they came from.</p>
+    </aside>
+  </section>
+
+  {# ================================================================ 04 · the neighbourhood #}
+  <section class="gu-s gu-hood" id="gu-04">
+    <p class="gu-lbl">(04) one neighbourhood · Udaipur · February 2024 · a proposal</p>
+    <h2 class="gu-h">What else would be within the same walk?</h2>
+    <div class="gu-txt">
+      <p>The last drawing of the series takes one school and the streets around it, and asks what else a small child&rsquo;s day needs inside the same rings. It is a proposal. Nothing in it was built.</p>
+    </div>
+    {%- if G.collage %}
+    <figure class="gu-fig gu-collage">
+      <button type="button" class="gu-zoom" data-zoom="{{ A }}private/hood-collage.jpg" data-zw="2800" data-zh="2800" aria-label="Open the neighbourhood diagram at full size">
+        <img src="{{ A }}private/hood-collage.jpg" width="2800" height="2800" loading="lazy" alt="The neighbourhood diagram: rings of 500, 1,000 and 1,500 metres around a school, surrounded by illustrated play areas, parks, a covered market street and children playing." />
+      </button>
+      <figcaption class="plate__cap"><span class="n">fig.11</span><span><b>(proposed)</b> The neighbourhood diagram, whole. <b>(local preview only)</b> The illustrations around the rings are collaged from other people&rsquo;s drawings and photographs, so this file is kept out of the repository and the public page shows fig.12 alone.</span></figcaption>
+    </figure>
+    {%- endif %}
+    <figure class="gu-fig gu-centre">
+      <div class="gu-centre__img">
+        <img src="{{ A }}hood-centre.jpg" width="1800" height="1800" loading="lazy" alt="The centre of the diagram: a school in magenta, a health centre in orange and two parks in yellow-green at a crossroads, the blocks reached on foot drawn in dark blue, inside rings labelled 500, 1,000 and 1,500 metres." />
+      </div>
+      <ol class="gu-centre__list">
+        <li>Play areas</li>
+        <li>Safe, accessible spaces</li>
+        <li>Safe, child-friendly junctions</li>
+        <li>Streets for walking and cycling</li>
+        <li>A child-friendly anganwadi</li>
+        <li>A child-friendly primary healthcare centre</li>
+        <li>Sensory parks</li>
+      </ol>
+      <figcaption class="plate__cap"><span class="n">fig.{{ "12" if G.collage else "11" }}</span><span><b>(proposed)</b> The centre of the neighbourhood diagram, with the seven things its labels name. School in magenta, health centre in orange, parks in yellow-green; the dark blocks are those within 500 and 1,000 metres along the streets. In the full drawing each element is pictured around the rings using reference images by other people, which are not mine to publish.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="gu-s gu-end">
+    <div class="gu-txt">
+      <p>A playground is a destination. Much of the time a small child spends outside is on the way to one, or just beyond the front door: at a pole, a kerb, the edge of a bench. The circles on a plan count destinations. I am still interested in what lies between them, and in how one would measure it.</p>
+    </div>
+  </section>
+
+  <section class="detail__outcome" aria-label="outcome">
+    <div><div class="lbl">(made)</div><div class="val">{{ outcome.built }}</div></div>
+    <div><div class="lbl">(credits)</div><div class="val">{{ outcome.credits }}</div></div>
+    <div><div class="lbl">(not shown)</div><div class="val">{{ outcome.notshown }}</div></div>
+  </section>
+  {%- set nextp = collections.projects | find("title", groups | nextInGrid(title)) %}
+  {%- if nextp %}
+  <a class="detail__next" href="{{ nextp.url }}">
+    <span class="lbl">(next)</span>
+    <span class="nm">{{ nextp.data.title }}{% if nextp.data.desc %} · {{ nextp.data.desc }}{% endif %}</span>
+    <span style="color:var(--accent)">&rarr;</span>
+  </a>
+  {%- endif %}
+</article>
+<dialog class="gu-dlg" data-gu-dlg aria-label="enlarged drawing">
+  <form method="dialog"><button class="gu-dlg__x" aria-label="close">(close)</button></form>
+  <div class="gu-dlg__pan" tabindex="0"><img alt="" /></div>
+</dialog>
+<script src="/assets/growing-up/gu.js?v={{ v }}" defer></script>
