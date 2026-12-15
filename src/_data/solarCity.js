@@ -36,11 +36,6 @@ const ev = {
 const crop = (n, alt) => ({ src: `${D}crop-${String(n).padStart(2, "0")}.jpg`, w: 400, h: 400, alt });
 
 const figs = {
-  sequence: {
-    inline: D + "fig-sc-evolution.svg", narrow: D + "fig-sc-evolution-v.svg",
-    cap: "How the work moved: from counting panels on roofs to asking what a network record is worth, and what a measurement adds. Dead ends are drawn where they stopped.",
-    src: "Diagram, from the decision log and the work log, 12 Nov to 14 Dec 2026 · empirical, synthetic and planned work, labelled per row",
-  },
   census: {
     inline: D + "fig-census.svg",
     cap: "The census grid: 1,053 cells of 40 m over Singh Nagar, each shaded by the number of PV installations I counted in it by hand, 63 in all. Shown at cell level only, as the data is released.",
@@ -258,27 +253,27 @@ const chapters = [
   },
   {
     n: "12", name: "what didn't hold", title: "Assumptions that failed, directions I dropped",
-    rec: [["kept", "in the decision log, with dates"]],
+    rec: [["what", "hypotheses refuted, claims withdrawn, methods that did not transfer"], ["evidence", "as marked per line"]],
     body: [{ list: "held" }],
   },
 ];
 
-// What didn't hold, in order: the register at the foot of the notebook.
+// What didn't hold: the register at the foot of the notebook, by finding, each with its evidence class.
 const held = [
-  { s: "Delhi", t: "No free imagery fine enough, under a licence that allows models and crops. The study moved to Vijayawada.", c: "Nov 2026 · paid imagery declined" },
-  { s: "water heaters", t: "Expected to be the main false alarm for open models. They were not; dark and wet roofs were. They return as models improve.", c: "rung one" },
-  { s: "a sample", t: "A random sample found panels on 2 of 283 usable roofs. Replaced by a full census of 1,053 cells.", c: "rung one" },
-  { s: "topology first", t: "Rung two was to infer the low-voltage network first. The binding rule is per transformer, and the gap is wrong records more than missing maps.", c: "Dec 2026 · narrowed, not started" },
-  { s: "IF1", t: "'Simple data plus a reading matches the model' was withdrawn after audit.", c: "8 Dec 2026" },
-  { s: "trained screens", t: "Simple screens trained on one network family did not transfer to another. None is in MVP01.", c: "EC1" },
-  { s: "more sensing", t: "No measurement set compensated the robust record errors; more data made a wrong model more confident.", c: "EC2" },
-  { s: "G3, P1", t: "The hybrid method did not beat plain correction, and synthetic calibration did not transfer.", c: "EC3" },
-  { s: "a probability", t: "HYB's value is kept as a NOT VALIDATED abstention score: a replayed reading cannot yet be told from a new one.", c: "open, restricted by design" },
-  { s: "a second observer", t: "The reliability study is built and tested, and waits for a second person to label.", c: "blocked" },
+  { s: "Delhi", t: "No free imagery was fine enough, under a licence that allows models and published crops. The study site became Singh Nagar, Vijayawada.", c: "imagery and licence · paid imagery declined" },
+  { s: "water heaters", t: "Expected to be the main false alarm for open models. They were not; dark and wet roofs were. Water heaters return as false alarms once a model is trained on the site.", c: "detection · " + ev.emp },
+  { s: "a sample", t: "A random sample found panels on 2 of 283 usable roofs, too few to measure anything. A full census of 1,053 cells replaced it.", c: "sampling · " + ev.emp },
+  { s: "topology first", t: "Inferring the low-voltage map first. The binding rule is per transformer, and the larger gap is wrong records rather than missing maps; reconstruction is narrowed to missing far-end customers.", c: "network reconstruction · narrowed, not started" },
+  { s: "IF1", t: "'Simple data plus a reading matches the full model' was withdrawn: the two could not be told apart, and the reading was idealised.", c: "information · " + ev.syn + " · claim withdrawn" },
+  { s: "trained screens", t: "Simple screens trained on one network family did not transfer to another; physics-based checks did. None is in MVP01.", c: "EC1 · " + ev.syn },
+  { s: "more sensing", t: "No measurement set compensated the robust record errors; more data made a structurally wrong model more confident.", c: "EC2 · " + ev.syn },
+  { s: "G3, P1", t: "The hybrid method did not beat plain correction, and its synthetic calibration did not survive a change of case mix.", c: "EC3 · " + ev.syn },
+  { s: "a probability", t: "HYB's value stays a NOT VALIDATED abstention score, never a probability: a replayed reading cannot yet be told from a new one.", c: "EC3 · " + ev.nv },
+  { s: "one observer", t: "Every census label rests on one observer. The reliability study is built and tested; agreement between two labellers is unmeasured until a second person labels.", c: "census · " + ev.emp + " · untested" },
 ];
 
 for (const c of chapters) for (const p of c.body) if (p.list === "held") p.list = held;
-const order = ["sequence"];
+const order = [];
 for (const c of chapters) for (const p of c.body) if (p.fig) order.push(p.fig);
 
 module.exports = {

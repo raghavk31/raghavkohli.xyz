@@ -26,7 +26,6 @@
 .sc-book{margin-top:clamp(49px,7vw,84px);border-top:1px solid var(--ink);}
 .sc-entry{--sc-m:220px;--sc-gap:clamp(28px,4vw,56px);display:grid;grid-template-columns:var(--sc-m) minmax(0,1fr);column-gap:var(--sc-gap);
   padding:28px 0 clamp(42px,6vw,63px);border-bottom:1px solid var(--line);}
-.sc-contents{padding-top:21px;}
 .sc-margin{position:sticky;top:84px;align-self:start;font-family:var(--hand);font-size:var(--fs-cap);line-height:var(--lh-cap);color:var(--mute);}
 .sc-margin dl{margin:14px 0 0;display:grid;gap:12px;}
 .sc-margin dt{color:var(--mute);}

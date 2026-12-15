@@ -41,10 +41,10 @@
   ],
   "alt": "Drawing of the simulated housing society: eight towers with rooftop solar, shared services on the ground, and each meter linked to one coordinator"
  },
- "solar-city-1": {
+ "solar-city": {
   "w": 1800,
   "h": 1200,
-  "src": "solar-city/home-network.jpg",
+  "src": "solar-city/home-card.jpg",
   "widths": [
    640,
    1280
@@ -53,33 +53,7 @@
    640,
    1280
   ],
-  "alt": "Drawing of a synthetic low-voltage network: a 100 kVA transformer, two feeders and 50 customers by phase, 12 with rooftop PV"
- },
- "solar-city-2": {
-  "w": 400,
-  "h": 400,
-  "src": "solar-city/detect-1.jpg",
-  "widths": [
-   640
-  ],
-  "real": [
-   400
-  ],
-  "alt": "A roof in Singh Nagar, Vijayawada, from above, a detection circled: a panel the hand census had missed"
- },
- "solar-city-3": {
-  "w": 1800,
-  "h": 1200,
-  "src": "solar-city/home-records.jpg",
-  "widths": [
-   640,
-   1280
-  ],
-  "real": [
-   640,
-   1280
-  ],
-  "alt": "The same synthetic network beside a wrong record of it: far-end customers missing and customers on the wrong phase"
+  "alt": "Three pieces of Solar City: a drawing of a synthetic low-voltage network with a 100 kVA transformer and 50 customers by phase; a roof in Singh Nagar, Vijayawada, from above, with a detection circled; and the same network beside a wrong record of it, far-end customers missing and customers on the wrong phase"
  },
  "permutation-city": {
   "w": 840,
