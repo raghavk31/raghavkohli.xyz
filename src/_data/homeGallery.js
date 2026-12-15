@@ -20,7 +20,7 @@ const P = (title, imgs, info) => ({ kind: "project", title, imgs, info });
 const items = [
   { group: "(code & systems)" },
   P("Feedback City", ["feedback-city"], ["2026–", "Simulation"]),                       // no place for now (his call)
-  P("Solar City", ["solar-city-1", "solar-city-2", "solar-city-3"], ["Vijayawada", "2026–", "Research"]),
+  P("Solar City", ["solar-city"], ["Vijayawada", "2026–", "Research"]),
   P("Permutation City", ["permutation-city"], ["Five Indian sites", "2026–", "Computation"]),
   P("Climate Code", ["climate-code"], ["World, city, household", "2026", "Tools"]),     // [confirm] place
 

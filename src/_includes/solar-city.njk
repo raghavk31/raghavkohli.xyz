@@ -79,10 +79,6 @@ layout: base.njk
   </div>
 
   <div class="sc-book">
-    <section class="sc-entry sc-contents" aria-label="contents">
-      <aside class="sc-margin"><span class="sc-no">(contents)</span></aside>
-      <div class="sc-main">{{ fig("sequence") }}</div>
-    </section>
     {% for c in sc.chapters %}
     <section class="sc-entry{% if c.proposed %} sc-entry--proposed{% endif %}{% if c.spread %} sc-entry--spread{% endif %}" id="ch-{{ c.n }}">
       <aside class="sc-margin" aria-label="entry record">
