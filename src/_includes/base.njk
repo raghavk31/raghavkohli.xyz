@@ -141,5 +141,10 @@
     <script src="/assets/js/gallery.js?v={{ v }}" defer></script>
     <script src="/assets/js/pins.js?v={{ v }}" data-api="{{ site.thoughtsApi }}" defer></script>
     {%- endif %}
+    {%- if site.analytics %}
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0dd7c120bed24d25baa35b0db30785cc"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+    {%- endif %}
   </body>
 </html>
