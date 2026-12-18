@@ -113,9 +113,9 @@ export class TileGrid {
         if (!this.spec || e.button) return;
         e.preventDefault();
         try { el.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer */ }
-        const { G } = this.spec, f = this.frame(), x0 = e.clientX, y0 = e.clientY;
+        const { G } = this.spec, f = this.frame(), z = window.siteZoom ? siteZoom() : 1, x0 = e.clientX, y0 = e.clientY;
         this.ghost = { dc: 0, dr: 0, n: G.n };
-        const mv = (ev) => { onMove(ev.clientX - x0, ev.clientY - y0, f, G); this.redraw(); };
+        const mv = (ev) => { onMove((ev.clientX - x0) / z, (ev.clientY - y0) / z, f, G); this.redraw(); };
         const up = () => {
           el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
           const g = this.ghost; this.ghost = null; this.redraw();

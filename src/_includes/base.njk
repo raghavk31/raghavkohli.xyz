@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- flag JS so scroll-reveal only hides content when it can be revealed again -->
     <script>document.documentElement.classList.add('js')</script>
+    {#- desktop is drawn at 80% with CSS zoom (main.css). Pointer events, getBoundingClientRect, innerWidth and
+        scrollY are screen pixels; offsetLeft, style.left and the like are the page's own. siteZoom() is the factor
+        between them (.8 or 1): screen / siteZoom() = page. Read it when needed: it changes with the window. -#}
+    <script>window.siteZoom = function () { var d = document.documentElement, z = d.currentCSSZoom || parseFloat(getComputedStyle(d).zoom) || 1; return Math.round(z * 1000) / 1000; };
+      // getBoundingClientRect in the page's own px
+      window.siteRect = function (el) { var r = el.getBoundingClientRect(), z = siteZoom(); return { left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z }; };</script>
     {#- the colour mode (2026-10-10): light, dark, or random (any colour of paper, the ink light or dark
         to suit it). Chosen in the dock at the foot of the homepage, or ?theme=light|dark|random, and
         remembered by the browser. Set here, before the styles and scripts read the colours; a change

@@ -65,7 +65,7 @@
         var L = n.offsetLeft, T = n.offsetTop, w = n.offsetWidth, h = n.offsetHeight;
         lim = { x0: -OVERHANG - L, x1: box.clientWidth - w + OVERHANG - L,
                 y0: -OVERHANG - T, y1: box.clientHeight - h + OVERHANG - T };
-        sx = e.clientX - dx; sy = e.clientY - dy;
+        sx = e.clientX / siteZoom() - dx; sy = e.clientY / siteZoom() - dy;   // page px (desktop zoom, base.njk)
         id = e.pointerId;
         try { n.setPointerCapture(id); } catch (err) {}
         n.classList.remove("stick");
@@ -74,8 +74,8 @@
       });
       n.addEventListener("pointermove", function (e) {
         if (e.pointerId !== id) return;
-        n.style.setProperty("--dx", clamp(e.clientX - sx, lim.x0, lim.x1) + "px");
-        n.style.setProperty("--dy", clamp(e.clientY - sy, lim.y0, lim.y1) + "px");
+        n.style.setProperty("--dx", clamp(e.clientX / siteZoom() - sx, lim.x0, lim.x1) + "px");
+        n.style.setProperty("--dy", clamp(e.clientY / siteZoom() - sy, lim.y0, lim.y1) + "px");
       });
       function end(e) {
         if (e.pointerId !== id) return;
@@ -199,10 +199,12 @@
       if (i === active) return;
       setActive(i);
       lock = i; hold(500);
-      var vh = scroller ? scroller.clientHeight : window.innerHeight;
-      var top0 = scroller ? scroller.getBoundingClientRect().top : 0;
-      var y = (scroller ? scroller.scrollTop : window.pageYOffset) + beats[i].getBoundingClientRect().top - top0 - vh * 0.3;
-      (scroller || window).scrollTo({ top: Math.max(0, y), behavior: still ? "auto" : "smooth" });
+      // in page px (desktop zoom, base.njk); the window scrolls in screen px, so its target goes back by z
+      var z = siteZoom();
+      var vh = scroller ? scroller.clientHeight : window.innerHeight / z;
+      var top0 = scroller ? siteRect(scroller).top : 0;
+      var y = (scroller ? scroller.scrollTop : window.pageYOffset / z) + siteRect(beats[i]).top - top0 - vh * 0.3;
+      (scroller || window).scrollTo({ top: Math.max(0, y) * (scroller ? 1 : z), behavior: still ? "auto" : "smooth" });
       if (timer) { clearInterval(timer); timer = setInterval(tick, STEP); }
     }
     // while a step's scroll runs, the beats it passes do not take the stage

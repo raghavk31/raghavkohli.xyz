@@ -12,11 +12,11 @@
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function initReveal(root, scroller) {
     if (reduceMotion || !("IntersectionObserver" in window)) return;
-    var view = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+    var view = scroller ? siteRect(scroller) : { top: 0, bottom: (window.innerHeight / siteZoom()) };
     var waiting = [];
     Array.prototype.forEach.call(root.querySelectorAll(REVEAL), function (el) {
       if (el.closest(".story--split") || el.parentNode.closest(".rv")) return;   // the split story stages its own frames
-      if (el.getBoundingClientRect().top < view.bottom) return;
+      if (siteRect(el).top < view.bottom) return;
       el.classList.add("rv", "rv-wait");
       waiting.push(el);
     });
@@ -28,10 +28,10 @@
     waiting.forEach(function (el) { io.observe(el); });
     var t = null, target = scroller || window;
     function sweep() {
-      var b = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      var b = scroller ? siteRect(scroller).bottom : (window.innerHeight / siteZoom());
       waiting = waiting.filter(function (el) {
         if (!el.classList.contains("rv-wait")) return false;
-        if (el.getBoundingClientRect().top < b) { show(el); return false; }
+        if (siteRect(el).top < b) { show(el); return false; }
         return true;
       });
     }
@@ -79,10 +79,10 @@
     // band's sits above the band past the hub's stem, where only wires run, clear of the pills.
     function placeCallout(c, t) {
       var node = null;
-      eco.querySelectorAll('[data-topic="' + t + '"]').forEach(function (n) { if (!node && n.getBoundingClientRect().width) node = n; });
+      eco.querySelectorAll('[data-topic="' + t + '"]').forEach(function (n) { if (!node && siteRect(n).width) node = n; });
       if (!node) return false;
-      var shape = node.querySelector(".eco__pill, .eco__band"), box = eco.getBoundingClientRect();
-      var r = (shape || node).getBoundingClientRect(), cw = c.offsetWidth, ch = c.offsetHeight, x;
+      var shape = node.querySelector(".eco__pill, .eco__band"), box = siteRect(eco);
+      var r = siteRect((shape || node)), cw = c.offsetWidth, ch = c.offsetHeight, x;
       if (shape && shape.classList.contains("eco__band")) x = r.left - box.left + r.width * .56;
       else if (shape && shape.getAttribute("data-anchor") === "end") x = r.left - box.left - cw + 28;
       else x = r.right - box.left - 28;
@@ -133,7 +133,7 @@
     }
 
     // the bar over the work is below the fold (the diagram above it) or above the screen (the diagram under the gallery)
-    function offView(el) { var t = el.getBoundingClientRect().top; return t > window.innerHeight * 0.6 || t < 0; }
+    function offView(el) { var t = siteRect(el).top; return t > (window.innerHeight / siteZoom()) * 0.6 || t < 0; }
     topicBtns.forEach(function (b) {
       b.addEventListener("click", function () { var t = b.getAttribute("data-topic-filter"); setActive(active === t ? null : t); });
     });
@@ -321,7 +321,7 @@
     eco.addEventListener("mouseover", function (e) {
       var c = e.target.closest && e.target.closest(".eco__proj.is-parked");
       if (!c) { tip.classList.remove("on"); return; }
-      var r = c.getBoundingClientRect(), box = eco.getBoundingClientRect();
+      var r = siteRect(c), box = siteRect(eco);
       tip.textContent = c.dataset.title;
       tip.style.left = (r.left + r.width / 2 - box.left) + "px";
       tip.style.top = (r.bottom - box.top + 7) + "px";   // under the dot: the topic's note sits above
@@ -503,7 +503,7 @@
 
       // zoom origin = centre of the clicked card, in viewport coords
       if (originEl) {
-        var r = originEl.getBoundingClientRect();
+        var r = siteRect(originEl);
         panel.style.setProperty("--pv-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
       }
       if (panel) panel.scrollTop = 0;
@@ -601,7 +601,7 @@
       pv.classList.remove("pv--story");
       setField("meta", ""); setField("name", name);
       if (originEl) {
-        var r = originEl.getBoundingClientRect();
+        var r = siteRect(originEl);
         panel.style.setProperty("--pv-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
       }
       document.body.classList.add("pv-open");
@@ -658,7 +658,7 @@
       // figures below the panel's first screen rise in as it scrolls (the panel is the scroller)
       initReveal(clone, panel);
       if (originEl) {
-        var r = originEl.getBoundingClientRect();
+        var r = siteRect(originEl);
         panel.style.setProperty("--pv-origin", (r.left + r.width / 2) + "px " + (r.top + r.height / 2) + "px");
       }
       if (panel) panel.scrollTop = 0;
@@ -742,10 +742,10 @@
     // swipe on touch
     var px = null;
     var stage = lb.querySelector(".lb__stage");
-    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = e.clientX; }, { passive: true });
+    stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = (e.clientX / siteZoom()); }, { passive: true });
     stage.addEventListener("pointerup", function (e) {
       if (px === null) return;
-      var dx = e.clientX - px; px = null;
+      var dx = (e.clientX / siteZoom()) - px; px = null;
       if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
     }, { passive: true });
     // capture phase so an open lightbox owns the keys before the overlay / filter handlers see them
@@ -913,10 +913,10 @@
       });
       // swipe on touch
       var px = null, box = car.querySelector(".plate__img");
-      box.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = e.clientX; }, { passive: true });
+      box.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = (e.clientX / siteZoom()); }, { passive: true });
       box.addEventListener("pointerup", function (e) {
         if (px === null) return;
-        var dx = e.clientX - px; px = null;
+        var dx = (e.clientX / siteZoom()) - px; px = null;
         if (Math.abs(dx) > 40) { e.preventDefault(); take(); show(dx < 0 ? idx + 1 : idx - 1); box.dataset.swiped = "1"; }
       });
       // the image opens the lightbox on the full set, at the current city
@@ -1018,10 +1018,10 @@
       });
       // swipe on touch steps a layer
       var px = null;
-      stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = e.clientX; }, { passive: true });
+      stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = (e.clientX / siteZoom()); }, { passive: true });
       stage.addEventListener("pointerup", function (e) {
         if (px === null) return;
-        var dx = e.clientX - px; px = null;
+        var dx = (e.clientX / siteZoom()) - px; px = null;
         if (Math.abs(dx) > 40) { e.preventDefault(); take(); show(dx < 0 ? idx + 1 : idx - 1); stage.dataset.swiped = "1"; }
       });
       // the stage opens the lightbox on the frames, at the current layer
@@ -1131,10 +1131,10 @@
         else if (e.key === "ArrowLeft") { e.preventDefault(); take(); step(-1); }
       });
       var px = null;
-      stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = e.clientX; }, { passive: true });
+      stage.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = (e.clientX / siteZoom()); }, { passive: true });
       stage.addEventListener("pointerup", function (e) {
         if (px === null) return;
-        var dx = e.clientX - px; px = null;
+        var dx = (e.clientX / siteZoom()) - px; px = null;
         if (Math.abs(dx) > 40) { e.preventDefault(); take(); step(dx < 0 ? 1 : -1); stage.dataset.swiped = "1"; }
       });
       // the stage opens the spreads themselves, at the map the reader is on: the legend is readable there
@@ -1229,10 +1229,10 @@
           return { src: im.dataset.full, alt: im.alt, w: im.dataset.w, h: im.dataset.h, n: im.dataset.fig, t: im.dataset.cap || "" };
         });
         var px = null;
-        st.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = e.clientX; }, { passive: true });
+        st.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") px = (e.clientX / siteZoom()); }, { passive: true });
         st.addEventListener("pointerup", function (e) {
           if (px === null) return;
-          var dx = e.clientX - px; px = null;
+          var dx = (e.clientX / siteZoom()) - px; px = null;
           if (Math.abs(dx) > 40) { e.preventDefault(); take(); show(dx < 0 ? idx + 1 : idx - 1); st.dataset.swiped = "1"; }
         });
         st.classList.add("lb-src");
@@ -1346,7 +1346,7 @@
     function closeZoom() {
       if (!zoomed) return;
       var art = zoomed; zoomed = null;
-      var from = art.getBoundingClientRect();
+      var from = siteRect(art);
       art.classList.remove("is-zoomed");
       art.setAttribute("style", zoomStyle);             // back to the width and spot it had
       morph(art, from);
@@ -1359,7 +1359,7 @@
     // grow (or shrink) the note from where it was to where it now is. The Web Animations API runs
     // this off its own timeline, so it does not fight the note's own transition or its inline styles.
     function morph(art, from) {
-      var to = art.getBoundingClientRect();
+      var to = siteRect(art);
       if (!to.width || !from.width || !art.animate) return;
       var sx = from.width / to.width, sy = from.height / to.height;
       var dx = from.left + from.width / 2 - (to.left + to.width / 2);
@@ -1382,7 +1382,7 @@
         document.body.appendChild(scrim);
       }
       zoomFocus = document.activeElement;
-      var from = art.getBoundingClientRect();
+      var from = siteRect(art);
       // a placed note carries its width, spot and --zoom inline, and inline beats the zoomed rule
       zoomStyle = art.getAttribute("style") || "";
       // a placed note carries its width, spot, stacking and --zoom inline, and inline beats the
@@ -1523,7 +1523,7 @@
       var art = e.target.closest(".thought");
       if (!art || e.target.closest("a") || art.classList.contains("is-zoomed") || art.classList.contains("is-editing")) return;
       e.preventDefault(); // no text selection or image drag while a note is in hand
-      drag = { art: art, id: idOf(art), mode: e.target.closest("[data-grip]") ? "scale" : "move", sx: e.clientX, sy: e.clientY,
+      drag = { art: art, id: idOf(art), mode: e.target.closest("[data-grip]") ? "scale" : "move", sx: (e.clientX / siteZoom()), sy: (e.clientY / siteZoom()),
                ox: art.offsetLeft, oy: art.offsetTop, ow: art.offsetWidth, moved: false, ptr: e.pointerId, over: null, start: order.slice() };
       document.addEventListener("pointermove", onMove);
       document.addEventListener("pointerup", onUp);
@@ -1531,7 +1531,7 @@
     });
     function onMove(e) {
       if (!drag || e.pointerId !== drag.ptr) return;
-      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      var dx = (e.clientX / siteZoom()) - drag.sx, dy = (e.clientY / siteZoom()) - drag.sy;
       if (!drag.moved) {
         if (Math.hypot(dx, dy) < 4) return;
         drag.moved = true;
@@ -1543,7 +1543,7 @@
         drag.art.style.left = Math.max(0, Math.min(drag.ox + dx, W - w)) + "px";
         drag.art.style.top = Math.max(0, drag.oy + dy) + "px";
         // the note under the pointer: the one in hand takes its place, and the rest make way
-        var r = wall.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, over = null;
+        var r = siteRect(wall), px = (e.clientX / siteZoom()) - r.left, py = (e.clientY / siteZoom()) - r.top, over = null;
         arts().forEach(function (a) {
           if (a === drag.art || a.classList.contains("is-zoomed")) return;
           var x = parseFloat(a.style.left) || 0, y = parseFloat(a.style.top) || 0;

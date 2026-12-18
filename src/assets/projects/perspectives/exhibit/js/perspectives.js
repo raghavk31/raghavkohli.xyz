@@ -746,11 +746,12 @@ function loupe(sk){
   let lp=$(".lp"); if(!lp){lp=document.createElement("div"); lp.className="lp"; lp.setAttribute("aria-hidden","true"); ROOT.append(lp);}
   let cur=null, hideT=null;
   const grpOf=ix=>GRP[SKY[ix].g]||[ix];
-  const place=()=>{ if(!cur)return; const r=cur.el.getBoundingClientRect(), w=lp.offsetWidth, h=lp.offsetHeight, gap=16;
+  const place=()=>{ if(!cur)return; // in page px: desktop is drawn at 80% with CSS zoom (base.njk siteZoom)
+    const z=window.siteZoom?siteZoom():1, b=cur.el.getBoundingClientRect(), r={left:b.left/z,right:b.right/z,top:b.top/z,bottom:b.bottom/z,width:b.width/z,height:b.height/z}, vw=innerWidth/z, vh=innerHeight/z, w=lp.offsetWidth, h=lp.offsetHeight, gap=16;
     let L=r.right+gap, T=r.top+r.height/2-h/2;
-    if(L+w>innerWidth-8) L=r.left-gap-w;
-    if(L<8){ L=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)); T=r.top-h-gap; if(T<8)T=r.bottom+gap; }
-    T=Math.max(8,Math.min(innerHeight-h-8,T)); lp.style.transform=`translate(${Math.round(L)}px,${Math.round(T)}px)`; };
+    if(L+w>vw-8) L=r.left-gap-w;
+    if(L<8){ L=Math.max(8,Math.min(vw-w-8,r.left+r.width/2-w/2)); T=r.top-h-gap; if(T<8)T=r.bottom+gap; }
+    T=Math.max(8,Math.min(vh-h-8,T)); lp.style.transform=`translate(${Math.round(L)}px,${Math.round(T)}px)`; };
   const render=()=>{ const it=SKY[cur.ix], grp=grpOf(cur.ix), wh=WH&&it.k==="ph", q=it.qid&&QI[it.qid], i=grp.indexOf(cur.ix);
     lp.className="lp on k-"+it.k;
     lp.innerHTML=`<div class="im" style="background-image:url('${it.th}')">${wh?"":`<img src="${it.m}" alt="">`}</div>

@@ -28,6 +28,13 @@
   // space of the group each speaks to (gallery.js); the projects keep the gallery's grid, so there are no
   // boxes to arrange and no (free) board
   var gallery = !!document.querySelector("[data-gallery]");
+  // desktop is drawn at 80% with CSS zoom (main.css, base.njk): the browser measures in screen pixels, the page is
+  // laid out in its own, 1/Z() of them. Every reading here goes through these, so all the sums are in page px.
+  function Z() { return window.siteZoom ? window.siteZoom() : 1; }
+  function R(el) { var r = el.getBoundingClientRect(), z = Z(); return { left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z }; }
+  function VW() { return innerWidth / Z(); }
+  function SX() { return scrollX / Z(); }
+  function SY() { return scrollY / Z(); }
   function postits() { return free() && !gallery; }
   // two layers: the front one over the page; the back one under its content (and over the city)
   var layer = document.createElement("div"), under = document.createElement("div");
@@ -51,8 +58,8 @@
   var grid = document.querySelector("[data-grid]");
   function cols() {
     if (!grid) return null;
-    var r = grid.getBoundingClientRect(), W = grid.clientWidth, pitch = (W + GAP) / 12;
-    return { x: r.left + scrollX, y: r.top + scrollY, W: W, pitch: pitch, cw: pitch - GAP };
+    var r = R(grid), W = grid.clientWidth, pitch = (W + GAP) / 12;
+    return { x: r.left + SX(), y: r.top + SY(), W: W, pitch: pitch, cw: pitch - GAP };
   }
   // the nearest of `cands` to v, if it is within the pull
   function pull(v, cands, t) {
@@ -145,10 +152,10 @@
   // the site went to 87.5% of its first size (2026-10-11); pins are stored at the old size, drawn at S of it
   var S = .875;
   function place(docX, docY) {   // a point on the page -> {anchor, x, y}
-    return { anchor: "top", x: Math.round((docX - innerWidth / 2) / S), y: Math.round(docY / S) };
+    return { anchor: "top", x: Math.round((docX - VW() / 2) / S), y: Math.round(docY / S) };
   }
   function at(p) {   // {anchor, x, y} -> a point on the page
-    return { left: innerWidth / 2 + p.x * S, top: p.y * S };
+    return { left: VW() / 2 + p.x * S, top: p.y * S };
   }
 
   // ---------- drawing the pins ----------
@@ -174,7 +181,7 @@
   function marginNote(p) {
     var el = document.createElement("div");
     el.className = "pin mnote"; el.dataset.id = p.id;
-    var bodyTop = margins.getBoundingClientRect().top + scrollY;
+    var bodyTop = R(margins).top + SY();
     el.dataset.y = Math.max(0, Math.round(p.y * S - bodyTop));
     // where he put it on the homepage gallery, if he has moved it there (gallery.js): "gal:<group>", and
     // x, y in thousandths of the grid's width from the group's label
@@ -241,7 +248,7 @@
       var p = byId(el.dataset.id) || draft; if (!p) return;
       var q = at(p), w = (p.w || DEF[kindOf(p)] || 220) * S;
       if (kindOf(p) !== "note") el.style.width = w + "px";
-      el.style.left = Math.round(Math.min(Math.max(8, q.left), innerWidth - Math.min(w, innerWidth - 16) - 8)) + "px";
+      el.style.left = Math.round(Math.min(Math.max(8, q.left), VW() - Math.min(w, VW() - 16) - 8)) + "px";
       // anywhere he puts it, the top of the homepage too (2026-12-12, his ask; the 2026-12-07 rule that
       // pushed pins under the bar over the work is gone)
       el.style.top = Math.round(q.top) + "px";
@@ -262,12 +269,12 @@
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // the note's own box on screen, as if untilted: its centre and its laid-out size times its scale
   function box(el) {
-    var r = el.getBoundingClientRect(), s = parseFloat(el.style.getPropertyValue("--s")) || 1;
+    var r = R(el), s = parseFloat(el.style.getPropertyValue("--s")) || 1;
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: el.offsetWidth * s, h: el.offsetHeight * s };
   }
   // the big square's transform that puts it over the note
   function over(z, el) {
-    var a = box(el), b = z.getBoundingClientRect();
+    var a = box(el), b = R(z);
     return "translate(" + (a.x - b.left - b.width / 2) + "px," + (a.y - b.top - b.height / 2) + "px) rotate(" + (el.style.getPropertyValue("--r") || "0deg") +
       ") scale(" + a.w / b.width + "," + a.h / b.height + ")";
   }
@@ -367,12 +374,12 @@
     e.preventDefault(); e.stopPropagation();
     var k = adding; startAdding(null);
     if (draft) cancel();
-    var spot = place(e.pageX, e.pageY);
+    var spot = place((e.pageX / Z()), (e.pageY / Z()));
     if (k === "image") return pickImages(spot);
     draft = Object.assign({ id: "draft", kind: k, body: "", images: [], style: k === "text" ? { size: 48, color: "ink" } : {}, w: DEF[k], z: maxZ() + 1 }, spot);
     // on the gallery a new note is drawn as the notes already there (paper sticky, not the black post-it)
     // and is kept where he clicked on the gallery (gallery.js), so once saved it stays a sticky there
-    if (gallery && k === "note" && window.gallerySpot) draft.gal = window.gallerySpot(e.pageX, e.pageY);
+    if (gallery && k === "note" && window.gallerySpot) draft.gal = window.gallerySpot((e.pageX / Z()), (e.pageY / Z()));
     var el = gallery && k === "note" ? draftNote() : pinEl(draft); layer.appendChild(el); position();
     (k === "text" ? editText : editNote)(el, draft);
   }, true);
@@ -509,7 +516,7 @@
     var g = cols(), on = !!g && (arranging || dragging);
     guides.classList.toggle("on", on);
     if (!on) return;
-    guides.style.setProperty("--gx", g.x - scrollX + "px");
+    guides.style.setProperty("--gx", g.x - SX() + "px");
     guides.style.setProperty("--pitch", g.pitch + "px");
     guides.style.setProperty("--cw", g.cw + "px");
   }
@@ -518,8 +525,8 @@
   // the tops of everything else on the page, for a moving pin to come level with (page px)
   function tops(skip) {
     var out = [];
-    boxes.forEach(function (c) { var r = c.getBoundingClientRect(); out.push(r.top + scrollY); });
-    layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (o) { if (o !== skip) out.push(o.getBoundingClientRect().top + scrollY); }); });
+    boxes.forEach(function (c) { var r = R(c); out.push(r.top + SY()); });
+    layers.forEach(function (l) { l.querySelectorAll(":scope > .pin").forEach(function (o) { if (o !== skip) out.push(R(o).top + SY()); }); });
     return out;
   }
   // a pin's left and top, pulled to a column line (either edge) and to another thing's top
@@ -537,12 +544,12 @@
     var p = byId(el.dataset.id); if (!p) return;
     if (e.target.classList.contains("grip")) return scale(e, el, p);
     e.preventDefault();
-    var r = el.getBoundingClientRect(), sx = e.pageX, sy = e.pageY, ox = parseFloat(el.style.left), oy = parseFloat(el.style.top), moved = false, ys = null;
+    var r = R(el), sx = (e.pageX / Z()), sy = (e.pageY / Z()), ox = parseFloat(el.style.left), oy = parseFloat(el.style.top), moved = false, ys = null;
     // the snap works on the box as drawn (a note is tilted and scaled), offset from its left/top
-    var bx = r.left + scrollX - ox, by = r.top + scrollY - oy;
+    var bx = r.left + SX() - ox, by = r.top + SY() - oy;
     try { el.setPointerCapture(e.pointerId); } catch (err) {}
     function move(ev) {
-      var dx = ev.pageX - sx, dy = ev.pageY - sy; if (!moved && Math.hypot(dx, dy) < 4) return;
+      var dx = (ev.pageX / Z()) - sx, dy = (ev.pageY / Z()) - sy; if (!moved && Math.hypot(dx, dy) < 4) return;
       if (!moved) { moved = true; el.classList.add("is-dragging"); dragging = true; showGuides(); ys = tops(el); }
       var nl = ox + dx, nt = oy + dy;
       if (!ev.altKey) { var s = snapPin(nl + bx, nt + by, r.width, ys); nl = s.x - bx; nt = s.y - by; }
@@ -565,13 +572,13 @@
   // shift held at the start, the width alone (the words rewrap)
   function scale(e, el, p) {
     e.preventDefault();
-    var g = e.target, k = kindOf(p), sx = e.pageX, w0 = p.w || DEF[k] || 220, w = w0, rewrap = e.shiftKey;
+    var g = e.target, k = kindOf(p), sx = (e.pageX / Z()), w0 = p.w || DEF[k] || 220, w = w0, rewrap = e.shiftKey;
     var st0 = styleOf(p), size0 = st0.size || 48, size = size0, lo = k === "note" ? 120 : 16, hi = k === "note" ? 600 : 2400;
-    var left = el.getBoundingClientRect().left + scrollX, grid0 = cols(), L = grid0 ? lines(grid0) : [];
+    var left = R(el).left + SX(), grid0 = cols(), L = grid0 ? lines(grid0) : [];
     try { g.setPointerCapture(e.pointerId); } catch (err) {}
     dragging = true; showGuides();
     function move(ev) {
-      w = Math.round(clamp(w0 + (ev.pageX - sx) / S, lo, hi));
+      w = Math.round(clamp(w0 + ((ev.pageX / Z()) - sx) / S, lo, hi));
       if (k === "note") { el.style.setProperty("--s", (w / 220).toFixed(3)); return; }
       if (!ev.altKey) { var b = pull(left + w * S, L, T); if (b != null && b > left) w = Math.round((b - left) / S); }
       el.style.width = w * S + "px";
@@ -628,8 +635,8 @@
     arrange(); position(); save(ids); fresh = false; back.hidden = false;
   });
   function snapshot() {
-    var g = grid.getBoundingClientRect(), W = grid.clientWidth;
-    boxes.forEach(function (c) { var r = c.getBoundingClientRect();
+    var g = R(grid), W = grid.clientWidth;
+    boxes.forEach(function (c) { var r = R(c);
       spots[idOf(c)] = { x: Math.max(0, Math.round((r.left - g.left) / W * U)), y: Math.max(0, Math.round((r.top - g.top) / W * U)), w: Math.round(r.width / W * U), z: 0 }; });
   }
   function save(ids) {
@@ -657,11 +664,11 @@
     var c = e.target.closest(".card"); if (!c) return;
     e.preventDefault();
     var id = idOf(c), W = grid.clientWidth, sizing = e.target.classList.contains("grip"), g = cols();
-    var sx = e.pageX, sy = e.pageY, ox = c.offsetLeft, oy = c.offsetTop, ow = c.offsetWidth, moved = false;
+    var sx = (e.pageX / Z()), sy = (e.pageY / Z()), ox = c.offsetLeft, oy = c.offsetTop, ow = c.offsetWidth, moved = false;
     try { c.setPointerCapture(e.pointerId); } catch (err) {}
     c.classList.add("is-dragging"); c.style.zIndex = 9998;
     function move(ev) {
-      var dx = ev.pageX - sx, dy = ev.pageY - sy; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true;
+      var dx = (ev.pageX / Z()) - sx, dy = (ev.pageY / Z()) - sy; if (!moved && Math.hypot(dx, dy) < 3) return; moved = true;
       if (sizing) {
         var nw = Math.min(Math.max(W * .05, ow + dx), W - ox);
         c.style.width = (ev.altKey ? nw : colWidth(g, ox, nw)) + "px";

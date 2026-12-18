@@ -1,6 +1,12 @@
 module.exports = function (eleventyConfig) {
-  // Copy assets (CSS, images) straight through to the built site
-  eleventyConfig.addPassthroughCopy("src/assets");
+  // Copy assets (images, scripts, data) straight through to the built site. Stylesheets are written by
+  // src/css.11ty.js instead, with their viewport units kept a screen's size under the desktop zoom.
+  eleventyConfig.addPassthroughCopy("src/assets", { filter: (p) => !p.endsWith(".css") });
+  // the same for <style> blocks and style="" in the pages (lib/viewport-units.js)
+  const { unzoomHtml } = require("./lib/viewport-units.js");
+  eleventyConfig.addTransform("viewport-units", function (content) {
+    return (this.page.outputPath || "").endsWith(".html") ? unzoomHtml(content) : content;
+  });
   // Copy the CNAME file so the custom domain survives every deploy
   eleventyConfig.addPassthroughCopy("src/CNAME");
 
