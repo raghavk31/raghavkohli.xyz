@@ -56,6 +56,14 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;font-size:87.5%;}   /* the site at 87.5% of its first size (2026-10-11): every px in this file was scaled by .875, rem follows from here */
+/* Desktop at 80% (2026-12-18): what the site looked like at 80% browser zoom, drawn with CSS zoom on the root so
+   every px, image, figure and script-drawn chart shrinks together. Only on a wide screen with a mouse: phones
+   and tablets keep the size above. --z is the factor, for the few things zoom gets wrong: viewport units (divided
+   by it at build time, lib/viewport-units.js) and scripts that mix screen and page coordinates (window.siteZoom,
+   base.njk). At 1200px and up the layout under the zoom is 1500px or wider, so every breakpoint in this file
+   resolves as it would under browser zoom. */
+:root{--z:1;}
+@media (min-width:1200px) and (hover:hover) and (pointer:fine){:root{zoom:.8;--z:.8;}}
 body{background:var(--paper) var(--wash,none) fixed;color:var(--ink);font-family:var(--sans);font-weight:400;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;line-height:var(--lh-body);font-size:var(--fs-body);
   overflow-wrap:break-word;}

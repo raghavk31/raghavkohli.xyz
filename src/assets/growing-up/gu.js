@@ -116,15 +116,15 @@
       var src = b.querySelector("img");
       img.alt = src ? src.alt : "The map at full size";
       img.width = +b.dataset.zw; img.height = +b.dataset.zh; img.src = b.dataset.zoom;
-      var fit = Math.max(window.innerWidth / img.width, window.innerHeight / img.height, 0.45);
+      var fit = Math.max(window.innerWidth / siteZoom() / img.width, window.innerHeight / siteZoom() / img.height, 0.45);
       img.style.width = Math.round(img.width * Math.max(fit * 1.35, Math.min(1, 1600 / img.width))) + "px"; img.style.height = "auto";
       dlg.showModal();
       pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) / 2; pan.scrollTop = 0;
       pan.focus();
     });
     var d = null;
-    pan.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; d = { x: e.clientX, y: e.clientY, l: pan.scrollLeft, t: pan.scrollTop }; pan.classList.add("drag"); pan.setPointerCapture(e.pointerId); });
-    pan.addEventListener("pointermove", function (e) { if (!d) return; pan.scrollLeft = d.l - (e.clientX - d.x); pan.scrollTop = d.t - (e.clientY - d.y); });
+    pan.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; d = { x: (e.clientX / siteZoom()), y: (e.clientY / siteZoom()), l: pan.scrollLeft, t: pan.scrollTop }; pan.classList.add("drag"); pan.setPointerCapture(e.pointerId); });
+    pan.addEventListener("pointermove", function (e) { if (!d) return; pan.scrollLeft = d.l - ((e.clientX / siteZoom()) - d.x); pan.scrollTop = d.t - ((e.clientY / siteZoom()) - d.y); });
     ["pointerup", "pointercancel"].forEach(function (k) { pan.addEventListener(k, function () { d = null; pan.classList.remove("drag"); }); });
     pan.addEventListener("dragstart", function (e) { e.preventDefault(); });
     dlg.addEventListener("close", function () { img.removeAttribute("src"); });

@@ -14,6 +14,10 @@
   if (!gallery) return;
   var book = body.querySelector("[data-margins-loose]");
   var wide = window.matchMedia("(min-width: 1180px)");
+  // desktop is drawn at 80% with CSS zoom (main.css, base.njk): screen pixels / Z() = the page's own. Every
+  // reading here goes through these, so the sums are all in page px (gallerySpot takes page px too).
+  function Z() { return window.siteZoom ? window.siteZoom() : 1; }
+  function R(el) { var r = el.getBoundingClientRect(), z = Z(); return { left: r.left / z, top: r.top / z, right: r.right / z, bottom: r.bottom / z, width: r.width / z, height: r.height / z }; }
   var map = {}; try { map = JSON.parse((body.querySelector("[data-note-groups]") || {}).textContent || "{}"); } catch (e) {}
   var groups = Array.prototype.slice.call(gallery.querySelectorAll("[data-label]")).map(function (h) { return h.getAttribute("data-label"); });
 
@@ -101,9 +105,9 @@
   // a new note (pins.js): kept where he clicked on the gallery, as a moved note is, so it is a sticky there
   // from the start and not a loose one in the notebook
   window.gallerySpot = function (pageX, pageY) {
-    var g = gallery.getBoundingClientRect(), W = gallery.clientWidth;
+    var g = R(gallery), W = gallery.clientWidth;
     // above the gallery too, in the top of the page (2026-12-12): it is kept from the first group's label
-    var left = Math.max(0, Math.min(W - 203, pageX - (g.left + scrollX))), top = Math.max(-(g.top + scrollY), pageY - (g.top + scrollY));
+    var left = Math.max(0, Math.min(W - 203, pageX - (g.left + (scrollX / Z())))), top = Math.max(-(g.top + (scrollY / Z())), pageY - (g.top + (scrollY / Z())));
     return spotAt(left, top);
   };
   function save(n, f) {
@@ -121,10 +125,10 @@
     var n = e.target.closest(".mnote");
     if (!n || !window.pinPlace || !wide.matches || e.button !== 0) return;
     if (e.target.closest("a, button, textarea, input, label, .grip") || n.classList.contains("is-editing")) return;
-    var g0 = gallery.getBoundingClientRect(), r = n.getBoundingClientRect();
-    var ox = r.left - g0.left, oy = r.top - g0.top, sx = e.clientX, sy = e.clientY, going = false;
+    var g0 = R(gallery), r = R(n);
+    var ox = r.left - g0.left, oy = r.top - g0.top, sx = (e.clientX / Z()), sy = (e.clientY / Z()), going = false;
     function move(ev) {
-      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      var dx = (ev.clientX / Z()) - sx, dy = (ev.clientY / Z()) - sy;
       if (!going) {
         if (Math.hypot(dx, dy) < 4) return;
         going = true;
@@ -132,7 +136,7 @@
         n.classList.add("is-placed", "is-dragging"); gallery.appendChild(n);
         n.style.left = ox + "px"; n.style.top = oy + "px";
       }
-      var g = gallery.getBoundingClientRect(), W = gallery.clientWidth, pitch = (W + 21) / 12;
+      var g = R(gallery), W = gallery.clientWidth, pitch = (W + 21) / 12;
       var left = ox + dx + (g0.left - g.left), top = oy + dy + (g0.top - g.top);
       // its left edge comes to a column when it is near one (alt lets go)
       if (!ev.altKey) { var c = Math.round(left / pitch) * pitch; if (Math.abs(c - left) < 12) left = c; }

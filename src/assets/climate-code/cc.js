@@ -432,7 +432,7 @@ async function start() {
   let hov = null;
   const showTip = (e, html) => {
     tip.innerHTML = html; tip.hidden = false;
-    const r = map.getContainer().getBoundingClientRect(), x = e.point.x, y = e.point.y;
+    const r = { width: map.getContainer().clientWidth }, x = e.point.x, y = e.point.y;
     tip.style.left = `${Math.min(x + 14, r.width - tip.offsetWidth - 8)}px`;
     tip.style.top = `${Math.max(8, y - tip.offsetHeight - 10)}px`;
   };
